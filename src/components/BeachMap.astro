@@ -43,6 +43,81 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
 <script>
   import 'leaflet/dist/leaflet.css';
 
+  import type { Map as LeafletMap } from 'leaflet';
+  type Leaflet = typeof import('leaflet');
+
+  // Zoom gestures that Leaflet's defaults miss or get wrong:
+  // - trackpad pinch on a computer (browsers report it as a wheel event with ctrlKey; Safari as gesture events)
+  // - double-tap on a phone (Leaflet's own detection only allows 200 ms between taps)
+  // - double-click with a mouse (shift + double-click zooms out)
+  function addGestures(L: Leaflet, map: LeafletMap, el: HTMLElement) {
+    const zoomAt = (clientX: number, clientY: number, zoom: number) => {
+      const r = el.getBoundingClientRect();
+      map.setZoomAround(L.point(clientX - r.left, clientY - r.top), zoom, { animate: false });
+    };
+
+    // Pinch / Ctrl+scroll. Keep an unsnapped target so small pinch steps add up.
+    let target: number | null = null;
+    let idle = 0;
+    el.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+      target = (target ?? map.getZoom()) - Math.max(-1, Math.min(1, dy / 69));
+      target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), target));
+      zoomAt(e.clientX, e.clientY, target);
+      clearTimeout(idle);
+      idle = window.setTimeout(() => (target = null), 250);
+    }, { passive: false });
+
+    // Desktop Safari sends trackpad pinches as gesture events (iOS ones are handled by Leaflet's touch zoom).
+    if (navigator.maxTouchPoints === 0) {
+      let start = 0;
+      type G = Event & { scale: number; clientX: number; clientY: number };
+      el.addEventListener('gesturestart', (e) => { e.preventDefault(); start = map.getZoom(); });
+      el.addEventListener('gesturechange', (e) => {
+        e.preventDefault();
+        const g = e as G;
+        zoomAt(g.clientX, g.clientY, start + Math.log2(g.scale));
+      });
+      el.addEventListener('gestureend', (e) => e.preventDefault());
+    }
+
+    // Double-click (mouse) and double-tap (touch).
+    let pointerType = 'mouse';
+    const touches = new Set<number>();
+    let multi = false;
+    let down = { x: 0, y: 0, t: 0 };
+    let lastTap: { x: number; y: number; t: number } | null = null;
+    const onControl = (e: Event) => (e.target as Element).closest('.leaflet-control');
+    el.addEventListener('pointerdown', (e) => {
+      pointerType = e.pointerType;
+      if (e.pointerType !== 'touch') return;
+      touches.add(e.pointerId);
+      if (touches.size === 1) { multi = false; down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; }
+      else multi = true;
+    }, true);
+    el.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); multi = true; }, true);
+    el.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'touch') return;
+      touches.delete(e.pointerId);
+      if (touches.size) return;
+      const tap = !multi && !onControl(e) && e.timeStamp - down.t < 300 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12;
+      if (!tap) { lastTap = null; return; }
+      if (lastTap && e.timeStamp - lastTap.t < 400 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40) {
+        lastTap = null;
+        zoomAt(e.clientX, e.clientY, Math.min(map.getMaxZoom(), map.getZoom() + 1));
+      } else {
+        lastTap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      }
+    }, true);
+    el.addEventListener('dblclick', (e) => {
+      if (pointerType === 'touch' || onControl(e)) return;
+      const z = map.getZoom() + (e.shiftKey ? -1 : 1);
+      zoomAt(e.clientX, e.clientY, Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), z)));
+    });
+  }
+
   async function init(el: HTMLElement) {
     const L = (await import('leaflet')).default;
     const route = JSON.parse(el.dataset.route!) as [number, number][];
@@ -59,10 +134,12 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
       }).bindTooltip(label, { direction: side, offset: side === 'top' ? [0, -16] : [-16, 0], permanent: true, className: 'pin-label' });
 
     const map = L.map(el, {
-      scrollWheelZoom: false,
+      scrollWheelZoom: false, // plain scrolling over the map scrolls the page
+      doubleClickZoom: false, // handled below, so taps and clicks behave the same everywhere
       attributionControl: true,
       zoomSnap: 0.25,
     });
+    addGestures(L, map, el);
     const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
