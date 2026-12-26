@@ -1,0 +1,28 @@
+---
+// <Callout type="tip|warning|note" title="Optional title">…</Callout>
+import Icon from './Icon.astro';
+import { isLang, useTranslations } from '../i18n/ui';
+
+interface Props { type?: 'tip' | 'warning' | 'note'; title?: string }
+const { type = 'note', title } = Astro.props;
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+const icon = { tip: 'lightbulb', warning: 'triangle-alert', note: 'info' }[type];
+---
+<aside class={`callout ${type}`}>
+  <p class="title"><Icon name={icon} size={18} /> {title ?? t(`callout.${type}`)}</p>
+  <div class="body"><slot /></div>
+</aside>
+
+<style>
+  .callout { border-radius: var(--r-sm); padding: .9rem 1.1rem; margin: 1.2rem 0; }
+  .title { display: flex; align-items: center; gap: .4rem; margin: 0 0 .2rem; font-weight: 800; }
+  .body :global(> :first-child) { margin-top: 0; }
+  .body :global(> :last-child) { margin-bottom: 0; }
+  .tip { background: var(--sea-soft); }
+  .tip .title { color: var(--sea); }
+  .warning { background: var(--sun-soft); }
+  .warning .title { color: #8a5a00; }
+  .note { background: var(--dune-soft); }
+  .note .title { color: #3f5a32; }
+</style>

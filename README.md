@@ -21,5 +21,41 @@ npm run preview  # serve dist/
 
 ## Editing content
 
-Pages are Markdown files under `src/content/{en,de,da}/`. Edit, commit, push — the site rebuilds automatically.
+Pages are Markdown (`.md`) or MDX (`.mdx`) files under `src/content/<lang>/<section>/`. Edit, commit, push. The site rebuilds automatically.
 Keep secrets (Wi-Fi, key codes, phone numbers) **out of this repo**: it is public.
+
+- **Sections:** `arrive`, `stay`, `area`, `leave`. The frontmatter fields `section`, `group`, `order` and `icon` decide where a page appears in the navigation. See `src/lib/guide.ts` for the groups, and pick icon names from [lucide.dev/icons](https://lucide.dev/icons).
+- **Translations:** copy `src/content/en/stay/hot-tub.mdx` to `src/content/de/stay/hot-tub.mdx` and translate it. Until a translation exists, the English page is shown with a notice. UI text lives in `src/i18n/ui.ts`.
+- **Links** between pages are written root-relative, like `/en/stay/kitchen/`. The base path is added at build time.
+
+### Building blocks (MDX)
+
+These are available in `.mdx` files without importing:
+
+```mdx
+<Callout type="tip|warning|note">Text</Callout>
+
+<Steps>
+
+1. First step
+2. Second step
+
+</Steps>
+
+<PhotoGrid columns={2}>
+
+![Alt text](../../../assets/…/01.jpg)
+
+</PhotoGrid>
+
+<Video id="YouTubeId" title="What the video shows" />
+
+<Checklist id="unique-id">
+
+- Item one
+- Item two
+
+</Checklist>
+```
+
+See `src/content/en/stay/hot-tub.mdx` and `src/content/en/leave/check-out.mdx` for examples.

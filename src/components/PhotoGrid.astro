@@ -1,0 +1,12 @@
+---
+// Put Markdown images (optionally followed by *captions*) inside to lay them out in a grid.
+interface Props { columns?: 2 | 3 }
+const { columns = 2 } = Astro.props;
+---
+<div class="photo-grid" style={`--cols:${columns}`}><slot /></div>
+
+<style>
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(46rem / var(--cols) - 1rem)), 1fr)); gap: .75rem; margin: 1rem 0; }
+  .photo-grid :global(p) { margin: 0; }
+  .photo-grid :global(img) { margin: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+</style>

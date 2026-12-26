@@ -1,0 +1,26 @@
+---
+// Grid of icon tiles linking to guide pages.
+import Icon from './Icon.astro';
+import { pageUrl, type LocalizedPage } from '../lib/guide';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; pages: LocalizedPage[] }
+const { lang, pages } = Astro.props;
+---
+<ul class="topics">
+  {pages.map((p) => (
+    <li>
+      <a href={pageUrl(lang, p.slug)}>
+        <span class="icon"><Icon name={p.entry.data.icon} size={26} /></span>
+        <span>{p.entry.data.title}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .topics { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
+  .topics a { height: 100%; display: flex; flex-direction: column; align-items: center; gap: .45rem; background: var(--card); border-radius: 16px; padding: 1rem .6rem; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .92rem; text-align: center; box-shadow: var(--shadow); transition: transform .15s; }
+  .topics a:hover { transform: translateY(-2px); color: var(--sea); }
+  .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sea-soft); color: var(--sea); }
+</style>

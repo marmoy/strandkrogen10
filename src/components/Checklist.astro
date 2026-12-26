@@ -1,0 +1,54 @@
+---
+// Wrap a Markdown bullet list to make it a tick-off checklist that remembers its state
+// on the guest's device: <Checklist id="packing">…list…</Checklist>
+import { isLang, useTranslations } from '../i18n/ui';
+
+interface Props { id: string }
+const { id } = Astro.props;
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+---
+<div class="checklist" data-checklist={id}>
+  <slot />
+  <p class="footer"><span class="progress" aria-live="polite"></span> <button type="button" class="reset">{t('checklist.reset')}</button></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-checklist]').forEach((root) => {
+    const key = `checklist:${root.dataset.checklist}`;
+    const saved: string[] = JSON.parse(localStorage.getItem(key) ?? '[]');
+    const items = [...root.querySelectorAll<HTMLLIElement>('li')].filter((li) => !li.querySelector('ul, ol'));
+    const progress = root.querySelector<HTMLElement>('.progress')!;
+    const update = () => {
+      const done = items.filter((li) => li.querySelector('input')!.checked);
+      progress.textContent = `${done.length} / ${items.length}`;
+      localStorage.setItem(key, JSON.stringify(done.map((li) => li.dataset.key)));
+    };
+    items.forEach((li, i) => {
+      li.dataset.key = li.textContent!.trim().slice(0, 60) || String(i);
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = saved.includes(li.dataset.key);
+      box.addEventListener('change', update);
+      const text = document.createElement('span');
+      text.append(...li.childNodes);
+      const label = document.createElement('label');
+      label.append(box, text);
+      li.append(label);
+    });
+    root.querySelector('.reset')!.addEventListener('click', () => {
+      items.forEach((li) => (li.querySelector('input')!.checked = false));
+      update();
+    });
+    update();
+  });
+</script>
+
+<style>
+  .checklist :global(ul) { list-style: none; padding: 0; }
+  .checklist :global(li label) { display: flex; gap: .7rem; align-items: flex-start; padding: .55rem .2rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .checklist :global(input) { flex: none; width: 1.3rem; height: 1.3rem; margin-top: .15rem; accent-color: var(--sea); }
+  .checklist :global(label:has(input:checked)) { color: var(--muted); text-decoration: line-through; }
+  .footer { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .9rem; }
+  .reset { border: 0; background: none; color: var(--sea); font: inherit; cursor: pointer; text-decoration: underline; }
+</style>

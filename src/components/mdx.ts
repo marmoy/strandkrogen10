@@ -1,0 +1,8 @@
+// Components available in every Markdown/MDX guide page without importing them.
+import Callout from './Callout.astro';
+import Steps from './Steps.astro';
+import Video from './Video.astro';
+import PhotoGrid from './PhotoGrid.astro';
+import Checklist from './Checklist.astro';
+
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist };

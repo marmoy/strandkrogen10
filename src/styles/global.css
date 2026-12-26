@@ -1,0 +1,59 @@
+/* Design tokens and base styles — "Coastal guidebook" direction. */
+@import '@fontsource-variable/nunito-sans';
+
+:root {
+  --sand: #f5ede1;
+  --card: #fffaf3;
+  --sea: #1f5f7a;
+  --sea-2: #2f8aa8;
+  --sea-soft: #e3eef1;
+  --dune: #6e8b5e;
+  --dune-soft: #e9efe1;
+  --sun: #f2b84b;
+  --sun-soft: #fbecd0;
+  --coral-soft: #fbe1da;
+  --ink: #1e2d36;
+  --muted: #56646c;
+  --line: #e6dccd;
+  --r: 20px;
+  --r-sm: 14px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08);
+  --shadow: 0 2px 12px rgba(31, 95, 122, .08);
+  --font: 'Nunito Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --content: 46rem;
+  --wide: 66rem;
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); padding-bottom: 5rem; }
+@media (min-width: 64rem) { body { padding-bottom: 0; } }
+a { color: var(--sea); text-underline-offset: .15em; }
+a:hover { color: var(--sea-2); }
+img { max-width: 100%; height: auto; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; }
+.card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
+
+/* Long-form guide content (Markdown/MDX). */
+.prose { font-size: 1.0625rem; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: 1.4rem; margin: 2rem 0 .6rem; }
+.prose h3 { font-size: 1.15rem; margin: 1.6rem 0 .4rem; }
+.prose p, .prose ul, .prose ol { margin: .6rem 0; }
+.prose ul, .prose ol { padding-left: 1.3rem; }
+.prose li { margin: .25rem 0; }
+.prose li::marker { color: var(--sea-2); }
+.prose img { display: block; border-radius: var(--r-sm); margin: 1rem 0; width: 100%; height: auto; }
+.prose iframe { display: block; width: 100%; border: 0; border-radius: var(--r-sm); margin: 1rem 0; }
+.prose iframe[src*='youtube'] { aspect-ratio: 16 / 9; height: auto; }
+.prose em:only-child { display: block; color: var(--muted); font-size: .9rem; margin-top: -.6rem; }
+.prose strong { font-weight: 750; }
+.prose blockquote { margin: 1rem 0; padding: .8rem 1rem; background: var(--sea-soft); border-radius: var(--r-sm); }
+.prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+.prose th, .prose td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }

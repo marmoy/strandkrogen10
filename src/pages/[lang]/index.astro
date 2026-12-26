@@ -1,29 +1,94 @@
 ---
-import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import TopicGrid from '../../components/TopicGrid.astro';
+import { mdxComponents } from '../../components/mdx';
+import { langs, useTranslations, type Lang } from '../../i18n/ui';
+import { featured, getPage, getPages, pageUrl, sections } from '../../lib/guide';
+import hero from '../../assets/import/welcome/03.jpg';
 
-export function getStaticPaths() {
-  return [{ params: { lang: 'en' } }];
-}
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
-const { lang } = Astro.params;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const pages = (await getCollection('pages', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) =>
-  a.id.localeCompare(b.id),
-);
-// Group by the old top-level section (temporary, until the new navigation in Phase 2).
-const groups = Map.groupBy(pages, (p) => (p.id.split('/').length > 2 ? p.id.split('/')[1] : 'general'));
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const home = (await getPage(lang, 'home'))!;
+const { Content } = await render(home.entry);
+const pages = await getPages(lang);
+const topics = featured.map((slug) => pages.find((p) => p.slug === slug)!).filter(Boolean);
+
+const facts = [
+  { value: '500 m', label: t('fact.beach'), icon: 'umbrella' },
+  { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
+  { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'waves-ladder' },
+  { value: '20 km', label: t('fact.odense'), icon: 'map-pin' },
+];
+const tint = { arrive: 'sea', stay: 'dune', area: 'sun', leave: 'coral' };
 ---
-<BaseLayout title="All pages" lang={lang}>
-  <h1>Strandkrogen 10: all imported pages</h1>
-  {[...groups].map(([group, items]) => (
-    <section>
-      <h2>{group.replace(/-/g, ' ')}</h2>
-      <ul>
-        {items.map((p) => (
-          <li><a href={`${base}/${p.id}/`}>{p.data.title}</a></li>
-        ))}
-      </ul>
+<BaseLayout title={t('home.title')} description={home.entry.data.description} lang={lang} slug="home" current="home" >
+  <div class="wrap">
+    <section class="hero">
+      <Image src={hero} alt={t('home.heroAlt')} widths={[640, 1024, 1600, 2048]} sizes="(min-width: 66rem) 64rem, 100vw" loading="eager" fetchpriority="high" />
+      <div class="hero-text">
+        <h1>{t('home.title')}</h1>
+        <p>{t('site.tagline')}</p>
+      </div>
     </section>
-  ))}
+
+    <ul class="facts">
+      {facts.map((f) => (
+        <li><Icon name={f.icon} size={20} /><b>{f.value}</b><span>{f.label}</span></li>
+      ))}
+    </ul>
+
+    <section class="journey">
+      {sections.map((s) => (
+        <a class={`journey-card ${tint[s.key]}`} href={pageUrl(lang, s.key)}>
+          <span class="icon"><Icon name={s.icon} size={26} /></span>
+          <h2>{t(`section.${s.key}.title`)}</h2>
+          <p>{t(`section.${s.key}.text`)}</p>
+          <span class="pill">{t('page.open')} <Icon name="arrow-right" size={16} /></span>
+        </a>
+      ))}
+    </section>
+
+    <h2 class="section-title">{t('home.inTheHouse')}</h2>
+    <TopicGrid lang={lang} pages={topics} />
+
+    <article class="welcome card prose">
+      <h2>{t('home.welcome')}</h2>
+      <Content components={mdxComponents} />
+    </article>
+  </div>
 </BaseLayout>
+
+<style>
+  .hero { position: relative; border-radius: var(--r); overflow: hidden; margin-top: .25rem; }
+  .hero img { display: block; width: 100%; height: clamp(15rem, 48vw, 28rem); object-fit: cover; }
+  .hero-text { position: absolute; inset: auto 0 0 0; padding: 3rem 1.4rem 1.3rem; color: #fff; background: linear-gradient(transparent, rgba(16, 45, 60, .7)); }
+  .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 850; }
+  .hero p { margin: .3rem 0 0; opacity: .92; }
+
+  .facts { list-style: none; padding: 0; margin: .9rem 0 1.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .facts li { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; background: var(--card); border-radius: var(--r-sm); padding: .7rem .9rem; box-shadow: var(--shadow); }
+  .facts li :global(svg) { grid-row: span 2; color: var(--sea-2); }
+  .facts b { color: var(--sea); line-height: 1.2; }
+  .facts span { font-size: .8rem; color: var(--muted); line-height: 1.2; }
+  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(4, 1fr); } }
+
+  .journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .journey-card { display: flex; flex-direction: column; background: var(--card); border-radius: var(--r); padding: 1.3rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s; }
+  .journey-card:hover { transform: translateY(-3px); color: var(--ink); }
+  .journey-card .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; }
+  .sea .icon { background: var(--sea-soft); color: var(--sea); }
+  .dune .icon { background: var(--dune-soft); color: #4b6640; }
+  .sun .icon { background: var(--sun-soft); color: #8a5a00; }
+  .coral .icon { background: var(--coral-soft); color: #9a3f2b; }
+  .journey-card h2 { margin: .8rem 0 .25rem; font-size: 1.2rem; }
+  .journey-card p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; flex: 1; }
+  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: .3rem; background: var(--sea); color: #fff; border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; font-weight: 700; }
+
+  .section-title { margin: 2.4rem 0 .9rem; font-size: 1.35rem; }
+  .welcome { margin: 2.4rem auto 0; max-width: var(--content); padding: 1.5rem; }
+</style>

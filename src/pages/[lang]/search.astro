@@ -1,0 +1,42 @@
+---
+// Full-text search powered by Pagefind (index is built after `astro build`).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { langs, useTranslations, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title={t('search.title')} lang={lang} slug="search" searchable={false}>
+  <div class="wrap">
+    <section class="card box">
+      <h1>{t('search.title')}</h1>
+      <div id="search" data-base={base} data-placeholder={t('search.placeholder')}></div>
+      <noscript>Search needs JavaScript.</noscript>
+    </section>
+  </div>
+  <link rel="stylesheet" href={`${base}/pagefind/pagefind-ui.css`} />
+</BaseLayout>
+
+<script>
+  const el = document.getElementById('search')!;
+  const base = el.dataset.base!;
+  const script = document.createElement('script');
+  script.src = `${base}/pagefind/pagefind-ui.js`;
+  script.onload = () => {
+    // @ts-expect-error — global from pagefind-ui.js
+    const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, resetStyles: false, translations: { placeholder: el.dataset.placeholder } });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+    setTimeout(() => el.querySelector<HTMLInputElement>('input')?.focus(), 50);
+  };
+  script.onerror = () => (el.textContent = 'Search is only available on the built site (npm run build && npm run preview).');
+  document.head.append(script);
+</script>
+
+<style>
+  .box { max-width: var(--content); margin: .5rem auto 0; padding: 1.4rem clamp(1.1rem, 4vw, 2rem) 2rem; min-height: 50vh; }
+  h1 { margin: 0 0 1rem; }
+  #search { --pagefind-ui-primary: var(--sea); --pagefind-ui-text: var(--ink); --pagefind-ui-background: #fff; --pagefind-ui-border: var(--line); --pagefind-ui-tag: var(--sea-soft); --pagefind-ui-border-radius: 14px; --pagefind-ui-font: var(--font); }
+</style>

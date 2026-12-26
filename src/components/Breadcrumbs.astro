@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { pageUrl } from '../lib/guide';
+
+interface Props { lang: Lang; section: string; group?: string }
+const { lang, section, group } = Astro.props;
+const t = useTranslations(lang);
+---
+<nav class="crumbs" aria-label={t('page.breadcrumb')}>
+  <a href={pageUrl(lang, 'home')}>{t('nav.home')}</a>
+  <Icon name="chevron-right" size={14} />
+  <a href={pageUrl(lang, section)}>{t(`section.${section}.title` as any)}</a>
+  {group && group !== section && (<><Icon name="chevron-right" size={14} /><span>{t(`group.${group}` as any)}</span></>)}
+</nav>
+
+<style>
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .82rem; color: var(--muted); margin-bottom: .4rem; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--sea); text-decoration: underline; }
+</style>

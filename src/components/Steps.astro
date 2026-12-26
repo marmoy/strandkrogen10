@@ -1,0 +1,14 @@
+---
+// Wrap a Markdown ordered list to render it as numbered steps:
+// <Steps>
+// 1. Do this
+// 2. Then that
+// </Steps>
+---
+<div class="steps"><slot /></div>
+
+<style>
+  .steps :global(ol) { counter-reset: step; list-style: none; padding: 0; margin: 1rem 0; }
+  .steps :global(ol > li) { counter-increment: step; position: relative; padding: .45rem 0 .45rem 3rem; min-height: 2.4rem; }
+  .steps :global(ol > li::before) { content: counter(step); position: absolute; left: 0; top: .35rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sea); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .9rem; }
+</style>

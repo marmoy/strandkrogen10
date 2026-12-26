@@ -1,0 +1,45 @@
+---
+// Overview page for one part of the guest journey (arrive / stay / area / leave).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TopicGrid from '../../../components/TopicGrid.astro';
+import Icon from '../../../components/Icon.astro';
+import { langs, useTranslations, type Lang } from '../../../i18n/ui';
+import { getPages, inGroup, pageUrl, sections, type SectionKey } from '../../../lib/guide';
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => sections.map((s) => ({ params: { lang, section: s.key } })));
+
+const lang = Astro.params.lang as Lang;
+const key = Astro.params.section as SectionKey;
+const section = sections.find((s) => s.key === key)!;
+const t = useTranslations(lang);
+const pages = await getPages(lang);
+---
+<BaseLayout title={t(`section.${key}.title`)} lang={lang} slug={key} current={key} searchable={false}>
+  <div class="wrap">
+    <header class="intro">
+      <a class="back" href={pageUrl(lang, 'home')}><Icon name="chevron-left" size={16} /> {t('nav.home')}</a>
+      <h1><span class="icon"><Icon name={section.icon} size={28} /></span>{t(`section.${key}.title`)}</h1>
+      <p>{t(`section.${key}.text`)}</p>
+    </header>
+    {section.groups.map((group) => {
+      const items = inGroup(pages, group);
+      return items.length > 0 && (
+        <section class="group">
+          {section.groups.length > 1 && <h2>{t(`group.${group}` as any)}</h2>}
+          <TopicGrid lang={lang} pages={items} />
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .intro { margin: 1rem 0 1.5rem; }
+  .back { display: inline-flex; align-items: center; gap: .2rem; font-size: .85rem; color: var(--muted); text-decoration: none; }
+  h1 { display: flex; align-items: center; gap: .7rem; font-size: clamp(1.7rem, 5vw, 2.4rem); margin: .5rem 0 .3rem; }
+  h1 .icon { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 16px; background: var(--sea); color: #fff; flex: none; }
+  .intro p { margin: 0; color: var(--muted); max-width: 40rem; }
+  .group { margin: 1.8rem 0; }
+  .group h2 { font-size: 1.15rem; margin: 0 0 .7rem; }
+</style>
