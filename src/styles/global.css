@@ -57,3 +57,26 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
 .prose th, .prose td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--line); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+/* Location diagrams (alt text starting with "Diagram") are shown small, not full width. */
+.prose img[alt^='Diagram'] { width: auto; max-width: min(100%, 22rem); background: #fff; padding: .4rem; }
+/* Sorting signs and logos (alt text starting with "Sign") keep their natural shape. */
+.prose img[alt^='Sign'], .prose .photo-grid img[alt^='Sign'] { object-fit: contain; }
+.prose img { cursor: zoom-in; }
+
+/* Photo lightbox (see BaseLayout). */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+.lightbox::backdrop { background: rgba(10, 25, 35, .88); }
+.lightbox img { display: block; max-width: 96vw; max-height: 86vh; border-radius: 10px; margin: 0 auto; cursor: zoom-out; }
+.lightbox p { color: #fff; text-align: center; margin: .6rem 1rem 0; font-size: .95rem; }
+
+/* Tables used for quick overviews. */
+.prose table { background: #fff; border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-sm); }
+.prose th { background: var(--sea-soft); color: var(--sea); font-size: .85rem; }
+
+/* Kitchen "Where is…?" index. */
+.where-index ul { list-style: none; padding: 0; font-size: .95rem; }
+.where-index li { padding: .25rem 0; border-bottom: 1px dashed var(--line); break-inside: avoid; }
+.where-index ul { columns: 2; column-gap: 1.2rem; }
+.where-index a { text-decoration: none; }
+@media (min-width: 40rem) { .where-index ul { columns: 3; } }

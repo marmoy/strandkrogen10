@@ -1,12 +1,20 @@
 ---
-// Put Markdown images (optionally followed by *captions*) inside to lay them out in a grid.
-interface Props { columns?: 2 | 3 }
+// Put Markdown images inside to lay them out in a grid. For captions, wrap each image:
+// <figure>
+//
+// ![Alt text](./photo.jpg)
+//
+// <figcaption>Top drawer</figcaption>
+// </figure>
+interface Props { columns?: 2 | 3 | 4 }
 const { columns = 2 } = Astro.props;
 ---
 <div class="photo-grid" style={`--cols:${columns}`}><slot /></div>
 
 <style>
-  .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(46rem / var(--cols) - 1rem)), 1fr)); gap: .75rem; margin: 1rem 0; }
-  .photo-grid :global(p) { margin: 0; }
-  .photo-grid :global(img) { margin: 0; aspect-ratio: 4 / 3; object-fit: cover; }
+  .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
+  @media (min-width: 40rem) { .photo-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .75rem; } }
+  .photo-grid :global(p), .photo-grid :global(figure) { margin: 0; }
+  .photo-grid :global(img) { margin: 0; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+  .photo-grid :global(figcaption) { font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: .3rem; text-align: center; }
 </style>

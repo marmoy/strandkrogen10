@@ -45,6 +45,22 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
       <p>{t('site.name')} · Hasmark Strand · {t('footer.text')}</p>
     </footer>
     <TabBar lang={lang} current={current} />
+    <dialog class="lightbox" aria-label="Photo"><img alt="" /><p></p></dialog>
+    <script>
+      // Tap a photo in a guide page to see it full size; tap again (or Esc) to close.
+      const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox')!;
+      const big = dialog.querySelector('img')!;
+      const caption = dialog.querySelector('p')!;
+      document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) =>
+        img.addEventListener('click', () => {
+          big.src = img.currentSrc || img.src;
+          big.alt = img.alt;
+          caption.textContent = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+          dialog.showModal();
+        }),
+      );
+      dialog.addEventListener('click', () => dialog.close());
+    </script>
   </body>
 </html>
 
