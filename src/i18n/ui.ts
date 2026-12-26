@@ -49,7 +49,7 @@ const en = {
   'group.entertainment': 'Entertainment',
   'group.appliances': 'Appliances',
   'group.help': 'Help',
-  'group.hasmark': 'In Hasmark (walking distance)',
+  'group.hasmark': 'Hasmark (walking distance)',
   'group.food': 'Food & groceries',
   'group.otterup': 'Otterup (7 km)',
   'group.further': 'Day trips',
@@ -65,6 +65,14 @@ const en = {
   'checklist.reset': 'Reset checklist',
   'checklist.done': 'All done',
   'footer.text': 'Made with care for our guests.',
+  'beach.title': 'Walk to the beach',
+  'beach.meta': '{m} m · about {min} min on foot',
+  'beach.hint': 'The shortcut goes along a narrow lane between a carport and a hedge. It isn’t private, but mind the parked cars.',
+  'beach.directions': 'Directions',
+  'beach.more': 'About the beach',
+  'beach.house': 'Strandkrogen 10',
+  'beach.beach': 'Hasmark beach',
+  'beach.mapLabel': 'Map of the walking route from the house to the beach',
 };
 
 type Keys = keyof typeof en;
@@ -106,7 +114,7 @@ const de: Partial<Record<Keys, string>> = {
   'group.entertainment': 'Unterhaltung',
   'group.appliances': 'Geräte',
   'group.help': 'Hilfe',
-  'group.hasmark': 'In Hasmark (zu Fuß)',
+  'group.hasmark': 'Hasmark (zu Fuß erreichbar)',
   'group.food': 'Essen & Einkaufen',
   'group.otterup': 'Otterup (7 km)',
   'group.further': 'Ausflüge',
@@ -122,6 +130,14 @@ const de: Partial<Record<Keys, string>> = {
   'checklist.reset': 'Checkliste zurücksetzen',
   'checklist.done': 'Alles erledigt',
   'footer.text': 'Mit Liebe für unsere Gäste gemacht.',
+  'beach.title': 'Zu Fuß zum Strand',
+  'beach.meta': '{m} m · etwa {min} Min. zu Fuß',
+  'beach.hint': 'Die Abkürzung führt durch einen schmalen Weg zwischen einem Carport und einer Hecke. Er ist nicht privat, aber achten Sie auf parkende Autos.',
+  'beach.directions': 'Route',
+  'beach.more': 'Mehr zum Strand',
+  'beach.house': 'Strandkrogen 10',
+  'beach.beach': 'Strand von Hasmark',
+  'beach.mapLabel': 'Karte des Fußwegs vom Haus zum Strand',
 };
 
 const da: Partial<Record<Keys, string>> = {
@@ -161,7 +177,7 @@ const da: Partial<Record<Keys, string>> = {
   'group.entertainment': 'Underholdning',
   'group.appliances': 'Apparater',
   'group.help': 'Hjælp',
-  'group.hasmark': 'I Hasmark (gåafstand)',
+  'group.hasmark': 'Hasmark (gåafstand)',
   'group.food': 'Mad & indkøb',
   'group.otterup': 'Otterup (7 km)',
   'group.further': 'Udflugter',
@@ -177,6 +193,14 @@ const da: Partial<Record<Keys, string>> = {
   'checklist.reset': 'Nulstil tjekliste',
   'checklist.done': 'Alt klaret',
   'footer.text': 'Lavet med omhu til vores gæster.',
+  'beach.title': 'Gå til stranden',
+  'beach.meta': '{m} m · ca. {min} min. til fods',
+  'beach.hint': 'Genvejen går ad en smal sti mellem en carport og en hæk. Den er ikke privat, men pas på de parkerede biler.',
+  'beach.directions': 'Rutevejledning',
+  'beach.more': 'Om stranden',
+  'beach.house': 'Strandkrogen 10',
+  'beach.beach': 'Hasmark Strand',
+  'beach.mapLabel': 'Kort over gåruten fra huset til stranden',
 };
 
 const ui: Record<Lang, Partial<Record<Keys, string>>> = { en, de, da };
