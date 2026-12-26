@@ -1,0 +1,115 @@
+---
+// Direction A — "Nordic editorial": calm, minimal, magazine-like. Inspired by Kinfolk and Vipp Guesthouses.
+import { Image } from 'astro:assets';
+import { images, journey, facts, topics, hotTub, welcome } from './_data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Design A · Nordic editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">Strandkrogen 10</a>
+    <nav><a href="#">Arrive</a><a href="#">Stay</a><a href="#">Area</a><a href="#">Leave</a></nav>
+    <div class="lang"><b>EN</b> · DE · DA</div>
+  </header>
+
+  <section class="hero">
+    <Image src={images.beach} alt="Hasmark beach, facing west, on a clear day" widths={[800, 1600, 2048]} sizes="100vw" loading="eager" />
+    <div class="hero-text">
+      <p class="kicker">Hasmark Strand · Funen</p>
+      <h1>Welcome to<br />Strandkrogen 10</h1>
+    </div>
+  </section>
+
+  <main>
+    <p class="lead">{welcome}</p>
+
+    <ol class="journey">
+      {journey.map((j, i) => (
+        <li>
+          <span class="num">0{i + 1}</span>
+          <h2>{j.title}</h2>
+          <p>{j.text}</p>
+          <ul>{j.links.map((l) => <li><a href="#">{l} →</a></li>)}</ul>
+        </li>
+      ))}
+    </ol>
+
+    <dl class="facts">
+      {facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+    </dl>
+
+    <h2 class="section">The house</h2>
+    <ul class="topics">{topics.map((t) => <li><a href="#">{t.title}</a></li>)}</ul>
+
+    <article class="guide">
+      <p class="kicker">Sample guide page</p>
+      <h2>{hotTub.title}</h2>
+      <p>{hotTub.intro}</p>
+      <Image src={images.tubCover} alt="Hot tub cover folded back over the gas-spring frame" widths={[600, 1200]} sizes="(min-width: 46rem) 46rem, 100vw" />
+      <h3>How to open it</h3>
+      <ol class="steps">{hotTub.steps.map((s) => <li>{s}</li>)}</ol>
+      <aside class="note"><strong>Note</strong>{hotTub.warning}</aside>
+    </article>
+  </main>
+
+  <footer><a href={`${base}/design/`}>← All design directions</a></footer>
+</body>
+</html>
+
+<style>
+  :root { --paper: #f7f5f0; --ink: #1b1b1a; --muted: #6e6b64; --line: #d9d4ca; --serif: 'Fraunces', Georgia, serif; --sans: 'Inter', system-ui, sans-serif; }
+  :global(body) { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.05rem/1.7 var(--sans); }
+  a { color: inherit; }
+  .top { display: flex; align-items: center; gap: 2rem; padding: 1.25rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--serif); font-size: 1.3rem; text-decoration: none; letter-spacing: .02em; }
+  .top nav { display: flex; gap: 1.5rem; margin-left: auto; font-size: .85rem; text-transform: uppercase; letter-spacing: .12em; }
+  .top nav a { text-decoration: none; }
+  .lang { font-size: .8rem; color: var(--muted); letter-spacing: .1em; }
+  @media (max-width: 40rem) { .top nav { display: none; } .lang { margin-left: auto; } }
+
+  .hero { position: relative; height: min(78vh, 46rem); overflow: hidden; }
+  .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hero-text { position: absolute; left: clamp(1rem, 5vw, 4rem); bottom: clamp(1.5rem, 6vw, 4rem); color: #fff; text-shadow: 0 1px 20px rgba(0,0,0,.25); }
+  .hero h1 { font: 300 clamp(2.6rem, 8vw, 5.5rem)/1 var(--serif); margin: .3rem 0 0; }
+  .kicker { font-size: .75rem; text-transform: uppercase; letter-spacing: .2em; margin: 0; color: inherit; opacity: .85; }
+
+  main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+  .lead { font: 300 clamp(1.3rem, 3vw, 1.65rem)/1.5 var(--serif); margin: 4rem 0; }
+
+  .journey { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .journey > li { display: grid; grid-template-columns: 4rem 1fr; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .journey .num { font: 300 2rem var(--serif); color: var(--muted); grid-row: span 3; }
+  .journey h2 { font: 500 1.5rem var(--serif); margin: 0; }
+  .journey p { margin: .4rem 0 .8rem; color: var(--muted); }
+  .journey ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-size: .92rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1px; background: var(--line); margin: 4rem 0; border: 1px solid var(--line); }
+  .facts div { background: var(--paper); padding: 1.2rem; }
+  .facts dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; color: var(--muted); }
+  .facts dd { margin: .2rem 0 0; font: 400 1.25rem var(--serif); }
+
+  .section { font: 300 2rem var(--serif); margin: 0 0 1rem; }
+  .topics { list-style: none; padding: 0; columns: 2; column-gap: 2rem; margin: 0 0 4rem; }
+  .topics li { border-bottom: 1px solid var(--line); padding: .7rem 0; break-inside: avoid; }
+  .topics a { text-decoration: none; }
+
+  .guide { border-top: 1px solid var(--ink); padding-top: 2rem; }
+  .guide .kicker { color: var(--muted); }
+  .guide h2 { font: 300 2.6rem/1.1 var(--serif); margin: .4rem 0 1rem; }
+  .guide h3 { font: 500 1.2rem var(--serif); margin: 2rem 0 .5rem; }
+  .guide img { width: 100%; height: auto; display: block; margin: 1.5rem 0; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 3rem 1fr; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(s); font: 300 1.6rem/1 var(--serif); color: var(--muted); }
+  .note { margin: 2rem 0; padding: 1.2rem 1.4rem; border-left: 2px solid var(--ink); background: #efebe3; font-size: .95rem; }
+  .note strong { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .15em; margin-bottom: .3rem; }
+  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>

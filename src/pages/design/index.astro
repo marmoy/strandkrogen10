@@ -1,0 +1,26 @@
+---
+// Temporary page for choosing a design direction.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const options = [
+  { id: 'a', name: 'A · Nordic editorial', text: 'Calm, minimal, magazine-like. Serif headings, lots of white space, big photography. Inspired by Kinfolk and Vipp Guesthouses.' },
+  { id: 'b', name: 'B · Coastal guidebook app', text: 'Warm sand and sea blue, rounded cards with icons, a bottom tab bar on phones. Inspired by guidebook apps like Touch Stay and Airbnb guidebooks.' },
+  { id: 'c', name: 'C · Danish summer, playful', text: 'Bold type, sunny yellow, sea teal and coral, wavy dividers, chunky cards. Family-friendly. Inspired by Danish summer posters.' },
+];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex" />
+    <title>Design directions · Strandkrogen 10</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; color: #1d3c4f; line-height: 1.5; }
+      a.opt { display: block; padding: 1rem 1.2rem; border: 1px solid #ccd; border-radius: 12px; margin: .8rem 0; text-decoration: none; color: inherit; }
+      a.opt:hover { border-color: #2a6f8f; }
+      a.opt b { color: #2a6f8f; font-size: 1.1rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Pick a design direction</h1>
+    <p>Each one shows the same sample content: the home page and part of the hot tub guide. Try them on your phone too.</p>
+    {options.map((o) => <a class="opt" href={`${base}/design/${o.id}/`}><b>{o.name}</b><br />{o.text}</a>)}
+  </body>
+</html>
