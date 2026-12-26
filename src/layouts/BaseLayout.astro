@@ -29,7 +29,6 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta name="theme-color" content="#f5ede1" />
-    <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={site + pageUrl(l, slug)} />)}
     <meta property="og:title" content={fullTitle} />

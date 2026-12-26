@@ -1,31 +1,5 @@
 ---
-// Root: send guests to their language (saved choice, then browser language, then English).
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// Root: send guests to the home page in their language.
+import LangRedirect from '../components/LangRedirect.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Strandkrogen 10 · Hasmark Strand</title>
-    <link rel="canonical" href={`${base}/en/`} />
-    <script is:inline define:vars={{ base }}>
-      var supported = ['en', 'de', 'da'];
-      var saved = localStorage.getItem('lang');
-      var pick = supported.indexOf(saved) > -1 ? saved : null;
-      if (!pick) {
-        var prefs = navigator.languages || [navigator.language || 'en'];
-        for (var i = 0; i < prefs.length && !pick; i++) {
-          var code = String(prefs[i]).slice(0, 2).toLowerCase();
-          if (code === 'nb' || code === 'no' || code === 'sv') code = 'da';
-          if (supported.indexOf(code) > -1) pick = code;
-        }
-      }
-      location.replace(base + '/' + (pick || 'en') + '/');
-    </script>
-    <noscript><meta http-equiv="refresh" content={`0; url=${base}/en/`} /></noscript>
-  </head>
-  <body>
-    <p><a href={`${base}/en/`}>English</a> · <a href={`${base}/de/`}>Deutsch</a> · <a href={`${base}/da/`}>Dansk</a></p>
-  </body>
-</html>
+<LangRedirect />

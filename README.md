@@ -6,7 +6,7 @@ Replaces the old Google Sites version of [hasmarkstrand.com](https://www.hasmark
 - **Stack:** [Astro](https://astro.build) (static), [Pagefind](https://pagefind.app) search
 - **Languages:** English, German, Danish (`/en`, `/de`, `/da`)
 - **Hosting:** GitHub Pages, deployed by GitHub Actions on every push to `main`
-- **Preview:** https://marmoy.github.io/strandkrogen10/
+- **Live:** https://www.hasmarkstrand.com/
 
 ## Development
 

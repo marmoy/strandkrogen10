@@ -1,0 +1,21 @@
+---
+// The old Google Sites addresses (frontmatter `oldUrl`), e.g. /facilities/hot-tub,
+// forward to the matching new page in the visitor's language, so old links and QR codes keep working.
+import { getCollection } from 'astro:content';
+import LangRedirect from '../components/LangRedirect.astro';
+import { splitId } from '../lib/guide';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages');
+  return entries
+    .filter((e) => e.data.oldUrl && splitId(e.id).lang === 'en')
+    .map((e) => {
+      const old = new URL(e.data.oldUrl!).pathname.replace(/^\/|\/$/g, '');
+      const { slug } = splitId(e.id);
+      return { params: { old }, props: { path: slug === 'home' ? '' : `${slug}/` } };
+    })
+    .filter((p) => p.params.old);
+}
+const { path } = Astro.props;
+---
+<LangRedirect path={path} />

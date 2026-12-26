@@ -2,10 +2,9 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
-// Until the domain cutover the site lives at https://marmoy.github.io/strandkrogen10/.
-// At cutover: site -> 'https://www.hasmarkstrand.com', base -> '/', add public/CNAME.
-const SITE = 'https://marmoy.github.io';
-const BASE = '/strandkrogen10';
+// Served from the custom domain (see public/CNAME and the repo's Pages settings).
+const SITE = 'https://www.hasmarkstrand.com';
+const BASE = '/';
 
 /**
  * Content links are written root-relative (e.g. `/en/stay/kitchen/`), so they keep working
