@@ -60,7 +60,6 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
 
     const map = L.map(el, {
       scrollWheelZoom: false,
-      dragging: !L.Browser.mobile, // one finger scrolls the page on phones; pinch still zooms
       attributionControl: true,
       zoomSnap: 0.25,
     });
