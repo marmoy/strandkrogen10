@@ -1,0 +1,219 @@
+---
+// Interactive map with walking routes from the house (beach, recycling station, mini golf, First Camp).
+// - <RouteMap to="beach" /> in a guide page shows one route.
+// - <RouteMap card /> on the home page is a widget where guests pick the destination.
+// Uses Leaflet + OpenStreetMap / Esri tiles; the map script loads only when the map scrolls into view.
+import Icon from './Icon.astro';
+import data from '../data/routes.json';
+import { isLang, useTranslations } from '../i18n/ui';
+import { pageUrl } from '../lib/guide';
+
+type RouteId = keyof typeof data.routes;
+interface Props {
+  /** Show one route (guide pages). */
+  to?: RouteId;
+  /** Home page widget: title, distance, destination picker and buttons around the map. */
+  card?: boolean;
+}
+const { to = 'beach', card = false } = Astro.props;
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+
+const ids = card ? (Object.keys(data.routes) as RouteId[]) : [to];
+const routes = Object.fromEntries(
+  ids.map((id) => {
+    const r = data.routes[id];
+    const [lat, lng] = r.route[r.route.length - 1];
+    return [id, {
+      route: r.route,
+      side: r.labelSide,
+      title: t(`route.${id}.title`),
+      label: t(`route.${id}.label`),
+      hint: t(`route.${id}.hint`),
+      more: t(`route.${id}.more`),
+      moreHref: pageUrl(lang, r.page),
+      mapLabel: t(`route.${id}.mapLabel`),
+      meta: t('route.meta').replace('{m}', String(r.lengthMeters)).replace('{min}', String(r.walkMinutes)),
+      directions: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`,
+    }];
+  }),
+);
+const first = routes[ids[0]];
+---
+<section class:list={['route-map', { card }]} data-routes={JSON.stringify(routes)} data-current={ids[0]}>
+  {ids.map((id) => <template class={`icon-${id}`}><Icon name={data.routes[id].icon} size={18} /></template>)}
+  <template class="icon-house"><Icon name="house" size={18} /></template>
+  {card && (
+    <>
+      <header>
+        <span class="icon" data-slot="icon"><Icon name={data.routes[ids[0]].icon} size={24} /></span>
+        <div>
+          <h2 data-slot="title">{first.title}</h2>
+          <p class="meta"><Icon name="footprints" size={16} /> <span data-slot="meta">{first.meta}</span></p>
+        </div>
+      </header>
+      <div class="picker" role="group" aria-label={t('route.choose')}>
+        {ids.map((id, i) => (
+          <button type="button" data-route={id} aria-pressed={String(i === 0)}>
+            <Icon name={data.routes[id].icon} size={16} /> {t(`route.${id}.tab`)}
+          </button>
+        ))}
+      </div>
+    </>
+  )}
+  <div class="map" role="img" aria-label={first.mapLabel} data-house={t('route.house')} data-satellite={t('route.satellite')} data-mapview={t('route.mapView')}></div>
+  {card && (
+    <>
+      <p class="hint"><Icon name="info" size={16} /> <span data-slot="hint">{first.hint}</span></p>
+      <div class="actions">
+        <a class="btn primary" data-slot="directions" href={first.directions} target="_blank" rel="noopener"><Icon name="navigation" size={16} /> {t('route.directions')}</a>
+        <a class="btn" data-slot="more" href={first.moreHref}><span data-slot="moreText">{first.more}</span> <Icon name="arrow-right" size={16} /></a>
+      </div>
+    </>
+  )}
+</section>
+
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import type { Map as LeafletMap, LayerGroup } from 'leaflet';
+
+  type Route = {
+    route: [number, number][]; side: 'left' | 'right' | 'top'; title: string; label: string; hint: string;
+    more: string; moreHref: string; mapLabel: string; meta: string; directions: string;
+  };
+
+  function setup(section: HTMLElement) {
+    const routes = JSON.parse(section.dataset.routes!) as Record<string, Route>;
+    const el = section.querySelector<HTMLElement>('.map')!;
+    const slot = (name: string) => section.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+    const icon = (id: string) => section.querySelector<HTMLTemplateElement>(`template.icon-${id}`)!.innerHTML;
+    let draw: ((id: string) => void) | undefined;
+
+    // Destination picker (home page widget). Works before the map has loaded.
+    section.querySelectorAll<HTMLButtonElement>('.picker button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.route!;
+        const r = routes[id];
+        section.dataset.current = id;
+        section.querySelectorAll('.picker button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        slot('title').textContent = r.title;
+        slot('meta').textContent = r.meta;
+        slot('hint').textContent = r.hint;
+        slot('moreText').textContent = r.more;
+        slot('more').setAttribute('href', r.moreHref);
+        slot('directions').setAttribute('href', r.directions);
+        slot('icon').innerHTML = icon(id).replace(/(width|height)="18"/g, '$1="24"');
+        el.setAttribute('aria-label', r.mapLabel);
+        draw?.(id);
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      init();
+    }, { rootMargin: '200px' });
+    io.observe(el);
+
+    async function init() {
+      const L = (await import('leaflet')).default;
+      const pin = (cls: string, html: string, at: [number, number], label: string, side: Route['side']) =>
+        L.marker(at, {
+          icon: L.divIcon({ className: `pin ${cls}`, html, iconSize: [34, 34], iconAnchor: [17, 17] }),
+          title: label,
+          keyboard: false,
+        }).bindTooltip(label, {
+          direction: side,
+          offset: side === 'top' ? [0, -16] : side === 'left' ? [-16, 0] : [16, 0],
+          permanent: true,
+          className: 'pin-label',
+        });
+
+      const map: LeafletMap = L.map(el, { attributionControl: true, zoomSnap: 0.25 });
+      // Trackpad pinches arrive as Ctrl+scroll and zoom the map (Leaflet's scroll zoom);
+      // ordinary scrolling is kept away from the map so it scrolls the page instead.
+      section.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.stopPropagation(); }, true);
+      const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      });
+      const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19,
+        attribution: 'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics',
+      });
+
+      // Map / satellite toggle, remembered on the device.
+      let useSatellite = localStorage.getItem('mapView') === 'satellite';
+      const toggle = new L.Control({ position: 'topright' });
+      toggle.onAdd = () => {
+        const btn = L.DomUtil.create('button', 'view-toggle');
+        btn.type = 'button';
+        L.DomEvent.disableClickPropagation(btn);
+        const render = () => {
+          (useSatellite ? satellite : street).addTo(map);
+          map.removeLayer(useSatellite ? street : satellite);
+          el.classList.toggle('is-satellite', useSatellite);
+          btn.textContent = useSatellite ? el.dataset.mapview! : el.dataset.satellite!;
+          btn.setAttribute('aria-pressed', String(useSatellite));
+        };
+        btn.addEventListener('click', () => {
+          useSatellite = !useSatellite;
+          localStorage.setItem('mapView', useSatellite ? 'satellite' : 'map');
+          render();
+        });
+        render();
+        return btn;
+      };
+      toggle.addTo(map);
+
+      let layer: LayerGroup | undefined;
+      draw = (id: string) => {
+        const r = routes[id];
+        const animate = !!layer;
+        layer?.remove();
+        const line = L.polyline(r.route, { color: '#1f5f7a', weight: 5, dashArray: '1 9', lineCap: 'round' });
+        layer = L.layerGroup([
+          L.polyline(r.route, { color: '#fff', weight: 9, opacity: 0.9 }),
+          line,
+          L.polyline(r.route, { color: '#1f5f7a', weight: 5, opacity: 0.35 }),
+          pin('pin-house', icon('house'), r.route[0], el.dataset.house!, 'top'),
+          pin('pin-dest', icon(id), r.route[r.route.length - 1], r.label, r.side),
+        ]).addTo(map);
+        map.fitBounds(line.getBounds(), { paddingTopLeft: [40, 44], paddingBottomRight: [40, 30], animate });
+      };
+      draw(section.dataset.current!);
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('.route-map').forEach(setup);
+</script>
+
+<style>
+  .route-map { margin: 1.2rem 0; }
+  .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 1.2rem; }
+  header { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
+  header .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sun-soft); color: #8a5a00; flex: none; }
+  h2 { margin: 0; font-size: 1.25rem; }
+  .meta { display: flex; align-items: center; gap: .3rem; margin: .15rem 0 0; color: var(--muted); font-size: .92rem; font-weight: 600; }
+  .picker { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1.2rem .8rem; padding: .2rem 1.2rem .4rem; scrollbar-width: none; }
+  .picker::-webkit-scrollbar { display: none; }
+  .picker button { display: inline-flex; align-items: center; gap: .35rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .picker button[aria-pressed='true'] { background: var(--sea); color: #fff; }
+  .map { height: clamp(16rem, 45vw, 22rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
+  .hint { display: flex; gap: .4rem; align-items: flex-start; margin: .7rem 0 0; font-size: .88rem; color: var(--muted); }
+  .hint :global(svg) { flex: none; margin-top: .15rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+  .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); }
+  .btn.primary { background: var(--sea); color: #fff; }
+  .btn:hover { filter: brightness(1.05); }
+
+  /* Belt and braces: never let page image styles touch the map tiles. */
+  .map :global(img) { margin: 0; border-radius: 0; }
+  .map:not(.is-satellite) :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
+  .map :global(.view-toggle) { font: 700 .82rem var(--font); color: var(--sea); background: #fff; border: 0; border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); cursor: pointer; }
+  .map :global(.view-toggle:hover) { background: var(--sea-soft); }
+  .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+  .map :global(.pin-house) { background: #d9534f; }
+  .map :global(.pin-dest) { background: var(--sea); }
+  .map :global(.pin-label) { font: 700 .78rem var(--font); color: var(--ink); border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); padding: .15rem .45rem; }
+</style>

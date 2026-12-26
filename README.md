@@ -56,6 +56,10 @@ These are available in `.mdx` files without importing:
 - Item two
 
 </Checklist>
+
+<RouteMap to="beach|recycling|minigolf|camp" />
 ```
+
+Walking routes live in `src/data/routes.json` (built from OpenStreetMap data); the destination names and hints are in `src/i18n/ui.ts` (`route.*`).
 
 See `src/content/en/stay/hot-tub.mdx` and `src/content/en/leave/check-out.mdx` for examples.

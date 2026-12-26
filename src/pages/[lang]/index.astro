@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import TopicGrid from '../../components/TopicGrid.astro';
-import BeachMap from '../../components/BeachMap.astro';
+import RouteMap from '../../components/RouteMap.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { featured, getPage, getPages, pageUrl, sections } from '../../lib/guide';
@@ -54,7 +54,7 @@ const tint = { arrive: 'sea', stay: 'dune', area: 'sun', leave: 'coral' };
       ))}
     </section>
 
-    <div class="beach-widget"><BeachMap card /></div>
+    <div class="beach-widget"><RouteMap card /></div>
 
     <h2 class="section-title">{t('home.inTheHouse')}</h2>
     <TopicGrid lang={lang} pages={topics} />

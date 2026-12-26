@@ -1,0 +1,10 @@
+---
+title: "Feedback"
+oldUrl: "https://www.hasmarkstrand.com/feedback"
+imported: true
+section: leave
+group: leave
+order: 2
+icon: message-square-heart
+---
+<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSec2VJedbdVs-_5XlErAWKwvTIvDnBYrK9it7YdpumwLkNdEw/viewform?embedded=true" title="Feedbackformular" loading="lazy" style="width:100%;min-height:900px;border:0"></iframe>

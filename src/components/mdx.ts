@@ -4,6 +4,6 @@ import Steps from './Steps.astro';
 import Video from './Video.astro';
 import PhotoGrid from './PhotoGrid.astro';
 import Checklist from './Checklist.astro';
-import BeachMap from './BeachMap.astro';
+import RouteMap from './RouteMap.astro';
 
-export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, BeachMap };
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap };

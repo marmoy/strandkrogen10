@@ -52,7 +52,6 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .prose img:not(.leaflet-container img) { display: block; border-radius: var(--r-sm); margin: 1rem 0; width: 100%; height: auto; }
 .prose iframe { display: block; width: 100%; border: 0; border-radius: var(--r-sm); margin: 1rem 0; }
 .prose iframe[src*='youtube'] { aspect-ratio: 16 / 9; height: auto; }
-.prose em:only-child { display: block; color: var(--muted); font-size: .9rem; margin-top: -.6rem; }
 .prose strong { font-weight: 750; }
 .prose blockquote { margin: 1rem 0; padding: .8rem 1rem; background: var(--sea-soft); border-radius: var(--r-sm); }
 .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
