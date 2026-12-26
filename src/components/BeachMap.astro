@@ -102,6 +102,8 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
   .btn.primary { background: var(--sea); color: #fff; }
   .btn:hover { filter: brightness(1.05); }
 
+  /* Belt and braces: never let page image styles touch the map tiles. */
+  .map :global(img) { margin: 0; border-radius: 0; }
   .map :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
   .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .map :global(.pin-house) { background: #d9534f; }
