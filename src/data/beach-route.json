@@ -1,14 +1,14 @@
 {
- "_source": "Walking route from Strandkrogen 10 to Hasmark beach, built from OpenStreetMap data (\u00a9 OpenStreetMap contributors, ODbL) to match the owners' hand-drawn route. Ways: Strandkrogen 1222193213, footway 1584884246, M\u00e5gev\u00e6nget 48757808, Vestre Strandvej 33718347, track 29272275. The point where the driveway meets the road was corrected by the owners on 2026-12-26.",
+ "_source": "Walking route from Strandkrogen 10 to Hasmark beach, built from OpenStreetMap data (\u00a9 OpenStreetMap contributors, ODbL) to match the owners' hand-drawn route. Ways: Strandkrogen 1222193213, footway 1584884246, M\u00e5gev\u00e6nget 48757808, Vestre Strandvej 33718347, footway 900761617 and steps 900761616 + 48758310 (the path between no. 3 and 5) down to the beach. The point where the driveway meets the road was corrected by the owners on 2026-12-26.",
  "house": [
   55.56424,
   10.4511
  ],
  "beach": [
-  55.5659823,
-  10.4556021
+  55.566202,
+  10.455144
  ],
- "lengthMeters": 540,
+ "lengthMeters": 510,
  "walkMinutes": 7,
  "route": [
   [
@@ -84,24 +84,16 @@
    10.45498
   ],
   [
-   55.565891,
-   10.455232
+   55.566119,
+   10.455047
   ],
   [
-   55.565812,
-   10.45533
+   55.56617,
+   10.45509
   ],
   [
-   55.565885,
-   10.455428
-  ],
-  [
-   55.565926,
-   10.455504
-  ],
-  [
-   55.565982,
-   10.455602
+   55.566202,
+   10.455144
   ]
  ]
 }
