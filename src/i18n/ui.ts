@@ -73,6 +73,8 @@ const en = {
   'beach.house': 'Strandkrogen 10',
   'beach.beach': 'Hasmark beach',
   'beach.mapLabel': 'Map of the walking route from the house to the beach',
+  'beach.satellite': 'Satellite',
+  'beach.mapView': 'Map',
 };
 
 type Keys = keyof typeof en;
@@ -138,6 +140,8 @@ const de: Partial<Record<Keys, string>> = {
   'beach.house': 'Strandkrogen 10',
   'beach.beach': 'Strand von Hasmark',
   'beach.mapLabel': 'Karte des Fußwegs vom Haus zum Strand',
+  'beach.satellite': 'Satellit',
+  'beach.mapView': 'Karte',
 };
 
 const da: Partial<Record<Keys, string>> = {
@@ -201,6 +205,8 @@ const da: Partial<Record<Keys, string>> = {
   'beach.house': 'Strandkrogen 10',
   'beach.beach': 'Hasmark Strand',
   'beach.mapLabel': 'Kort over gåruten fra huset til stranden',
+  'beach.satellite': 'Satellit',
+  'beach.mapView': 'Kort',
 };
 
 const ui: Record<Lang, Partial<Record<Keys, string>>> = { en, de, da };

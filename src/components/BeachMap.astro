@@ -27,7 +27,7 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
       </div>
     </header>
   )}
-  <div class="map" role="img" aria-label={t('beach.mapLabel')} data-route={JSON.stringify(route.route)} data-house={t('beach.house')} data-beach={t('beach.beach')}>
+  <div class="map" role="img" aria-label={t('beach.mapLabel')} data-route={JSON.stringify(route.route)} data-house={t('beach.house')} data-beach={t('beach.beach')} data-satellite={t('beach.satellite')} data-mapview={t('beach.mapView')}>
     <template class="pin-house"><Icon name="house" size={18} /></template>
     <template class="pin-beach"><Icon name="umbrella" size={18} /></template>
   </div>
@@ -64,10 +64,38 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
       attributionControl: true,
       zoomSnap: 0.25,
     });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(map);
+    });
+    const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics',
+    });
+
+    // Map / satellite toggle, remembered on the device.
+    let useSatellite = localStorage.getItem('mapView') === 'satellite';
+    const toggle = new L.Control({ position: 'topright' });
+    toggle.onAdd = () => {
+      const btn = L.DomUtil.create('button', 'view-toggle');
+      btn.type = 'button';
+      L.DomEvent.disableClickPropagation(btn);
+      const render = () => {
+        (useSatellite ? satellite : street).addTo(map);
+        map.removeLayer(useSatellite ? street : satellite);
+        el.classList.toggle('is-satellite', useSatellite);
+        btn.textContent = useSatellite ? el.dataset.mapview! : el.dataset.satellite!;
+        btn.setAttribute('aria-pressed', String(useSatellite));
+      };
+      btn.addEventListener('click', () => {
+        useSatellite = !useSatellite;
+        localStorage.setItem('mapView', useSatellite ? 'satellite' : 'map');
+        render();
+      });
+      render();
+      return btn;
+    };
+    toggle.addTo(map);
     L.polyline(route, { color: '#fff', weight: 9, opacity: 0.9 }).addTo(map);
     const line = L.polyline(route, { color: '#1f5f7a', weight: 5, dashArray: '1 9', lineCap: 'round' }).addTo(map);
     L.polyline(route, { color: '#1f5f7a', weight: 5, opacity: 0.35 }).addTo(map);
@@ -104,7 +132,9 @@ const meta = t('beach.meta').replace('{m}', String(route.lengthMeters)).replace(
 
   /* Belt and braces: never let page image styles touch the map tiles. */
   .map :global(img) { margin: 0; border-radius: 0; }
-  .map :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
+  .map:not(.is-satellite) :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
+  .map :global(.view-toggle) { font: 700 .82rem var(--font); color: var(--sea); background: #fff; border: 0; border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); cursor: pointer; }
+  .map :global(.view-toggle:hover) { background: var(--sea-soft); }
   .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .map :global(.pin-house) { background: #d9534f; }
   .map :global(.pin-beach) { background: var(--sea); }
