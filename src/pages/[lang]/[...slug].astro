@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((entry) => {
+    const [lang, ...rest] = entry.id.split('/');
+    return { params: { lang, slug: rest.join('/') }, props: { entry } };
+  });
+}
+
+const { entry } = Astro.props;
+const { lang } = Astro.params;
+const { Content } = await render(entry);
+---
+<BaseLayout title={entry.data.title} lang={lang}>
+  <h1>{entry.data.title}</h1>
+  <Content />
+  {entry.data.oldUrl && (
+    <p><small>Imported from <a href={entry.data.oldUrl}>{entry.data.oldUrl}</a></small></p>
+  )}
+</BaseLayout>

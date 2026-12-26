@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pages = (await getCollection('pages', (p) => p.id.startsWith(`${lang}/`))).sort((a, b) =>
+  a.id.localeCompare(b.id),
+);
+// Group by the old top-level section (temporary, until the new navigation in Phase 2).
+const groups = Map.groupBy(pages, (p) => (p.id.split('/').length > 2 ? p.id.split('/')[1] : 'general'));
+---
+<BaseLayout title="All pages" lang={lang}>
+  <h1>Strandkrogen 10: all imported pages</h1>
+  {[...groups].map(([group, items]) => (
+    <section>
+      <h2>{group.replace(/-/g, ' ')}</h2>
+      <ul>
+        {items.map((p) => (
+          <li><a href={`${base}/${p.id}/`}>{p.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
