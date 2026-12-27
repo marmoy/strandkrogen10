@@ -1,6 +1,7 @@
 ---
-// Interactive map with walking routes from the house (beach, recycling station, mini golf, First Camp).
-// - <RouteMap to="beach" /> in a guide page shows one route.
+// Interactive map with routes from the house (walking: beach, recycling station, mini golf, First Camp;
+// driving: parking, EV chargers).
+// - <RouteMap to="beach" /> in a guide page shows one route; add `directions` for a Directions button under it.
 // - <RouteMap card /> on the home page is a widget where guests pick the destination.
 // Uses Leaflet + OpenStreetMap / Esri tiles; the map script loads only when the map scrolls into view.
 import Icon from './Icon.astro';
@@ -14,16 +15,21 @@ interface Props {
   to?: RouteId;
   /** Home page widget: title, distance, destination picker and buttons around the map. */
   card?: boolean;
+  /** Guide pages: show distance and a Directions button under the map. */
+  directions?: boolean;
 }
-const { to = 'beach', card = false } = Astro.props;
+const { to = 'beach', card = false, directions = false } = Astro.props;
 const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = useTranslations(lang);
 
-const ids = card ? (Object.keys(data.routes) as RouteId[]) : [to];
+type RouteData = { mode?: 'walk' | 'drive'; widget?: boolean; directionsTo?: number[] };
+const info = (id: RouteId) => data.routes[id] as (typeof data.routes)[RouteId] & RouteData;
+const ids = card ? (Object.keys(data.routes) as RouteId[]).filter((id) => info(id).widget !== false) : [to];
 const routes = Object.fromEntries(
   ids.map((id) => {
     const r = data.routes[id];
-    const [lat, lng] = r.route[r.route.length - 1];
+    const drive = info(id).mode === 'drive';
+    const [lat, lng] = info(id).directionsTo ?? r.route[r.route.length - 1];
     return [id, {
       route: r.route,
       side: r.labelSide,
@@ -33,8 +39,9 @@ const routes = Object.fromEntries(
       more: t(`route.${id}.more`),
       moreHref: pageUrl(lang, r.page),
       mapLabel: t(`route.${id}.mapLabel`),
-      meta: t('route.meta').replace('{m}', String(r.lengthMeters)).replace('{min}', String(r.walkMinutes)),
-      directions: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=walking`,
+      drive,
+      meta: t(drive ? 'route.metaDrive' : 'route.meta').replace('{m}', String(r.lengthMeters)).replace('{min}', String(r.walkMinutes)),
+      directions: `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${drive ? 'driving' : 'walking'}`,
     }];
   }),
 );
@@ -66,6 +73,12 @@ const first = routes[ids[0]];
     </>
   )}
   <div class="map" role="img" aria-label={first.mapLabel} data-house={t('route.house')} data-satellite={t('route.satellite')} data-mapview={t('route.mapView')}></div>
+  {!card && directions && (
+    <div class="below">
+      <p class="meta"><Icon name={first.drive ? 'car-front' : 'footprints'} size={16} /> {first.meta}</p>
+      <a class="btn primary" href={first.directions} target="_blank" rel="noopener"><Icon name="navigation" size={16} /> {t('route.directions')}</a>
+    </div>
+  )}
   {card && (
     <>
       <p class="hint"><Icon name="info" size={16} /> <span data-slot="hint">{first.hint}</span></p>
@@ -204,6 +217,8 @@ const first = routes[ids[0]];
   .picker button { display: inline-flex; align-items: center; gap: .35rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
   .picker button[aria-pressed='true'] { background: var(--sea); color: #fff; }
   .map { height: clamp(16rem, 45vw, 22rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
+  .below { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin-top: .6rem; }
+  .below .meta { margin: 0; }
   .hint { display: flex; gap: .4rem; align-items: flex-start; margin: .7rem 0 0; font-size: .88rem; color: var(--muted); }
   .hint :global(svg) { flex: none; margin-top: .15rem; }
   .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); }

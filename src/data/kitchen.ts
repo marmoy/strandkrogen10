@@ -87,7 +87,7 @@ export const cupboards: Cupboard[] = [
     ],
   },
   {
-    name: { en: "By the ovens", de: "Bei den Backöfen", da: "Ved ovnene" },
+    name: { en: "Above and below the ovens", de: "Über und unter den Backöfen", da: "Over og under ovnene" },
     diagram: "09.png",
     drawers: [
       {
