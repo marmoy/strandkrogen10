@@ -20,7 +20,7 @@ export const categories: { key: Category; icon: string; name: Text }[] = [
 
 export const cupboards: Cupboard[] = [
   {
-    name: { en: "Between the dishwasher and the wall", de: "Zwischen Geschirrspüler und Wand", da: "Mellem opvaskemaskinen og væggen" },
+    name: { en: "Next to the wall", de: "Neben der Wand", da: "Ved siden af væggen" },
     diagram: "01.png",
     drawers: [
       {
@@ -54,7 +54,7 @@ export const cupboards: Cupboard[] = [
     ],
   },
   {
-    name: { en: "Between the oven and the stove", de: "Zwischen Backofen und Kochfeld", da: "Mellem ovnen og kogepladen" },
+    name: { en: "Next to the oven", de: "Neben dem Backofen", da: "Ved siden af ovnen" },
     diagram: "05.png",
     drawers: [
       {
@@ -129,7 +129,7 @@ export const cupboards: Cupboard[] = [
     ],
   },
   {
-    name: { en: "Between the stove and the fridge", de: "Zwischen Kochfeld und Kühlschrank", da: "Mellem kogepladen og køleskabet" },
+    name: { en: "Next to the fridge", de: "Neben dem Kühlschrank", da: "Ved siden af køleskabet" },
     diagram: "15.png",
     drawers: [
       {
@@ -164,7 +164,7 @@ export const cupboards: Cupboard[] = [
     ],
   },
   {
-    name: { en: "By the wine fridge", de: "Beim Weinkühlschrank", da: "Ved vinkøleskabet" },
+    name: { en: "Next to the wine fridge", de: "Neben dem Weinkühlschrank", da: "Ved siden af vinkøleskabet" },
     diagram: "19.png",
     drawers: [
       {

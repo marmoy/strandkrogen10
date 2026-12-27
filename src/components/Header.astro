@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import Flag from './Flag.astro';
 import { languages, langs, useTranslations, type Lang } from '../i18n/ui';
 import { href, pageUrl, sections } from '../lib/guide';
 
@@ -19,7 +20,7 @@ const t = useTranslations(lang);
   </a>
   <nav class="desktop-nav" aria-label={t('nav.menu')}>
     {sections.map((s) => (
-      <a href={pageUrl(lang, s.key)} aria-current={current === s.key ? 'page' : undefined}>{t(`nav.${s.key}`)}</a>
+      <a href={pageUrl(lang, s.key)} aria-current={current === s.key ? 'page' : undefined}><Icon name={s.icon} size={18} /><span>{t(`nav.${s.key}`)}</span></a>
     ))}
   </nav>
   <a class="search" href={href(`${lang}/search/`)}>
@@ -28,8 +29,8 @@ const t = useTranslations(lang);
   </a>
   <nav class="lang" aria-label={t('lang.label')}>
     {langs.map((l) => (
-      <a href={pageUrl(l, slug)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={languages[l].name} data-lang={l}>
-        {languages[l].short}
+      <a href={pageUrl(l, slug)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={languages[l].name} aria-label={languages[l].name} data-lang={l}>
+        <Flag lang={l} />
       </a>
     ))}
   </nav>
@@ -47,14 +48,17 @@ const t = useTranslations(lang);
   .brand { display: flex; align-items: center; gap: .45rem; font-weight: 800; color: var(--sea); text-decoration: none; white-space: nowrap; }
   .logo { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sea); color: #fff; }
   .desktop-nav { display: none; gap: .25rem; margin-left: 1rem; }
-  .desktop-nav a { padding: .4rem .8rem; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; }
+  .desktop-nav a { display: flex; align-items: center; gap: .4rem; padding: .4rem .8rem; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; }
   .desktop-nav a:hover { background: var(--card); }
   .desktop-nav a[aria-current='page'] { background: var(--sea); color: #fff; }
   .search { display: flex; align-items: center; gap: .5rem; margin-left: auto; padding: .5rem .9rem; border-radius: 999px; background: #fff; color: var(--muted); text-decoration: none; box-shadow: var(--shadow-sm); min-width: 0; }
+  .search :global(svg) { flex-shrink: 0; }
   .search span { display: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lang { display: flex; background: #fff; border-radius: 999px; padding: 3px; box-shadow: var(--shadow-sm); }
-  .lang a { padding: .3rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 700; color: var(--muted); text-decoration: none; }
-  .lang a[aria-current='true'] { background: var(--sea); color: #fff; }
+  .lang { gap: 2px; }
+  .lang a { display: grid; place-items: center; padding: .3rem .4rem; border-radius: 999px; text-decoration: none; opacity: .6; transition: opacity .15s; }
+  .lang a:hover { opacity: 1; }
+  .lang a[aria-current='true'] { background: var(--sea); opacity: 1; }
   @media (min-width: 30rem) { .search span { display: inline; } .search { flex: 0 1 18rem; } }
   @media (min-width: 64rem) { .desktop-nav { display: flex; } .site-header { padding: .7rem 2rem; } }
 </style>
