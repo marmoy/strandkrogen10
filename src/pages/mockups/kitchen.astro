@@ -1,0 +1,303 @@
+---
+// MOCKUP of a "Where is it?" kitchen finder (not linked from the site, not indexed).
+// Data is pre-filled from the current kitchen page; items marked `guess` need the owners to confirm the drawer.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../../assets/import/kitchen/*.{jpg,png}', { eager: true });
+const img = (n: string) => Object.entries(imgs).find(([k]) => k.endsWith(`/${n}`))![1].default;
+
+type Item = { name: string; cats: string[]; also?: string[]; guess?: boolean };
+type Drawer = { name: string; photo: string; items: Item[] };
+type Zone = { name: string; diagram: string; drawers: Drawer[] };
+
+const zones: Zone[] = [
+  { name: 'Between the dishwasher and the wall', diagram: '01.png', drawers: [
+    { name: 'Top drawer', photo: '02.jpg', items: [
+      { name: "Children's cutlery", cats: ['kids'], also: ['kids forks', 'kids spoons'] },
+      { name: 'Scissors', cats: ['cooking'] },
+      { name: 'Kitchen scale', cats: ['cooking', 'baking'], also: ['weighing scale'] } ] },
+    { name: 'Middle drawer', photo: '03.jpg', items: [
+      { name: "Children's plates, bowls and cups", cats: ['kids'] },
+      { name: 'Measuring cups', cats: ['baking'], also: ['measuring jug'] },
+      { name: 'Hand mixer', cats: ['baking'], also: ['electric whisk', 'beater'] },
+      { name: 'Hand blender', cats: ['cooking'], also: ['stick blender', 'immersion blender'], guess: true } ] },
+    { name: 'Bottom drawer', photo: '04.jpg', items: [
+      { name: 'Colander', cats: ['cooking'], also: ['sieve', 'strainer'] },
+      { name: 'Grater', cats: ['cooking'] },
+      { name: 'Baking bowls', cats: ['baking'], also: ['mixing bowls'] } ] },
+  ] },
+  { name: 'Between the oven and the stove', diagram: '05.png', drawers: [
+    { name: 'Top drawer', photo: '06.jpg', items: [
+      { name: 'Kitchen knives', cats: ['cooking'], also: ['knife', 'bread knife'] },
+      { name: 'Potato peeler', cats: ['cooking'], also: ['peeler'] },
+      { name: 'Cooking thermometer', cats: ['cooking'], also: ['meat thermometer'] },
+      { name: 'Serving utensils', cats: ['serving'], also: ['ladle', 'salad servers'] },
+      { name: 'Cheese slicer', cats: ['breakfast'], also: ['cheese plane'], guess: true } ] },
+    { name: 'Middle drawer', photo: '07.jpg', items: [
+      { name: 'Bowls for breakfast and snacks', cats: ['breakfast', 'serving'], also: ['cereal bowls'] } ] },
+    { name: 'Bottom drawer', photo: '08.jpg', items: [
+      { name: 'Cake tin', cats: ['baking'] },
+      { name: 'Baking pan', cats: ['baking'], also: ['roasting tin', 'oven dish'] },
+      { name: 'Pie dish', cats: ['baking'], also: ['tart tin', 'quiche dish'] } ] },
+  ] },
+  { name: 'By the ovens', diagram: '09.png', drawers: [
+    { name: 'Cupboard above', photo: '10.jpg', items: [ { name: 'Juicer', cats: ['breakfast'], also: ['citrus press'] } ] },
+    { name: 'Drawer below', photo: '11.jpg', items: [ { name: 'Oven trays', cats: ['cooking', 'baking'], also: ['baking sheet'] } ] },
+  ] },
+  { name: 'Below the stove', diagram: '12.png', drawers: [
+    { name: 'Middle drawer', photo: '13.jpg', items: [
+      { name: 'Pans', cats: ['cooking'], also: ['frying pan', 'skillet'] },
+      { name: 'Lids', cats: ['cooking'] },
+      { name: 'Trivets', cats: ['cooking', 'serving'], also: ['pot stand', 'hot pad'] } ] },
+    { name: 'Bottom drawer', photo: '14.jpg', items: [ { name: 'Pots', cats: ['cooking'], also: ['saucepan'] } ] },
+  ] },
+  { name: 'Between the stove and the fridge', diagram: '15.png', drawers: [
+    { name: 'Top drawer', photo: '16.jpg', items: [
+      { name: 'Cutlery', cats: ['serving'], also: ['forks', 'knives', 'spoons', 'silverware'] },
+      { name: 'Whisk', cats: ['baking', 'cooking'] },
+      { name: 'Spatulas', cats: ['cooking'], also: ['turner'] },
+      { name: 'Garlic press', cats: ['cooking'], guess: true },
+      { name: 'Egg slicer', cats: ['breakfast'], guess: true },
+      { name: 'Pizza cutter', cats: ['serving'], guess: true },
+      { name: 'Can opener', cats: ['cooking'], also: ['tin opener'], guess: true },
+      { name: 'Hand mixer attachments', cats: ['baking'], guess: true },
+      { name: 'Hand blender blade', cats: ['cooking'], guess: true } ] },
+    { name: 'Middle drawer', photo: '17.jpg', items: [ { name: 'Plates (small, large, deep)', cats: ['serving'], also: ['dinner plates', 'soup plates'] } ] },
+    { name: 'Bottom drawer', photo: '18.jpg', items: [ { name: 'Serving bowls, trays and plates', cats: ['serving'], also: ['salad bowl', 'platter'] } ] },
+  ] },
+  { name: 'By the wine fridge', diagram: '19.png', drawers: [
+    { name: 'Top drawer', photo: '20.jpg', items: [
+      { name: 'Wine opener', cats: ['drinks'], also: ['corkscrew'] },
+      { name: 'Bottle opener', cats: ['drinks'], also: ['beer opener'] },
+      { name: 'Nutcracker', cats: ['serving'] } ] },
+    { name: 'Middle drawer', photo: '21.jpg', items: [
+      { name: 'Champagne bucket', cats: ['drinks'], also: ['wine cooler'] },
+      { name: 'Ice bucket', cats: ['drinks'], guess: true },
+      { name: 'Cocktail shaker', cats: ['drinks'], guess: true } ] },
+    { name: 'Bottom drawer', photo: '22.jpg', items: [ { name: 'Wine glasses', cats: ['drinks'] } ] },
+  ] },
+  { name: 'Tall cupboard by the microwave', diagram: '23.png', drawers: [
+    { name: 'Upper shelf', photo: '25.jpg', items: [
+      { name: 'Carafes', cats: ['drinks', 'serving'], also: ['jug', 'pitcher', 'water jug'] },
+      { name: 'Cake stand', cats: ['baking', 'serving'] } ] },
+    { name: 'Glass drawer', photo: '27.jpg', items: [ { name: 'Glasses', cats: ['drinks'], also: ['drinking glasses', 'tumblers'] } ] },
+    { name: 'Cup drawer', photo: '28.jpg', items: [
+      { name: 'Coffee cups', cats: ['breakfast', 'drinks'], also: ['mugs', 'tea cups'] },
+      { name: 'Egg cups', cats: ['breakfast'] } ] },
+    { name: 'Second glass drawer', photo: '29.jpg', items: [
+      { name: 'Cocktail glasses', cats: ['drinks'], guess: true },
+      { name: 'Shot glasses', cats: ['drinks'], guess: true } ] },
+    { name: 'Lower shelves', photo: '30.jpg', items: [
+      { name: 'Kettle', cats: ['breakfast', 'drinks'], also: ['water boiler'] },
+      { name: 'Coffee pot', cats: ['breakfast', 'drinks'], also: ['coffee maker'] },
+      { name: 'Bread baskets', cats: ['breakfast', 'serving'] },
+      { name: 'Teapot', cats: ['breakfast', 'drinks'], guess: true },
+      { name: 'Toaster', cats: ['breakfast'], guess: true },
+      { name: 'Serving trays', cats: ['serving'], guess: true } ] },
+    { name: 'Microwave', photo: '26.jpg', items: [] },
+  ] },
+  { name: 'Below the sink', diagram: '31.png', drawers: [
+    { name: 'Cupboard', photo: '32.jpg', items: [] },
+  ] },
+];
+
+const cats = [
+  { key: 'cooking', label: 'Cooking', icon: 'cooking-pot' },
+  { key: 'baking', label: 'Baking', icon: 'cake-slice' },
+  { key: 'serving', label: 'Serving', icon: 'utensils' },
+  { key: 'drinks', label: 'Drinks & bar', icon: 'wine' },
+  { key: 'breakfast', label: 'Breakfast', icon: 'egg-fried' },
+  { key: 'kids', label: 'Kids', icon: 'baby' },
+];
+
+// Flat index for the search, generated from the zones (no hand-maintained anchors).
+const index = zones.flatMap((z, zi) => z.drawers.flatMap((d, di) => d.items.map((it) => ({ ...it, zone: zi + 1, zoneName: z.name, drawer: d.name, di }))))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+---
+<BaseLayout title="Kitchen (mockup)" lang="en" slug="mockups/kitchen" current="stay" searchable={false} noindex>
+  <div class="wrap kitchen">
+    <p class="mock-note"><Icon name="flask-conical" size={16} /> <span>Mockup of a new kitchen page. Items marked <span class="q">?</span> are guesses: please confirm the drawer.</span></p>
+
+    <h1><span class="h-icon"><Icon name="chef-hat" size={26} /></span> Kitchen</h1>
+
+    <div class="finder card">
+      <label class="search">
+        <Icon name="search" size={20} />
+        <input type="search" placeholder="What are you looking for?" autocomplete="off" />
+      </label>
+      <div class="chips" role="group" aria-label="Browse by category">
+        {cats.map((c) => <button type="button" data-cat={c.key} aria-pressed="false"><Icon name={c.icon} size={16} /> {c.label}</button>)}
+      </div>
+      <ul class="results" hidden>
+        {index.map((it) => (
+          <li data-name={it.name.toLowerCase()} data-also={(it.also ?? []).join('|').toLowerCase()} data-cats={it.cats.join(' ')}>
+            <button type="button" data-zone={it.zone} data-drawer={it.di}>
+              <Image src={img(zones[it.zone - 1].drawers[it.di].photo)} alt="" widths={[160]} sizes="80px" />
+              <span class="r-text">
+                <b>{it.name}{it.guess && <span class="q" title="To confirm">?</span>}</b>
+                <span><span class="num">{it.zone}</span> {it.zoneName} · {it.drawer}</span>
+              </span>
+              <Icon name="chevron-right" size={18} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="empty" hidden>Nothing found. Try another word, or browse the cupboards below.</p>
+    </div>
+
+    <h2>The cupboards</h2>
+    <p class="sub">Tap a cupboard to see what's in each drawer.</p>
+    <div class="overview">
+      {zones.map((z, i) => (
+        <button type="button" class="tile" data-zone={i + 1}>
+          <Image src={img(z.diagram)} alt="" widths={[320]} sizes="160px" />
+          <span><span class="num">{i + 1}</span> {z.name}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="zones">
+      {zones.map((z, i) => (
+        <details class="zone card" id={`zone-${i + 1}`}>
+          <summary>
+            <span class="num big">{i + 1}</span>
+            <span class="z-title">{z.name}<small>{z.drawers.reduce((n, d) => n + d.items.length, 0)} items</small></span>
+            <Icon name="chevron-down" size={20} class="chev" />
+          </summary>
+          <div class="z-body">
+            <Image class="diagram" src={img(z.diagram)} alt={`Diagram: where ${z.name.toLowerCase()} is`} widths={[480, 800]} sizes="(min-width: 40rem) 22rem, 90vw" />
+            {z.drawers.map((d, di) => (
+              <div class="drawer" id={`zone-${i + 1}-${di}`}>
+                <button type="button" class="photo" aria-label={`Show photo: ${d.name}`}>
+                  <Image src={img(d.photo)} alt={`${z.name}: ${d.name}`} widths={[240, 480, 1200]} sizes="(min-width: 40rem) 12rem, 38vw" />
+                </button>
+                <div>
+                  <h3>{d.name}</h3>
+                  {d.items.length ? (
+                    <ul>{d.items.map((it) => <li>{it.name}{it.guess && <span class="q" title="To confirm">?</span>}</li>)}</ul>
+                  ) : <p class="none">{z.name === 'Below the sink' ? 'Contents to be added.' : ''}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+  <dialog class="photo-view"><img alt="" /><p></p></dialog>
+</BaseLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('.finder input')!;
+  const results = document.querySelector<HTMLUListElement>('.results')!;
+  const empty = document.querySelector<HTMLElement>('.finder .empty')!;
+  const rows = [...results.querySelectorAll<HTMLLIElement>('li')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chips button')];
+  let cat = '';
+
+  const update = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const li of rows) {
+      const hit = (!q || li.dataset.name!.includes(q) || li.dataset.also!.split('|').some((a) => a.includes(q))) && (!cat || li.dataset.cats!.split(' ').includes(cat));
+      li.hidden = !hit || (!q && !cat);
+      if (!li.hidden) shown++;
+    }
+    results.hidden = shown === 0;
+    empty.hidden = !(q && shown === 0);
+  };
+  input.addEventListener('input', update);
+  chips.forEach((b) => b.addEventListener('click', () => {
+    cat = cat === b.dataset.cat ? '' : b.dataset.cat!;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.cat === cat)));
+    update();
+  }));
+
+  // Open a cupboard (and highlight a drawer) from a search result or an overview tile.
+  const openZone = (zone: string, drawer?: string) => {
+    const z = document.getElementById(`zone-${zone}`) as HTMLDetailsElement;
+    z.open = true;
+    const target = drawer !== undefined ? document.getElementById(`zone-${zone}-${drawer}`)! : z;
+    target.scrollIntoView({ behavior: 'smooth', block: drawer !== undefined ? 'center' : 'start' });
+    if (drawer !== undefined) { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
+  };
+  results.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button[data-zone]');
+    if (b) openZone(b.dataset.zone!, b.dataset.drawer);
+  });
+  document.querySelectorAll<HTMLButtonElement>('.tile').forEach((t) => t.addEventListener('click', () => openZone(t.dataset.zone!)));
+
+  // Tap a drawer photo to see it full size.
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.photo-view')!;
+  document.querySelectorAll<HTMLButtonElement>('.drawer .photo').forEach((b) => b.addEventListener('click', () => {
+    const im = b.querySelector('img')!;
+    dlg.querySelector('img')!.src = im.currentSrc || im.src;
+    dlg.querySelector('p')!.textContent = im.alt;
+    dlg.showModal();
+  }));
+  dlg.addEventListener('click', () => dlg.close());
+</script>
+
+<style>
+  .kitchen { padding-top: .5rem; }
+  .mock-note { display: flex; gap: .5rem; align-items: flex-start; font-size: .85rem; background: var(--sun-soft); color: #7a5000; border-radius: var(--r-sm); padding: .5rem .8rem; }
+  h1 { display: flex; align-items: center; gap: .7rem; font-size: 1.9rem; margin: 1rem 0 .8rem; }
+  .h-icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sea-soft); color: var(--sea); }
+  h2 { font-size: 1.3rem; margin: 1.8rem 0 .2rem; }
+  .sub { margin: 0 0 .8rem; color: var(--muted); font-size: .95rem; }
+  .q { display: inline-grid; place-items: center; width: 1.1rem; height: 1.1rem; margin-left: .35rem; border-radius: 50%; background: var(--sun-soft); color: #8a5a00; font-size: .7rem; font-weight: 800; vertical-align: middle; }
+  .num { display: inline-grid; place-items: center; min-width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--sea); color: #fff; font-size: .75rem; font-weight: 800; }
+  .num.big { min-width: 2.1rem; height: 2.1rem; font-size: 1rem; }
+
+  .finder { padding: 1rem; position: sticky; top: 4.2rem; z-index: 5; }
+  .search { display: flex; align-items: center; gap: .5rem; background: #fff; border-radius: 999px; padding: .55rem 1rem; box-shadow: inset 0 0 0 2px var(--sea-soft); color: var(--muted); }
+  .search:focus-within { box-shadow: inset 0 0 0 2px var(--sea-2); }
+  .search input { flex: 1; border: 0; outline: 0; font: inherit; font-size: 1rem; background: transparent; color: var(--ink); min-width: 0; }
+  .chips { display: flex; gap: .4rem; overflow-x: auto; margin: .7rem -1rem 0; padding: .1rem 1rem .2rem; scrollbar-width: none; }
+  .chips button { display: inline-flex; align-items: center; gap: .3rem; flex: none; border: 0; border-radius: 999px; padding: .4rem .8rem; font: 700 .85rem var(--font); color: var(--sea); background: var(--sea-soft); cursor: pointer; }
+  .chips button[aria-pressed='true'] { background: var(--sea); color: #fff; }
+  .results { list-style: none; margin: .8rem 0 0; padding: 0; max-height: 50vh; overflow-y: auto; display: grid; gap: .4rem; }
+  .results li[hidden] { display: none; }
+  .results button { display: grid; grid-template-columns: 3.4rem 1fr auto; align-items: center; gap: .7rem; width: 100%; text-align: left; border: 0; background: #fff; border-radius: 12px; padding: .4rem .6rem .4rem .4rem; font: inherit; color: var(--ink); cursor: pointer; box-shadow: var(--shadow-sm); }
+  .results img { width: 3.4rem; height: 3.4rem; object-fit: cover; border-radius: 9px; display: block; }
+  .r-text { display: grid; line-height: 1.3; }
+  .r-text b { font-size: .98rem; }
+  .r-text > span { font-size: .8rem; color: var(--muted); }
+  .r-text .num { min-width: 1.15rem; height: 1.15rem; font-size: .68rem; vertical-align: 1px; margin-right: .15rem; }
+  .empty { margin: .7rem 0 0; color: var(--muted); font-size: .9rem; }
+
+  .overview { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  @media (min-width: 48rem) { .overview { grid-template-columns: repeat(4, 1fr); } }
+  .tile { border: 0; padding: .5rem; background: var(--card); border-radius: var(--r-sm); box-shadow: var(--shadow); text-align: left; font: 700 .82rem/1.3 var(--font); color: var(--ink); cursor: pointer; display: grid; gap: .45rem; }
+  .tile img { width: 100%; height: 5rem; object-fit: contain; background: #fff; border-radius: 9px; display: block; }
+  .tile > span { display: flex; gap: .4rem; align-items: flex-start; }
+
+  .zones { display: grid; gap: .6rem; margin-top: 1.2rem; }
+  .zone { overflow: hidden; scroll-margin-top: 4.5rem; }
+  .zone summary { display: flex; align-items: center; gap: .7rem; padding: .8rem 1rem; cursor: pointer; list-style: none; }
+  .zone summary::-webkit-details-marker { display: none; }
+  .z-title { flex: 1; font-weight: 800; line-height: 1.25; display: grid; }
+  .z-title small { font-weight: 600; color: var(--muted); font-size: .8rem; }
+  .zone :global(.chev) { color: var(--muted); transition: transform .2s; }
+  .zone[open] :global(.chev) { transform: rotate(180deg); }
+  .z-body { padding: 0 1rem 1rem; display: grid; gap: .7rem; }
+  .diagram { width: 100%; max-width: 22rem; height: auto; background: #fff; border-radius: 10px; padding: .3rem; }
+  .drawer { display: grid; grid-template-columns: minmax(7rem, 38%) 1fr; gap: .8rem; align-items: start; padding: .5rem; border-radius: 12px; background: #fff; scroll-margin-top: 12rem; }
+  @media (min-width: 40rem) { .drawer { grid-template-columns: 12rem 1fr; } }
+  .drawer.flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 3px var(--sea-2); } 100% { box-shadow: 0 0 0 3px transparent; } }
+  .photo { border: 0; padding: 0; background: none; cursor: zoom-in; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; display: block; }
+  .drawer h3 { margin: .1rem 0 .3rem; font-size: .95rem; }
+  .drawer ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; line-height: 1.45; }
+  .drawer li::marker { color: var(--sea-2); }
+  .none { margin: 0; color: var(--muted); font-size: .88rem; font-style: italic; }
+
+  .photo-view { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+  .photo-view::backdrop { background: rgba(10, 25, 35, .85); }
+  .photo-view img { display: block; max-width: 96vw; max-height: 84vh; border-radius: 10px; margin: 0 auto; }
+  .photo-view p { color: #fff; text-align: center; margin: .6rem 0 0; font-size: .9rem; }
+</style>

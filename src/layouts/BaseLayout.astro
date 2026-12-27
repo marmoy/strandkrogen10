@@ -15,8 +15,10 @@ interface Props {
   current?: string;
   /** Set to false for pages that shouldn't be in the search index (e.g. English fallbacks). */
   searchable?: boolean;
+  /** Keep the page out of search engines (mockups, drafts). */
+  noindex?: boolean;
 }
-const { title, description, lang, slug, current, searchable = true } = Astro.props;
+const { title, description, lang, slug, current, searchable = true, noindex = false } = Astro.props;
 const t = useTranslations(lang);
 const fullTitle = slug === 'home' ? `${t('site.name')} · Hasmark Strand` : `${title} · ${t('site.name')}`;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
@@ -29,6 +31,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta name="theme-color" content="#f5ede1" />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
     {langs.map((l) => <link rel="alternate" hreflang={l} href={site + pageUrl(l, slug)} />)}
     <meta property="og:title" content={fullTitle} />
