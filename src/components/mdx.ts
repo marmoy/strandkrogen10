@@ -5,5 +5,6 @@ import Video from './Video.astro';
 import PhotoGrid from './PhotoGrid.astro';
 import Checklist from './Checklist.astro';
 import RouteMap from './RouteMap.astro';
+import KitchenFinder from './KitchenFinder.astro';
 
-export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap };
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, KitchenFinder };
