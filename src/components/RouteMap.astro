@@ -47,10 +47,13 @@ const first = routes[ids[0]];
     <>
       <header>
         <span class="icon" data-slot="icon"><Icon name={data.routes[ids[0]].icon} size={24} /></span>
-        <div>
+        <div class="heading">
           <h2 data-slot="title">{first.title}</h2>
           <p class="meta"><Icon name="footprints" size={16} /> <span data-slot="meta">{first.meta}</span></p>
         </div>
+        <a class="btn primary directions" data-slot="directions" href={first.directions} target="_blank" rel="noopener" aria-label={t('route.directions')}>
+          <Icon name="navigation" size={16} /> <span class="label">{t('route.directions')}</span>
+        </a>
       </header>
       <div class="picker" role="group" aria-label={t('route.choose')}>
         {ids.map((id, i) => (
@@ -64,11 +67,10 @@ const first = routes[ids[0]];
   <div class="map" role="img" aria-label={first.mapLabel} data-house={t('route.house')} data-satellite={t('route.satellite')} data-mapview={t('route.mapView')}></div>
   {card && (
     <>
-      <p class="hint"><Icon name="info" size={16} /> <span data-slot="hint">{first.hint}</span></p>
-      <div class="actions">
-        <a class="btn primary" data-slot="directions" href={first.directions} target="_blank" rel="noopener"><Icon name="navigation" size={16} /> {t('route.directions')}</a>
-        <a class="btn" data-slot="more" href={first.moreHref}><span data-slot="moreText">{first.more}</span> <Icon name="arrow-right" size={16} /></a>
-      </div>
+      <p class="hint">
+        <Icon name="info" size={16} />
+        <span><span data-slot="hint">{first.hint}</span> <a class="more" data-slot="more" href={first.moreHref}><span data-slot="moreText">{first.more}</span>&nbsp;→</a></span>
+      </p>
     </>
   )}
 </section>
@@ -190,19 +192,23 @@ const first = routes[ids[0]];
 
 <style>
   .route-map { margin: 1.2rem 0; }
-  .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 1.2rem; }
-  header { display: flex; align-items: center; gap: .8rem; margin-bottom: .9rem; }
-  header .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sun-soft); color: #8a5a00; flex: none; }
-  h2 { margin: 0; font-size: 1.25rem; }
-  .meta { display: flex; align-items: center; gap: .3rem; margin: .15rem 0 0; color: var(--muted); font-size: .92rem; font-weight: 600; }
-  .picker { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1.2rem .8rem; padding: .2rem 1.2rem .4rem; scrollbar-width: none; }
+  .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 1rem 1.2rem 1.1rem; }
+  header { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
+  header .icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 13px; background: var(--sun-soft); color: #8a5a00; flex: none; }
+  .heading { flex: 1; min-width: 0; }
+  h2 { margin: 0; font-size: 1.15rem; line-height: 1.25; }
+  .directions { flex: none; }
+  /* Narrow phones: just the arrow icon, the label is still read out by screen readers. */
+  @media (max-width: 26rem) { .directions { padding: .6rem; } .directions .label { display: none; } }
+  .meta { display: flex; align-items: center; gap: .3rem; margin: .1rem 0 0; color: var(--muted); font-size: .92rem; font-weight: 600; }
+  .picker { display: flex; gap: .4rem; overflow-x: auto; margin: 0 -1.2rem .6rem; padding: .2rem 1.2rem .4rem; scrollbar-width: none; }
   .picker::-webkit-scrollbar { display: none; }
   .picker button { display: inline-flex; align-items: center; gap: .35rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
   .picker button[aria-pressed='true'] { background: var(--sea); color: #fff; }
   .map { height: clamp(16rem, 45vw, 22rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
   .hint { display: flex; gap: .4rem; align-items: flex-start; margin: .7rem 0 0; font-size: .88rem; color: var(--muted); }
   .hint :global(svg) { flex: none; margin-top: .15rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+  .hint .more { font-weight: 700; white-space: nowrap; }
   .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); }
   .btn.primary { background: var(--sea); color: #fff; }
   .btn:hover { filter: brightness(1.05); }

@@ -5,6 +5,6 @@ imported: true
 section: area
 group: hasmark
 order: 3
-icon: baby
+icon: tabler:monkeybar
 ---
 _Diese Seite war auf der alten Website leer._

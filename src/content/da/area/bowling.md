@@ -6,7 +6,7 @@ imported: true
 section: area
 group: otterup
 order: 2
-icon: trophy
+icon: tabler:bowling
 ---
 Du kan booke en bowlingbane [her](https://vnext-booking.flexybox.com/bielers/Package).
 

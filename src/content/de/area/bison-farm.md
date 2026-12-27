@@ -6,7 +6,7 @@ imported: true
 section: area
 group: further
 order: 2
-icon: beef
+icon: lab:bull-head
 ---
 Auf der [Bisonfarm Ditlevsdal](https://www.visitnordfyn.dk/nordfyn/oplevelser/sevaerdigheder/ditlevsdal-bison-farm) (auf Dänisch) können Sie über 300 Bisons sehen.
 

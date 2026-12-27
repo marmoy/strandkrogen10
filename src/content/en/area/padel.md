@@ -6,7 +6,7 @@ imported: true
 section: area
 group: otterup
 order: 1
-icon: trophy
+icon: lab:tennis-racket
 ---
 In Otterup there are 2 indoor padel courts built in 2025 that can be [booked via Matchi](https://www.matchi.se/facilities/skebygf?lang=da).
 

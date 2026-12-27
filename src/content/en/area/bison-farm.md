@@ -6,7 +6,7 @@ imported: true
 section: area
 group: further
 order: 2
-icon: beef
+icon: lab:bull-head
 ---
 At [Ditlevsdal Bison Farm](https://www.visitnordfyn.dk/nordfyn/oplevelser/sevaerdigheder/ditlevsdal-bison-farm) you can see over 300 bison.
 

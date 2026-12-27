@@ -6,7 +6,7 @@ imported: true
 section: area
 group: otterup
 order: 1
-icon: trophy
+icon: lab:tennis-racket
 ---
 I Otterup er der 2 indendørs padelbaner fra 2025, som kan [bookes via Matchi](https://www.matchi.se/facilities/skebygf?lang=da).
 

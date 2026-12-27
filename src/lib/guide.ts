@@ -10,7 +10,7 @@ export const sections: { key: SectionKey; icon: string; groups: string[] }[] = [
   { key: 'arrive', icon: 'luggage', groups: ['arrive'] },
   { key: 'stay', icon: 'sofa', groups: ['house', 'wellness', 'entertainment', 'appliances', 'help'] },
   { key: 'area', icon: 'map', groups: ['hasmark', 'food', 'otterup', 'further'] },
-  { key: 'leave', icon: 'log-out', groups: ['leave'] },
+  { key: 'leave', icon: 'tabler:door-exit', groups: ['leave'] },
 ];
 
 /** Topics featured on the home page ("In the house"). Ids without language prefix. */

@@ -20,9 +20,9 @@ const pages = await getPages(lang);
 const topics = featured.map((slug) => pages.find((p) => p.slug === slug)!).filter(Boolean);
 
 const facts = [
-  { value: '500 m', label: t('fact.beach'), icon: 'umbrella' },
+  { value: '500 m', label: t('fact.beach'), icon: 'waves' },
   { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
-  { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'waves-ladder' },
+  { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'tabler:pool' },
   { value: '20 km', label: t('fact.odense'), icon: 'map-pin' },
 ];
 const tint = { arrive: 'sea', stay: 'dune', area: 'sun', leave: 'coral' };
@@ -46,10 +46,11 @@ const tint = { arrive: 'sea', stay: 'dune', area: 'sun', leave: 'coral' };
     <section class="journey">
       {sections.map((s) => (
         <a class={`journey-card ${tint[s.key]}`} href={pageUrl(lang, s.key)}>
-          <span class="icon"><Icon name={s.icon} size={26} /></span>
-          <h2>{t(`section.${s.key}.title`)}</h2>
-          <p>{t(`section.${s.key}.text`)}</p>
-          <span class="pill">{t('page.open')} <Icon name="arrow-right" size={16} /></span>
+          <span class="icon"><Icon name={s.icon} size={20} /></span>
+          <span class="body">
+            <h2>{t(`section.${s.key}.title`)}</h2>
+            <p>{t(`section.${s.key}.text`)}</p>
+          </span>
         </a>
       ))}
     </section>
@@ -80,19 +81,29 @@ const tint = { arrive: 'sea', stay: 'dune', area: 'sun', leave: 'coral' };
   .facts span { font-size: .8rem; color: var(--muted); line-height: 1.2; }
   @media (min-width: 48rem) { .facts { grid-template-columns: repeat(4, 1fr); } }
 
-  .journey { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-  .journey-card { display: flex; flex-direction: column; background: var(--card); border-radius: var(--r); padding: 1.3rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s; }
-  .journey-card:hover { transform: translateY(-3px); color: var(--ink); }
-  .journey-card .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; }
+  /* Phones: 2 × 2 cards with icon and title on one line; wide screens: one row of four. */
+  .journey { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  @media (min-width: 56rem) { .journey { grid-template-columns: repeat(4, 1fr); gap: .9rem; } }
+  .journey-card { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'icon title' 'text text'; align-items: center; align-content: start; gap: .5rem .6rem; background: var(--card); border-radius: var(--r); padding: .8rem .85rem .9rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .15s; }
+  .journey-card:hover { transform: translateY(-2px); color: var(--ink); }
+  .journey-card .body { display: contents; }
+  .journey-card .icon { grid-area: icon; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 11px; }
   .sea .icon { background: var(--sea-soft); color: var(--sea); }
   .dune .icon { background: var(--dune-soft); color: #4b6640; }
   .sun .icon { background: var(--sun-soft); color: #8a5a00; }
   .coral .icon { background: var(--coral-soft); color: #9a3f2b; }
-  .journey-card h2 { margin: .8rem 0 .25rem; font-size: 1.2rem; }
-  .journey-card p { margin: 0 0 1rem; color: var(--muted); font-size: .95rem; flex: 1; }
-  .pill { align-self: flex-start; display: inline-flex; align-items: center; gap: .3rem; background: var(--sea); color: #fff; border-radius: 999px; padding: .35rem .9rem; font-size: .85rem; font-weight: 700; }
+  .journey-card h2 { grid-area: title; margin: 0; font-size: 1.02rem; line-height: 1.2; }
+  .journey-card p { grid-area: text; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.4; align-self: start; }
+  @media (min-width: 56rem) { .journey-card { padding: 1rem 1.1rem 1.1rem; } .journey-card p { font-size: .9rem; } }
 
   .beach-widget { margin-top: 1.4rem; }
   .section-title { margin: 2.4rem 0 .9rem; font-size: 1.35rem; }
-  .welcome { margin: 2.4rem auto 0; max-width: var(--content); padding: 1.5rem; }
+  .welcome { margin-top: 2.4rem; padding: 1.5rem; }
+  .welcome > :global(p) { max-width: var(--content); }
+  /* On wide screens the two videos sit side by side, so the card can use the full width. */
+  @media (min-width: 48rem) {
+    .welcome { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+    .welcome > :global(*) { grid-column: 1 / -1; }
+    .welcome > :global(lite-youtube) { grid-column: auto; }
+  }
 </style>

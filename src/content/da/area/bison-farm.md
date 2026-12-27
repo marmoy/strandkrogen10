@@ -6,7 +6,7 @@ imported: true
 section: area
 group: further
 order: 2
-icon: beef
+icon: lab:bull-head
 ---
 På [Ditlevsdal Bisonfarm](https://www.visitnordfyn.dk/nordfyn/oplevelser/sevaerdigheder/ditlevsdal-bison-farm) kan du se over 300 bisonokser.
 

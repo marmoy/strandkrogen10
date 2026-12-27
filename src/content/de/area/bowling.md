@@ -6,7 +6,7 @@ imported: true
 section: area
 group: otterup
 order: 2
-icon: trophy
+icon: tabler:bowling
 ---
 Eine Bowlingbahn können Sie [hier buchen](https://vnext-booking.flexybox.com/bielers/Package) (auf Dänisch).
 

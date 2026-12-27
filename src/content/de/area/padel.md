@@ -6,7 +6,7 @@ imported: true
 section: area
 group: otterup
 order: 1
-icon: trophy
+icon: lab:tennis-racket
 ---
 In Otterup gibt es 2 Padel-Hallenplätze, die 2025 gebaut wurden. Sie können [über Matchi gebucht werden](https://www.matchi.se/facilities/skebygf?lang=da) (auf Dänisch).
 

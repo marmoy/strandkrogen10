@@ -5,6 +5,6 @@ imported: true
 section: area
 group: otterup
 order: 3
-icon: baby
+icon: tabler:monkeybar
 ---
 _Denne side var tom på det gamle website._

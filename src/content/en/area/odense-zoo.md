@@ -6,7 +6,7 @@ imported: true
 section: area
 group: further
 order: 1
-icon: ferris-wheel
+icon: lab:elephant
 ---
 [
 

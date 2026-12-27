@@ -1,6 +1,8 @@
 ---
-// Renders a Lucide icon by its kebab-case name, e.g. <Icon name="waves-ladder" />.
-// Browse names at https://lucide.dev/icons
+// Renders an icon by name. All three sets share the same 24px outline style.
+// - Lucide (default):        <Icon name="waves" />          https://lucide.dev/icons
+// - Lucide Lab, "lab:":      <Icon name="lab:bull-head" />   https://lucide.dev/lab (not in the Lucide search)
+// - Tabler, "tabler:":       <Icon name="tabler:pool" />     https://tabler.io/icons
 import * as lucide from '@lucide/astro';
 
 interface Props {
@@ -10,10 +12,31 @@ interface Props {
   label?: string;
 }
 const { name, size = 24, class: className, label } = Astro.props;
-const pascal = name.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
+const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
+
+// Raw SVG files from the extra sets, loaded only when used (build time only; nothing ships to the browser).
+const raw = {
+  lab: import.meta.glob<string>('/node_modules/@lucide/lab/icons/*.svg', { query: '?raw', import: 'default' }),
+  tabler: import.meta.glob<string>('/node_modules/@tabler/icons/icons/outline/*.svg', { query: '?raw', import: 'default' }),
+};
+const [set, file] = name.includes(':') ? name.split(':') : [null, name];
+let svg: string | undefined;
+if (set === 'lab' || set === 'tabler') {
+  const dir = set === 'lab' ? '/node_modules/@lucide/lab/icons/' : '/node_modules/@tabler/icons/icons/outline/';
+  const load = raw[set][`${dir}${file}.svg`];
+  if (load) {
+    svg = (await load())
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/\s(width|height|class)="[^"]*"/g, '')
+      .replace('<svg', `<svg width="${size}" height="${size}" class="${['icon', className].filter(Boolean).join(' ')}" ${a11y}`);
+  } else {
+    console.warn(`[Icon] unknown icon "${name}", using "info"`);
+  }
+}
+const pascal = file.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 // The package root exports both canonical icons and their aliases (e.g. Waves).
 const all = lucide as unknown as Record<string, any>;
-const Lucide = all[pascal] ?? all.Info;
-if (!(pascal in all)) console.warn(`[Icon] unknown icon "${name}", using "info"`);
+const Lucide = (set ? undefined : all[pascal]) ?? all.Info;
+if (!set && !(pascal in all)) console.warn(`[Icon] unknown icon "${name}", using "info"`);
 ---
-<Lucide size={size} class={className} aria-hidden={label ? undefined : 'true'} aria-label={label} role={label ? 'img' : undefined} />
+{svg ? <Fragment set:html={svg} /> : <Lucide size={size} class={className} aria-hidden={label ? undefined : 'true'} aria-label={label} role={label ? 'img' : undefined} />}

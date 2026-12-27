@@ -6,7 +6,7 @@
  ],
  "routes": {
   "beach": {
-   "icon": "umbrella",
+   "icon": "waves",
    "page": "area/beach",
    "labelSide": "left",
    "lengthMeters": 510,
@@ -172,7 +172,7 @@
    ]
   },
   "minigolf": {
-   "icon": "flag",
+   "icon": "tabler:golf",
    "page": "area/mini-golf",
    "labelSide": "left",
    "lengthMeters": 610,
