@@ -67,10 +67,10 @@ const first = routes[ids[0]];
   <div class="map" role="img" aria-label={first.mapLabel} data-house={t('route.house')} data-satellite={t('route.satellite')} data-mapview={t('route.mapView')}></div>
   {card && (
     <>
-      <p class="hint">
-        <Icon name="info" size={16} />
-        <span><span data-slot="hint">{first.hint}</span> <a class="more" data-slot="more" href={first.moreHref}><span data-slot="moreText">{first.more}</span>&nbsp;→</a></span>
-      </p>
+      <div class="foot">
+        <p class="hint"><Icon name="info" size={16} /> <span data-slot="hint">{first.hint}</span></p>
+        <a class="btn more" data-slot="more" href={first.moreHref}><span data-slot="moreText">{first.more}</span> <Icon name="arrow-right" size={16} /></a>
+      </div>
     </>
   )}
 </section>
@@ -206,9 +206,11 @@ const first = routes[ids[0]];
   .picker button { display: inline-flex; align-items: center; gap: .35rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
   .picker button[aria-pressed='true'] { background: var(--sea); color: #fff; }
   .map { height: clamp(16rem, 45vw, 22rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
-  .hint { display: flex; gap: .4rem; align-items: flex-start; margin: .7rem 0 0; font-size: .88rem; color: var(--muted); }
+  /* Hint and page button share a line on wide screens; on phones the button wraps below. */
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .75rem; }
+  .hint { flex: 1 1 18rem; display: flex; gap: .4rem; align-items: flex-start; margin: 0; font-size: .88rem; color: var(--muted); }
   .hint :global(svg) { flex: none; margin-top: .15rem; }
-  .hint .more { font-weight: 700; white-space: nowrap; }
+  .more { flex: none; }
   .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .5rem 1rem; border-radius: 999px; font-weight: 700; font-size: .9rem; text-decoration: none; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); }
   .btn.primary { background: var(--sea); color: #fff; }
   .btn:hover { filter: brightness(1.05); }
