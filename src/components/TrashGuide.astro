@@ -1,0 +1,150 @@
+---
+// "Where does it go?" for trash: a search over common items, and one card per type with the
+// official Danish pictograms, examples and where it ends up. All data lives in src/data/trash.ts.
+// Use in the trash page as <TrashGuide />.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { cards, items, dests } from '../data/trash';
+import { isLang, useTranslations } from '../i18n/ui';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+const imgs = import.meta.glob<{ default: ImageMetadata }>('../assets/import/trash/*.{jpg,png}', { eager: true });
+const img = (file: string) => {
+  const hit = Object.entries(imgs).find(([k]) => k.endsWith(`/${file}`));
+  if (!hit) throw new Error(`[TrashGuide] missing image src/assets/import/trash/${file}`);
+  return hit[1].default;
+};
+const card = (key: string) => cards.find((c) => c.key === key)!;
+const sorted = [...items].sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang));
+const words = (it: (typeof items)[number]) =>
+  [it.name[lang], ...(it.also?.[lang] ?? []), ...(lang === 'en' ? [] : it.also?.en ?? []), it.name.da].join('|').toLowerCase();
+---
+<div class="trash-guide">
+  <div class="lookup card" data-pagefind-ignore>
+    <p class="l-title">{t('trash.lookup')}</p>
+    <label class="search">
+      <Icon name="search" size={20} />
+      <input type="search" placeholder={t('trash.search')} autocomplete="off" enterkeyhint="search" aria-label={t('trash.lookup')} />
+    </label>
+    <ul class="results" hidden>
+      {sorted.map((it) => {
+        const c = card(it.card);
+        return (
+          <li data-words={words(it)} hidden>
+            <a href={`#trash-${c.key}`} data-card={c.key}>
+              <span class="r-sign" style={`background:${c.color}`}>
+                {c.signs.length ? <Image src={img(it.sign ?? c.signs[0])} alt="" widths={[96]} sizes="40px" /> : <Icon name={c.icon!} size={22} />}
+              </span>
+              <span class="r-text">
+                <b>{it.name[lang]}</b>
+                <span>{c.name[lang]}{it.note && <> · {it.note[lang]}</>}</span>
+                <span class="r-dest"><span class={`dest d-${c.dest}`}>{t(`trash.dest.${c.dest}`)}</span></span>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="empty" hidden>{t('trash.nothing')}</p>
+  </div>
+
+  <div class="cards">
+    {cards.map((c) => (
+      <article class="t-card card" id={`trash-${c.key}`} style={`--c:${c.color}`}>
+        <header>
+          <div class="signs">
+            {c.signs.length
+              ? c.signs.map((s) => <Image src={img(s)} alt={c.signAlt?.[lang] ?? ''} widths={[96, 192]} sizes="48px" />)
+              : <span class="sign-icon"><Icon name={c.icon!} size={26} /></span>}
+          </div>
+          <h3>{c.name[lang]}{c.dk.toLowerCase() !== c.name[lang].toLowerCase() && <small lang="da">{c.dk}</small>}</h3>
+        </header>
+        <p class="yes">{c.yes[lang]}</p>
+        {c.no && <p class="no"><b>{t('trash.not')}</b> {c.no[lang]}</p>}
+        <p class="route">
+          <span class="how"><Icon name={c.howIcon} size={16} /> {c.how[lang]}</span>
+          {!c.either && <Icon name="arrow-right" size={16} class="arrow" />}
+          {dests[c.dest].href
+            ? <a class={`dest d-${c.dest}`} href={dests[c.dest].href}>{t(`trash.dest.${c.dest}`)}</a>
+            : <span class={`dest d-${c.dest}`}>{t(`trash.dest.${c.dest}`)}</span>}
+        </p>
+      </article>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.trash-guide').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('.lookup input')!;
+    const results = root.querySelector<HTMLUListElement>('.results')!;
+    const empty = root.querySelector<HTMLElement>('.lookup .empty')!;
+    const rows = [...results.querySelectorAll<HTMLLIElement>('li')];
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      for (const li of rows) {
+        li.hidden = !q || !li.dataset.words!.includes(q);
+        if (!li.hidden) shown++;
+      }
+      results.hidden = shown === 0;
+      empty.hidden = !(q && shown === 0);
+    };
+    input.addEventListener('input', update);
+    // A result jumps to its card and highlights it.
+    results.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-card]');
+      if (!a) return;
+      e.preventDefault();
+      const target = root.querySelector<HTMLElement>(`#trash-${a.dataset.card}`)!;
+      target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash');
+    });
+  });
+</script>
+
+<style>
+  .trash-guide { margin: 1rem 0 1.5rem; }
+  .lookup { padding: 1rem 1.1rem; margin-bottom: 1rem; }
+  .l-title { margin: 0 0 .6rem; font-weight: 800; }
+  .search { display: flex; align-items: center; gap: .5rem; background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: .55rem .9rem; color: var(--muted); }
+  .search:focus-within { border-color: var(--sea-2); }
+  .search input { border: 0; outline: 0; font: inherit; flex: 1; min-width: 0; background: transparent; color: var(--ink); }
+  .results { list-style: none; margin: .7rem 0 0; padding: 0; max-height: 22rem; overflow-y: auto; }
+  .results li + li { border-top: 1px solid var(--line); }
+  .results a { display: flex; align-items: center; gap: .7rem; padding: .5rem .2rem; text-decoration: none; color: var(--ink); }
+  .results a:hover { background: var(--sea-soft); border-radius: 10px; }
+  .r-sign { flex-shrink: 0; align-self: flex-start; margin-top: .15rem; width: 2.5rem; height: 2.5rem; border-radius: 8px; overflow: hidden; display: grid; place-items: center; color: #fff; }
+  .results .r-sign :global(img) { width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+  .r-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .r-text span { color: var(--muted); font-size: .85rem; }
+  .r-dest { margin-top: .25rem; }
+  .r-text .dest { color: #fff; font-size: .75rem; }
+  .empty { margin: .6rem 0 0; color: var(--muted); font-size: .9rem; }
+
+  .cards { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+  @media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
+  .t-card { padding: .9rem 1rem 1rem; border-top: 5px solid var(--c); display: flex; flex-direction: column; gap: .45rem; scroll-margin: 6rem; }
+  .t-card.flash { animation: flash 1.6s ease-out; }
+  @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px var(--c); } 100% { box-shadow: var(--shadow); } }
+  .t-card header { display: flex; align-items: center; gap: .7rem; }
+  .signs { display: flex; gap: .3rem; flex-shrink: 0; }
+  .t-card .signs :global(img) { width: 3rem; height: 3rem; object-fit: cover; border-radius: 8px; margin: 0; display: block; }
+  .sign-icon { width: 3rem; height: 3rem; border-radius: 8px; background: var(--c); color: #fff; display: grid; place-items: center; }
+  .t-card h3 { margin: 0; font-size: 1.05rem; line-height: 1.25; display: flex; flex-direction: column; }
+  .t-card h3 small { font-weight: 600; font-style: italic; color: var(--muted); font-size: .8rem; }
+  .t-card p { margin: 0; font-size: .93rem; line-height: 1.45; }
+  .no { color: var(--muted); }
+  .route { margin-top: auto !important; padding-top: .35rem; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .45rem; font-size: .88rem !important; }
+  .how { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; }
+  .route :global(.arrow) { color: var(--muted); }
+
+  .dest { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 800; line-height: 1.3; color: #fff; text-decoration: none; }
+  a.dest:hover { color: #fff; filter: brightness(1.1); }
+  .d-darkBin { background: #2b3034; }
+  .d-greenBin { background: #3f7a2e; }
+  .d-station { background: var(--sea); }
+  .d-store { background: #8a5a00; }
+  .d-centre { background: #7c3aed; }
+</style>

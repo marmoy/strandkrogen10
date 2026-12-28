@@ -6,15 +6,16 @@
 //
 // <figcaption>Top drawer</figcaption>
 // </figure>
-interface Props { columns?: 2 | 3 | 4 }
-const { columns = 2 } = Astro.props;
+// fit="contain": show whole images (product shots on white) instead of cropping them to 4:3.
+interface Props { columns?: 2 | 3 | 4; fit?: 'cover' | 'contain' }
+const { columns = 2, fit = 'cover' } = Astro.props;
 ---
-<div class="photo-grid" style={`--cols:${columns}`}><slot /></div>
+<div class="photo-grid" style={`--cols:${columns};--fit:${fit}`}><slot /></div>
 
 <style>
   .photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0; }
   @media (min-width: 40rem) { .photo-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .75rem; } }
   .photo-grid :global(p), .photo-grid :global(figure) { margin: 0; }
-  .photo-grid :global(img) { margin: 0; aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+  .photo-grid :global(img) { margin: 0; aspect-ratio: 4 / 3; object-fit: var(--fit, cover); background: #fff; }
   .photo-grid :global(figcaption) { font-size: .85rem; font-weight: 700; color: var(--muted); margin-top: .3rem; text-align: center; }
 </style>

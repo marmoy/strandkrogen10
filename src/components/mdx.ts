@@ -7,5 +7,6 @@ import Checklist from './Checklist.astro';
 import RouteMap from './RouteMap.astro';
 import RunMap from './RunMap.astro';
 import KitchenFinder from './KitchenFinder.astro';
+import TrashGuide from './TrashGuide.astro';
 
-export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder };
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder, TrashGuide };
