@@ -1,16 +1,18 @@
 ---
 // One map with every place in "The area", switching between how far away it is:
 // walking distance (Hasmark), about 10 minutes by car (Otterup) and 20–30 minutes (Odense area).
+// Pins are coloured by category; next to the map (below it on phones) is a list of the places shown.
 // Places and coordinates live in src/data/places.ts; names and icons come from the guide pages.
 import Icon from './Icon.astro';
 import routes from '../data/routes.json';
-import { places, zones, type Zone } from '../data/places';
+import { categories, places, zones, type Category, type Zone } from '../data/places';
 import { isLang, useTranslations } from '../i18n/ui';
 import { getPages, pageUrl } from '../lib/guide';
 
 const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
 const t = useTranslations(lang);
 const pages = await getPages(lang);
+const defaultZone: Zone = 'walk';
 
 const markers = places.map((p) => {
   const page = pages.find((x) => x.slug === p.page);
@@ -19,6 +21,7 @@ const markers = places.map((p) => {
   const name = typeof p.name === 'object' ? p.name[lang] : p.name;
   return {
     zone: p.zone,
+    cat: p.cat,
     lat: p.lat,
     lng: p.lng,
     icon: p.icon ?? page.entry.data.icon,
@@ -29,40 +32,72 @@ const markers = places.map((p) => {
   };
 });
 const icons = [...new Set(markers.map((m) => m.icon))];
-const defaultZones: Zone[] = ['walk'];
+const cats = Object.keys(categories) as Category[];
+const collator = new Intl.Collator(lang);
+// The list, grouped by category; each item keeps its index into `markers` so it can open its pin.
+const groups = cats
+  .map((cat) => ({
+    cat,
+    items: markers
+      .map((m, i) => ({ ...m, i }))
+      .filter((m) => m.cat === cat)
+      .sort((a, b) => collator.compare(a.name || a.title, b.name || b.title)),
+  }))
+  .filter((g) => g.items.length > 0);
+const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
 ---
-<section class="area-map card" data-markers={JSON.stringify(markers)} data-pagefind-ignore>
+<section class="area-map card" style={colorVars} data-markers={JSON.stringify(markers)} data-pagefind-ignore>
   {icons.map((name) => <template data-icon={name}><Icon name={name} size={16} /></template>)}
   <template data-icon="house"><Icon name="house" size={16} /></template>
   <header>
     <h2><Icon name="map-pinned" size={22} /> {t('areaMap.title')}</h2>
     <div class="zones" role="group" aria-label={t('areaMap.zones')}>
       {zones.map((z) => (
-        <button type="button" data-zone={z} aria-pressed={String(defaultZones.includes(z))}>
-          <span class={`dot zone-${z}`} aria-hidden="true"></span>{t(`areaMap.zone.${z}`)}
-        </button>
+        <button type="button" data-zone={z} aria-pressed={String(z === defaultZone)}>{t(`areaMap.zone.${z}`)}</button>
       ))}
     </div>
   </header>
-  <div
-    class="map"
-    role="img"
-    aria-label={t('areaMap.label')}
-    data-house={t('route.house')}
-    data-house-at={JSON.stringify(routes.house)}
-    data-satellite={t('route.satellite')}
-    data-mapview={t('route.mapView')}
-    data-more={t('areaMap.more')}
-    data-directions={t('route.directions')}
-  ></div>
+  <div class="body">
+    <div
+      class="map"
+      role="img"
+      aria-label={t('areaMap.label')}
+      data-house={t('route.house')}
+      data-house-at={JSON.stringify(routes.house)}
+      data-satellite={t('route.satellite')}
+      data-mapview={t('route.mapView')}
+      data-more={t('areaMap.more')}
+      data-directions={t('route.directions')}
+    ></div>
+    <div class="list">
+      {groups.map((g) => (
+        <section class="group" data-cat={g.cat}>
+          <h3><span class="swatch" style={`background: var(--cat-${g.cat})`}></span>{t(`areaMap.cat.${g.cat}`)}</h3>
+          <ul>
+            {g.items.map((m) => (
+              <li data-zone={m.zone} hidden={m.zone !== defaultZone}>
+                <button type="button" data-i={m.i}>
+                  <span class="badge" style={`background: var(--cat-${m.cat})`}><Icon name={m.icon} size={15} /></span>
+                  <span class="label">
+                    <span class="main">{m.name || m.title}</span>
+                    {m.name && <span class="sub">{m.title}</span>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
 </section>
 
 <script>
   import 'leaflet/dist/leaflet.css';
-  import type { LayerGroup } from 'leaflet';
+  import type { LayerGroup, Marker as LMarker } from 'leaflet';
   import { createBaseMap, whenVisible } from '../lib/leaflet-base';
 
-  type Marker = { zone: string; lat: number; lng: number; icon: string; title: string; name: string; href: string; directions: string };
+  type Marker = { zone: string; cat: string; lat: number; lng: number; icon: string; title: string; name: string; href: string; directions: string };
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -70,15 +105,37 @@ const defaultZones: Zone[] = ['walk'];
     const markers = JSON.parse(section.dataset.markers!) as Marker[];
     const el = section.querySelector<HTMLElement>('.map')!;
     const buttons = [...section.querySelectorAll<HTMLButtonElement>('.zones button')];
+    const items = [...section.querySelectorAll<HTMLLIElement>('.list li')];
+    const groups = [...section.querySelectorAll<HTMLElement>('.list .group')];
     const icon = (name: string) => section.querySelector<HTMLTemplateElement>(`template[data-icon="${name}"]`)!.innerHTML;
+    const zone = () => buttons.find((b) => b.getAttribute('aria-pressed') === 'true')!.dataset.zone!;
     let show: (() => void) | undefined;
+    let focus: ((i: number) => void) | undefined;
+
+    // The list shows the places of the selected distance; works before the map has loaded.
+    const updateList = () => {
+      const z = zone();
+      items.forEach((li) => (li.hidden = li.dataset.zone !== z));
+      groups.forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])')));
+    };
+    updateList();
 
     // One distance at a time: tapping a button switches the map to that zone.
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
         if (btn.getAttribute('aria-pressed') === 'true') return;
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        updateList();
         show?.();
+      }),
+    );
+
+    // Tap a place in the list to open its pin on the map.
+    section.querySelectorAll<HTMLButtonElement>('.list button').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.i);
+        if (focus) focus(i);
+        else el.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }),
     );
 
@@ -93,31 +150,33 @@ const defaultZones: Zone[] = ['walk'];
       }).bindTooltip(el.dataset.house!, { direction: 'top', offset: [0, -14], className: 'pin-label' }).addTo(map);
 
       const layers = new Map<string, LayerGroup>();
-      for (const m of markers) {
+      const pins: LMarker[] = [];
+      markers.forEach((m, i) => {
         const group = layers.get(m.zone) ?? layers.set(m.zone, L.layerGroup()).get(m.zone)!;
-        const label = m.name ? `${m.title}: ${m.name}` : m.title;
-        L.marker([m.lat, m.lng], {
-          icon: L.divIcon({ className: `pin zone-${m.zone}`, html: icon(m.icon), iconSize: [30, 30], iconAnchor: [15, 15] }),
+        const label = m.name ? `${m.name} · ${m.title}` : m.title;
+        pins[i] = L.marker([m.lat, m.lng], {
+          icon: L.divIcon({ className: `pin cat-${m.cat}`, html: icon(m.icon), iconSize: [30, 30], iconAnchor: [15, 15] }),
           title: label,
         })
           .bindTooltip(esc(label), { direction: 'top', offset: [0, -14], className: 'pin-label' })
           .bindPopup(
-            `<p class="pop-title">${esc(m.title)}</p>${m.name ? `<p class="pop-name">${esc(m.name)}</p>` : ''}` +
+            `<p class="pop-title">${esc(m.name || m.title)}</p>${m.name ? `<p class="pop-name">${esc(m.title)}</p>` : ''}` +
               `<p class="pop-links"><a href="${m.href}">${esc(el.dataset.more!)}</a> · ` +
               `<a href="${m.directions}" target="_blank" rel="noopener">${esc(el.dataset.directions!)}</a></p>`,
             { className: 'area-pop', closeButton: false, offset: [0, -10] },
           )
           .addTo(group);
-      }
+      });
 
       let first = true;
       show = () => {
-        const on = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.zone!);
+        const on = zone();
+        map.closePopup();
         const points: [number, number][] = [];
-        layers.forEach((layer, zone) => {
-          if (on.includes(zone)) {
+        layers.forEach((layer, z) => {
+          if (z === on) {
             layer.addTo(map);
-            markers.filter((m) => m.zone === zone).forEach((m) => points.push([m.lat, m.lng]));
+            markers.filter((m) => m.zone === z).forEach((m) => points.push([m.lat, m.lng]));
           } else layer.remove();
         });
         // Show the house too, unless it's far away compared with the places themselves (Otterup):
@@ -127,6 +186,12 @@ const defaultZones: Zone[] = ['walk'];
         if (map.distance(bounds.getCenter(), house) < 2 * size) bounds.extend(house);
         map.fitBounds(bounds, { paddingTopLeft: [36, 64], paddingBottomRight: [36, 36], maxZoom: 16, animate: !first });
         first = false;
+      };
+      focus = (i: number) => {
+        // On phones the list is under the map: bring the map into view first.
+        if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        map.setView(pins[i].getLatLng(), Math.max(map.getZoom(), 15));
+        pins[i].openPopup();
       };
       show();
     });
@@ -138,23 +203,38 @@ const defaultZones: Zone[] = ['walk'];
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .75rem; }
   h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.15rem; }
   .zones { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .zones button { display: inline-flex; align-items: center; gap: .4rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .zones button { flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
   .zones button[aria-pressed='true'] { background: var(--sea); color: #fff; }
-  .dot { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
-  .map { height: clamp(20rem, 60vw, 30rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
 
-  .zone-walk { background: #1f5f7a; }
-  .zone-otterup { background: #4f7a3a; }
-  .zone-further { background: #b5651d; }
+  /* Phones: list under the map. Wide screens: list to the right of the map, same height. */
+  .body { display: grid; gap: 1rem; }
+  .map { height: clamp(20rem, 60vw, 30rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
+  @media (min-width: 52rem) {
+    .body { grid-template-columns: minmax(0, 1fr) 17rem; }
+    .list { height: 30rem; overflow-y: auto; }
+  }
+
+  .list h3 { display: flex; align-items: center; gap: .45rem; margin: .2rem 0 .3rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .list .group + .group { margin-top: .8rem; }
+  .swatch { width: .65rem; height: .65rem; border-radius: 50%; }
+  .list ul { list-style: none; margin: 0; padding: 0; }
+  .list button { display: flex; align-items: center; gap: .6rem; width: 100%; padding: .35rem .4rem; border: 0; border-radius: 10px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .list button:hover { background: var(--sea-soft); }
+  .badge { display: grid; place-items: center; flex: none; width: 1.9rem; height: 1.9rem; border-radius: 50%; color: #fff; }
+  .label { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+  .main { font-weight: 700; font-size: .92rem; }
+  .sub { font-size: .8rem; color: var(--muted); }
 
   .map :global(img) { margin: 0; border-radius: 0; }
   .map:not(.is-satellite) :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
   .map :global(.view-toggle) { font: 700 .82rem var(--font); color: var(--sea); background: #fff; border: 0; border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); cursor: pointer; }
   .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
   .map :global(.pin-house) { background: #d9534f; }
-  .map :global(.pin.zone-walk) { background: #1f5f7a; }
-  .map :global(.pin.zone-otterup) { background: #4f7a3a; }
-  .map :global(.pin.zone-further) { background: #b5651d; }
+  .map :global(.pin.cat-nature) { background: var(--cat-nature); }
+  .map :global(.pin.cat-food) { background: var(--cat-food); }
+  .map :global(.pin.cat-shopping) { background: var(--cat-shopping); }
+  .map :global(.pin.cat-fun) { background: var(--cat-fun); }
+  .map :global(.pin.cat-kids) { background: var(--cat-kids); }
   .map :global(.pin-label) { font: 700 .78rem var(--font); color: var(--ink); border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); padding: .15rem .45rem; }
   .map :global(.area-pop .leaflet-popup-content) { margin: .6rem .8rem; font: .9rem var(--font); }
   .map :global(.area-pop p) { margin: 0; }
