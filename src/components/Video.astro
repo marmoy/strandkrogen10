@@ -1,12 +1,17 @@
 ---
 // <Video id="YouTubeId" title="What the video shows" />
 // Uses lite-youtube: nothing loads from YouTube until the guest presses play.
+import Icon from './Icon.astro';
 interface Props { id: string; title: string }
 const { id, title } = Astro.props;
 ---
-<lite-youtube videoid={id} playlabel={title} params="rel=0&modestbranding=1" class="video" style={`background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')`}>
-  <a href={`https://www.youtube.com/watch?v=${id}`} class="lty-playbtn" title={title}><span class="lyt-visually-hidden">{title}</span></a>
-</lite-youtube>
+<figure class="video">
+  <lite-youtube videoid={id} playlabel={title} params="rel=0&modestbranding=1" style={`background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')`}>
+    <a href={`https://www.youtube.com/watch?v=${id}`} class="lyt-playbtn lty-playbtn" title={title}><span class="lyt-visually-hidden">{title}</span></a>
+    <span class="video-badge" aria-hidden="true"><Icon name="play" size={13} /> Video</span>
+  </lite-youtube>
+  <figcaption><Icon name="circle-play" size={16} /> {title}</figcaption>
+</figure>
 
 <script>
   import 'lite-youtube-embed/src/lite-yt-embed.js';
@@ -14,5 +19,24 @@ const { id, title } = Astro.props;
 
 <style is:global>
   @import 'lite-youtube-embed/src/lite-yt-embed.css';
-  lite-youtube.video { border-radius: var(--r-sm); margin: 1rem 0; max-width: 100%; }
+  figure.video { margin: 1rem 0; }
+  figure.video lite-youtube { border-radius: var(--r-sm); max-width: 100%; overflow: hidden; }
+  /* Undo the generic .prose iframe rules (margin, aspect-ratio, height:auto), which made the
+     player shorter than the poster once it was clicked. */
+  .prose figure.video lite-youtube > iframe { margin: 0; height: 100%; aspect-ratio: auto; border-radius: 0; }
+  /* Always show the red YouTube button, not the grey one. */
+  figure.video .lty-playbtn { filter: none; }
+  figure.video .video-badge {
+    position: absolute; top: .6rem; left: .6rem; z-index: 2; pointer-events: none;
+    display: inline-flex; align-items: center; gap: .3rem;
+    background: rgb(0 0 0 / 65%); color: #fff; font-size: .78rem; font-weight: 700;
+    padding: .25rem .55rem; border-radius: 999px; letter-spacing: .02em;
+  }
+  figure.video .video-badge svg { fill: currentColor; }
+  figure.video lite-youtube.lyt-activated .video-badge { display: none; }
+  figure.video figcaption {
+    display: flex; align-items: center; gap: .35rem; margin-top: .45rem;
+    color: var(--muted); font-size: .9rem; font-weight: 600;
+  }
+  figure.video figcaption svg { flex-shrink: 0; color: var(--sea); }
 </style>
