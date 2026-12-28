@@ -1,13 +1,13 @@
 ---
 title: "Bowling"
+description: "Bowling and HyperBowling at Bielers in Otterup, about 10 minutes by car."
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/bowling"
-maps: [{"lat":55.50751784144349,"lng":10.389368359502406,"label":"Stadionvej 50, 5450 Otterup"}]
-imported: true
 section: area
 group: otterup
 order: 2
 icon: tabler:bowling
 ---
-You can book a bowling lane [here](https://vnext-booking.flexybox.com/bielers/Package).
+**Bielers** (Otterup Bowlingcenter), Stadionvej 50 in Otterup, has bowling and HyperBowling, shoe rental, and a restaurant with food deals. It's about 10 minutes by car.
 
-*TODO: embedded content from the old site — recreate in Phase 3.*
+- **Book a lane** [online](https://vnext-booking.flexybox.com/bielers/Package) or call [64 82 23 43](tel:+4564822343).
+- **Usual opening hours:** Monday–Wednesday 12–21, Thursday–Saturday 12–22, Sunday 10–15. Check [bielers.dk](https://www.bielers.dk/) or their Facebook page for holidays.

@@ -1,17 +1,16 @@
 ---
 title: "Odense Zoo"
+description: "En af Danmarks bedste zoologiske haver, ca. 30 minutter i bil fra huset."
 oldUrl: "https://www.hasmarkstrand.com/places/odense-20km/odense-zoo"
-maps: [{"lat":55.37793732068879,"lng":10.370560912788196,"label":"Odense Zoo"}]
-imported: true
 section: area
 group: further
 order: 1
 icon: lab:elephant
 ---
-[
+[Odense Zoo](https://www.odensezoo.dk/) er en af Danmarks bedste zoologiske haver, ca. **30 minutter i bil** fra huset (Sdr. Boulevard 306, Odense). Blandt højdepunkterne er Oceanium med pingviner og søløver, den afrikanske savanne med giraffer og zebraer samt chimpanserne.
 
-![Odense Zoo, foto 1](../../../assets/import/places/odense-20km/odense-zoo/01.png)
+- **Billetter** er billigst online, fra ca. 150 kr. for voksne.
+- **Åbningstiderne** skifter med sæsonen og står i kalenderen på zooens hjemmeside. Indgangen lukker en time før zooen lukker, og på nogle vinterdage er der helt lukket.
+- Regn med mindst en halv dag. Der er caféer og picnicområder i haven.
 
-Odense ZOO | Oplev sommeren i ZOO](https://www.odensezoo.dk/)
-
-*TODO: indlejret indhold fra den gamle side – genskabes i fase 3.*
+![Odense Zoo](../../../assets/import/places/odense-20km/odense-zoo/01.png)

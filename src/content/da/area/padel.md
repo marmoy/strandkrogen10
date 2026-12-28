@@ -1,13 +1,16 @@
 ---
 title: "Padel"
+description: "2 overdækkede padelbaner i Otterup, som bookes i Matchi-appen."
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/padel"
-maps: [{"lat":55.506350667978595,"lng":10.394758415725235,"label":"Søndergade 55, 5450 Otterup"}]
-imported: true
 section: area
 group: otterup
 order: 1
 icon: lab:tennis-racket
 ---
-I Otterup er der 2 indendørs padelbaner fra 2025, som kan [bookes via Matchi](https://www.matchi.se/facilities/skebygf?lang=da).
+**Otterup Padel** (Skeby GF), Søndergade 55 i Otterup, har 2 overdækkede padelbaner, bygget i 2025. Det tager ca. 10 minutter i bil.
 
-*TODO: indlejret indhold fra den gamle side – genskabes i fase 3.*
+- **Book** en bane i Matchi-appen eller på [matchi.se](https://www.matchi.se/facilities/skebygf?lang=da).
+- **Pris** pr. bane pr. time: 120 kr. på hverdage kl. 6–15 og 160 kr. på andre tidspunkter.
+- **Ketsjere og bolde** kan lånes gratis ved banerne.
+
+Mere information: [skebygf.dk](https://www.skebygf.dk/padel/welcome-to-skeby-padel/)

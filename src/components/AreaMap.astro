@@ -1,0 +1,160 @@
+---
+// One map with every place in "The area", with toggles for how far away it is:
+// walking distance (Hasmark), about 10 minutes by car (Otterup) and 20–30 minutes (Odense area).
+// Places and coordinates live in src/data/places.ts; names and icons come from the guide pages.
+import Icon from './Icon.astro';
+import routes from '../data/routes.json';
+import { places, zones, type Zone } from '../data/places';
+import { isLang, useTranslations } from '../i18n/ui';
+import { getPages, pageUrl } from '../lib/guide';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+const pages = await getPages(lang);
+
+const markers = places.map((p) => {
+  const page = pages.find((x) => x.slug === p.page);
+  if (!page) throw new Error(`places.ts: no page ${p.page}`);
+  const title = page.entry.data.title;
+  const name = typeof p.name === 'object' ? p.name[lang] : p.name;
+  return {
+    zone: p.zone,
+    lat: p.lat,
+    lng: p.lng,
+    icon: p.icon ?? page.entry.data.icon,
+    title,
+    name: name && name !== title ? name : '',
+    href: pageUrl(lang, p.page),
+    directions: `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=${p.zone === 'walk' ? 'walking' : 'driving'}`,
+  };
+});
+const icons = [...new Set(markers.map((m) => m.icon))];
+const defaultZones: Zone[] = ['walk'];
+---
+<section class="area-map card" data-markers={JSON.stringify(markers)} data-pagefind-ignore>
+  {icons.map((name) => <template data-icon={name}><Icon name={name} size={16} /></template>)}
+  <template data-icon="house"><Icon name="house" size={16} /></template>
+  <header>
+    <h2><Icon name="map-pinned" size={22} /> {t('areaMap.title')}</h2>
+    <div class="zones" role="group" aria-label={t('areaMap.zones')}>
+      {zones.map((z) => (
+        <button type="button" data-zone={z} aria-pressed={String(defaultZones.includes(z))}>
+          <span class={`dot zone-${z}`} aria-hidden="true"></span>{t(`areaMap.zone.${z}`)}
+        </button>
+      ))}
+    </div>
+  </header>
+  <div
+    class="map"
+    role="img"
+    aria-label={t('areaMap.label')}
+    data-house={t('route.house')}
+    data-house-at={JSON.stringify(routes.house)}
+    data-satellite={t('route.satellite')}
+    data-mapview={t('route.mapView')}
+    data-more={t('areaMap.more')}
+    data-directions={t('route.directions')}
+  ></div>
+</section>
+
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import type { LayerGroup } from 'leaflet';
+  import { createBaseMap, whenVisible } from '../lib/leaflet-base';
+
+  type Marker = { zone: string; lat: number; lng: number; icon: string; title: string; name: string; href: string; directions: string };
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  document.querySelectorAll<HTMLElement>('.area-map').forEach((section) => {
+    const markers = JSON.parse(section.dataset.markers!) as Marker[];
+    const el = section.querySelector<HTMLElement>('.map')!;
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>('.zones button')];
+    const icon = (name: string) => section.querySelector<HTMLTemplateElement>(`template[data-icon="${name}"]`)!.innerHTML;
+    let show: (() => void) | undefined;
+
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') !== 'true';
+        // Keep at least one zone switched on.
+        if (!on && buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').length === 1) return;
+        btn.setAttribute('aria-pressed', String(on));
+        show?.();
+      }),
+    );
+
+    whenVisible(el, async () => {
+      const L = (await import('leaflet')).default;
+      const map = createBaseMap(L, el, section);
+      const house = JSON.parse(el.dataset.houseAt!) as [number, number];
+      L.marker(house, {
+        icon: L.divIcon({ className: 'pin pin-house', html: icon('house'), iconSize: [30, 30], iconAnchor: [15, 15] }),
+        title: el.dataset.house!,
+        zIndexOffset: 1000,
+      }).bindTooltip(el.dataset.house!, { direction: 'top', offset: [0, -14], className: 'pin-label' }).addTo(map);
+
+      const layers = new Map<string, LayerGroup>();
+      for (const m of markers) {
+        const group = layers.get(m.zone) ?? layers.set(m.zone, L.layerGroup()).get(m.zone)!;
+        const label = m.name ? `${m.title}: ${m.name}` : m.title;
+        L.marker([m.lat, m.lng], {
+          icon: L.divIcon({ className: `pin zone-${m.zone}`, html: icon(m.icon), iconSize: [30, 30], iconAnchor: [15, 15] }),
+          title: label,
+        })
+          .bindTooltip(esc(label), { direction: 'top', offset: [0, -14], className: 'pin-label' })
+          .bindPopup(
+            `<p class="pop-title">${esc(m.title)}</p>${m.name ? `<p class="pop-name">${esc(m.name)}</p>` : ''}` +
+              `<p class="pop-links"><a href="${m.href}">${esc(el.dataset.more!)}</a> · ` +
+              `<a href="${m.directions}" target="_blank" rel="noopener">${esc(el.dataset.directions!)}</a></p>`,
+            { className: 'area-pop', closeButton: false, offset: [0, -10] },
+          )
+          .addTo(group);
+      }
+
+      let first = true;
+      show = () => {
+        const on = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.zone!);
+        const points: [number, number][] = [house];
+        layers.forEach((layer, zone) => {
+          if (on.includes(zone)) {
+            layer.addTo(map);
+            markers.filter((m) => m.zone === zone).forEach((m) => points.push([m.lat, m.lng]));
+          } else layer.remove();
+        });
+        map.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 16, animate: !first });
+        first = false;
+      };
+      show();
+    });
+  });
+</script>
+
+<style>
+  .area-map { padding: 1rem 1.2rem 1.2rem; margin: 0 0 1.8rem; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: .75rem; }
+  h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.15rem; }
+  .zones { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .zones button { display: inline-flex; align-items: center; gap: .4rem; flex: none; padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .zones button[aria-pressed='true'] { background: var(--sea); color: #fff; }
+  .dot { width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .15); }
+  .map { height: clamp(20rem, 60vw, 30rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
+
+  .zone-walk { background: #1f5f7a; }
+  .zone-otterup { background: #4f7a3a; }
+  .zone-further { background: #b5651d; }
+
+  .map :global(img) { margin: 0; border-radius: 0; }
+  .map:not(.is-satellite) :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
+  .map :global(.view-toggle) { font: 700 .82rem var(--font); color: var(--sea); background: #fff; border: 0; border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); cursor: pointer; }
+  .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+  .map :global(.pin-house) { background: #d9534f; }
+  .map :global(.pin.zone-walk) { background: #1f5f7a; }
+  .map :global(.pin.zone-otterup) { background: #4f7a3a; }
+  .map :global(.pin.zone-further) { background: #b5651d; }
+  .map :global(.pin-label) { font: 700 .78rem var(--font); color: var(--ink); border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); padding: .15rem .45rem; }
+  .map :global(.area-pop .leaflet-popup-content) { margin: .6rem .8rem; font: .9rem var(--font); }
+  .map :global(.area-pop p) { margin: 0; }
+  .map :global(.pop-title) { font-weight: 800; }
+  .map :global(.pop-name) { color: var(--muted); }
+  .map :global(.pop-links) { margin-top: .35rem !important; font-weight: 700; }
+</style>

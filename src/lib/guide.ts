@@ -6,11 +6,15 @@ export type Page = CollectionEntry<'pages'>;
 export type SectionKey = 'arrive' | 'stay' | 'area' | 'leave';
 
 /** The guest journey: sections in order, each with its groups in order. */
-export const sections: { key: SectionKey; icon: string; groups: string[] }[] = [
+/**
+ * `inline`: a page shown in full on the section page itself (instead of only as a tile).
+ * `map`: show the map of all places (src/data/places.ts) on the section page.
+ */
+export const sections: { key: SectionKey; icon: string; groups: string[]; inline?: string; map?: boolean }[] = [
   { key: 'arrive', icon: 'luggage', groups: ['arrive'] },
   { key: 'stay', icon: 'sofa', groups: ['house', 'wellness', 'entertainment', 'appliances', 'help'] },
-  { key: 'area', icon: 'map', groups: ['hasmark', 'food', 'otterup', 'further'] },
-  { key: 'leave', icon: 'tabler:door-exit', groups: ['leave'] },
+  { key: 'area', icon: 'map', groups: ['hasmark', 'food', 'otterup', 'further'], map: true },
+  { key: 'leave', icon: 'tabler:door-exit', groups: ['leave'], inline: 'leave/check-out' },
 ];
 
 /** Topics featured on the home page ("In the house"). Ids without language prefix. */

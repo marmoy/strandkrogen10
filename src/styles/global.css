@@ -75,3 +75,6 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .prose th { background: var(--sea-soft); color: var(--sea); font-size: .85rem; }
 
 /* Kitchen "Where is…?" index. */
+
+/* Never break phone numbers across lines. */
+.prose a[href^="tel:"] { white-space: nowrap; }

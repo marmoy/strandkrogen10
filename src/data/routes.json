@@ -1,5 +1,5 @@
 {
-  "_source": "Walking routes from Strandkrogen 10, built from OpenStreetMap data (© OpenStreetMap contributors, ODbL) to match the owners' hand-drawn routes. All routes share the driveway to Strandkrogen (corrected by the owners on 2026-12-26). Beach: Ways: Strandkrogen 1222193213, footway 1584884246, Mågevænget 48757808, Vestre Strandvej 33718347, footway 900761617 and steps 900761616 + 48758310 (the path between no. 3 and 5) down to the beach. The point where the driveway meets the road was corrected by the owners on 2026-12-26. Recycling station, mini golf and First Camp: Strandkrogen 1222193212 + 1222193213 south to Strandvejen 52697581. Recycling: north on Strandvejen, east on 48758044, north on 272236887 to the station (position from the owners' drawing). Mini golf: north on Strandvejen to the course (OSM way 347980154, Hasmark Minigolf). First Camp: into the car park and along footways 801781862/801781861 to the passage between the buildings south of the fountain square (owners' screenshot, 2026-12-28). Driving routes (parking, EV chargers) use car roads only: Strandkrogen 1222193212 + 1222193213 to Strandvejen; chargers continue via Strandvejen 52697581, service road 48758044 and the car park's west lane 166026078 to the chargers (position from the owners' screenshot, 2026-12-28). Directions for parking point to the driveway entrance.",
+  "_source": "Walking routes from Strandkrogen 10, built from OpenStreetMap data (© OpenStreetMap contributors, ODbL) to match the owners' hand-drawn routes. All routes share the driveway to Strandkrogen (corrected by the owners on 2026-12-26). Beach: Ways: Strandkrogen 1222193213, footway 1584884246, Mågevænget 48757808, Vestre Strandvej 33718347, footway 900761617 and steps 900761616 + 48758310 (the path between no. 3 and 5) down to the beach. The point where the driveway meets the road was corrected by the owners on 2026-12-26. Recycling station, mini golf and First Camp: Strandkrogen 1222193212 + 1222193213 south to Strandvejen 52697581. Recycling: north on Strandvejen, east on 48758044, north on 272236887 to the station (position from the owners' drawing). Mini golf: north on Strandvejen to the course (OSM way 347980154, Hasmark Minigolf). First Camp: into the car park and along footways 801781862/801781861 to the passage between the buildings south of the fountain square (owners' screenshot, 2026-12-28). Driving routes (parking, EV chargers) use car roads only: Strandkrogen 1222193212 + 1222193213 to Strandvejen; chargers continue via Strandvejen 52697581, service road 48758044 and the car park's west lane 166026078 to the chargers (position from the owners' screenshot, 2026-12-28). Directions for parking point to the driveway entrance. Hasmark Grill: the mini golf route to Strandvejen, then across to the east footway 456261333 and the kiosk at Strandvejen 250 (OSM 'Grillbixen Hasmark').",
   "house": [
     55.56424,
     10.4511
@@ -484,6 +484,104 @@
         [
           55.562874,
           10.454048
+        ]
+      ]
+    },
+    "grill": {
+      "icon": "hamburger",
+      "page": "area/hasmark-grill",
+      "labelSide": "left",
+      "lengthMeters": 620,
+      "walkMinutes": 8,
+      "widget": false,
+      "route": [
+        [
+          55.56424,
+          10.4511
+        ],
+        [
+          55.56437,
+          10.4511
+        ],
+        [
+          55.564432,
+          10.450685
+        ],
+        [
+          55.564015,
+          10.450174
+        ],
+        [
+          55.563989,
+          10.450258
+        ],
+        [
+          55.563806,
+          10.452333
+        ],
+        [
+          55.563232,
+          10.452174
+        ],
+        [
+          55.563172,
+          10.452193
+        ],
+        [
+          55.563148,
+          10.452288
+        ],
+        [
+          55.563021,
+          10.453841
+        ],
+        [
+          55.563083,
+          10.453875
+        ],
+        [
+          55.56332,
+          10.454014
+        ],
+        [
+          55.563448,
+          10.454086
+        ],
+        [
+          55.563727,
+          10.454246
+        ],
+        [
+          55.563894,
+          10.454347
+        ],
+        [
+          55.563926,
+          10.454368
+        ],
+        [
+          55.564068,
+          10.454449
+        ],
+        [
+          55.564335,
+          10.454603
+        ],
+        [
+          55.56452,
+          10.454715
+        ],
+        [
+          55.564506,
+          10.454796
+        ],
+        [
+          55.564621,
+          10.454868
+        ],
+        [
+          55.56465,
+          10.45499
         ]
       ]
     }

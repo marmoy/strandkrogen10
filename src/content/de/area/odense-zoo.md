@@ -1,17 +1,16 @@
 ---
 title: "Odense Zoo"
+description: "Einer der besten Zoos Dänemarks, etwa 30 Minuten mit dem Auto vom Haus entfernt."
 oldUrl: "https://www.hasmarkstrand.com/places/odense-20km/odense-zoo"
-maps: [{"lat":55.37793732068879,"lng":10.370560912788196,"label":"Odense Zoo"}]
-imported: true
 section: area
 group: further
 order: 1
 icon: lab:elephant
 ---
-[
+Der [Odense Zoo](https://www.odensezoo.dk/) ist einer der besten Zoos Dänemarks, etwa **30 Minuten mit dem Auto** vom Haus entfernt (Sdr. Boulevard 306, Odense). Zu den Höhepunkten gehören das Oceanium mit Pinguinen und Seelöwen, die afrikanische Savanne mit Giraffen und Zebras sowie die Schimpansen.
 
-![Odense Zoo, Foto 1](../../../assets/import/places/odense-20km/odense-zoo/01.png)
+- **Eintrittskarten** sind online am günstigsten, für Erwachsene ab etwa 150 kr.
+- **Die Öffnungszeiten** ändern sich je nach Saison und stehen im Kalender auf der Website des Zoos. Der Eingang schließt eine Stunde vor Schließung des Zoos, und an einigen Wintertagen ist der Zoo geschlossen.
+- Planen Sie mindestens einen halben Tag ein. Im Zoo gibt es Cafés und Picknickplätze.
 
-Odense ZOO | Oplev sommeren i ZOO](https://www.odensezoo.dk/) (auf Dänisch)
-
-*TODO: eingebetteter Inhalt der alten Website – wird in Phase 3 neu erstellt.*
+![Odense Zoo](../../../assets/import/places/odense-20km/odense-zoo/01.png)

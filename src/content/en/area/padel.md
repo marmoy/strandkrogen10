@@ -1,13 +1,16 @@
 ---
 title: "Padel"
+description: "2 covered padel courts in Otterup, booked in the Matchi app."
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/padel"
-maps: [{"lat":55.506350667978595,"lng":10.394758415725235,"label":"Søndergade 55, 5450 Otterup"}]
-imported: true
 section: area
 group: otterup
 order: 1
 icon: lab:tennis-racket
 ---
-In Otterup there are 2 indoor padel courts built in 2025 that can be [booked via Matchi](https://www.matchi.se/facilities/skebygf?lang=da).
+**Otterup Padel** (Skeby GF), Søndergade 55 in Otterup, has 2 covered padel courts, built in 2025. It's about 10 minutes by car.
 
-*TODO: embedded content from the old site — recreate in Phase 3.*
+- **Book** a court in the Matchi app or on [matchi.se](https://www.matchi.se/facilities/skebygf?lang=da).
+- **Price** per court per hour: 120 kr on weekdays 6–15, and 160 kr at other times.
+- **Rackets and balls** are free to use at the courts.
+
+More information: [skebygf.dk](https://www.skebygf.dk/padel/welcome-to-skeby-padel/)

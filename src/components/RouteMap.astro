@@ -89,6 +89,7 @@ const first = routes[ids[0]];
 <script>
   import 'leaflet/dist/leaflet.css';
   import type { Map as LeafletMap, LayerGroup } from 'leaflet';
+  import { createBaseMap, whenVisible } from '../lib/leaflet-base';
 
   type Route = {
     route: [number, number][]; side: 'left' | 'right' | 'top'; title: string; label: string; hint: string;
@@ -121,12 +122,7 @@ const first = routes[ids[0]];
       });
     });
 
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      init();
-    }, { rootMargin: '200px' });
-    io.observe(el);
+    whenVisible(el, init);
 
     async function init() {
       const L = (await import('leaflet')).default;
@@ -142,42 +138,7 @@ const first = routes[ids[0]];
           className: 'pin-label',
         });
 
-      const map: LeafletMap = L.map(el, { attributionControl: true, zoomSnap: 0.25 });
-      // Trackpad pinches arrive as Ctrl+scroll and zoom the map (Leaflet's scroll zoom);
-      // ordinary scrolling is kept away from the map so it scrolls the page instead.
-      section.addEventListener('wheel', (e) => { if (!e.ctrlKey) e.stopPropagation(); }, true);
-      const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      });
-      const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19,
-        attribution: 'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics',
-      });
-
-      // Map / satellite toggle, remembered on the device.
-      let useSatellite = localStorage.getItem('mapView') === 'satellite';
-      const toggle = new L.Control({ position: 'topright' });
-      toggle.onAdd = () => {
-        const btn = L.DomUtil.create('button', 'view-toggle');
-        btn.type = 'button';
-        L.DomEvent.disableClickPropagation(btn);
-        const render = () => {
-          (useSatellite ? satellite : street).addTo(map);
-          map.removeLayer(useSatellite ? street : satellite);
-          el.classList.toggle('is-satellite', useSatellite);
-          btn.textContent = useSatellite ? el.dataset.mapview! : el.dataset.satellite!;
-          btn.setAttribute('aria-pressed', String(useSatellite));
-        };
-        btn.addEventListener('click', () => {
-          useSatellite = !useSatellite;
-          localStorage.setItem('mapView', useSatellite ? 'satellite' : 'map');
-          render();
-        });
-        render();
-        return btn;
-      };
-      toggle.addTo(map);
+      const map: LeafletMap = createBaseMap(L, el, section);
 
       let layer: LayerGroup | undefined;
       draw = (id: string) => {

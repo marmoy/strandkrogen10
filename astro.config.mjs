@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
 
 // Served from the custom domain (see public/CNAME and the repo's Pages settings).
 const SITE = 'https://www.hasmarkstrand.com';
@@ -29,7 +30,14 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
-  integrations: [mdx()],
+  integrations: [
+    mdx(),
+    sitemap({
+      // Only the real guide pages: no old-URL redirect pages, language picker or search page.
+      filter: (page) => /\/(en|de|da)\//.test(page) && !/\/search\/$/.test(page),
+      i18n: { defaultLocale: 'en', locales: { en: 'en-GB', de: 'de-DE', da: 'da-DK' } },
+    }),
+  ],
   markdown: { rehypePlugins: [rehypeBaseLinks] },
   i18n: {
     locales: ['en', 'de', 'da'],
