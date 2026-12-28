@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { readdirSync } from 'node:fs';
 
 // Served from the custom domain (see public/CNAME and the repo's Pages settings).
 const SITE = 'https://www.hasmarkstrand.com';
@@ -26,10 +27,28 @@ function rehypeBaseLinks() {
   return walk;
 }
 
+/**
+ * The sections were renamed (arrive → arrival, leave → departure). The old addresses
+ * forward to the new ones so earlier links and QR codes keep working.
+ */
+const renamed = { arrive: 'arrival', leave: 'departure' };
+/** @type {Record<string, string>} */
+const redirects = {};
+for (const lang of ['en', 'de', 'da']) {
+  for (const [from, to] of Object.entries(renamed)) {
+    redirects[`/${lang}/${from}`] = `/${lang}/${to}/`;
+    for (const file of readdirSync(`src/content/${lang}/${to}`)) {
+      const slug = file.replace(/\.mdx?$/, '');
+      redirects[`/${lang}/${from}/${slug}`] = `/${lang}/${to}/${slug}/`;
+    }
+  }
+}
+
 export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: 'ignore',
+  redirects,
   integrations: [
     mdx(),
     sitemap({

@@ -3,7 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLang, langs, type Lang } from '../i18n/ui';
 
 export type Page = CollectionEntry<'pages'>;
-export type SectionKey = 'arrive' | 'stay' | 'area' | 'leave';
+export type SectionKey = 'arrival' | 'stay' | 'area' | 'departure';
 
 /** The guest journey: sections in order, each with its groups in order. */
 /**
@@ -11,10 +11,10 @@ export type SectionKey = 'arrive' | 'stay' | 'area' | 'leave';
  * `map`: show the map of all places (src/data/places.ts) on the section page.
  */
 export const sections: { key: SectionKey; icon: string; groups: string[]; inline?: string; map?: boolean }[] = [
-  { key: 'arrive', icon: 'luggage', groups: ['arrive'] },
+  { key: 'arrival', icon: 'luggage', groups: ['arrival'] },
   { key: 'stay', icon: 'sofa', groups: ['house', 'wellness', 'entertainment', 'appliances', 'help'] },
   { key: 'area', icon: 'map', groups: ['hasmark', 'food', 'otterup', 'further'], map: true },
-  { key: 'leave', icon: 'tabler:door-exit', groups: ['leave'], inline: 'leave/check-out' },
+  { key: 'departure', icon: 'tabler:door-exit', groups: ['departure'], inline: 'departure/check-out' },
 ];
 
 /** Topics featured on the home page ("In the house"). Ids without language prefix. */

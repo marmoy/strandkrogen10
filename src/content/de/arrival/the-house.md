@@ -2,8 +2,8 @@
 title: "Was das Haus besonders macht"
 oldUrl: "https://www.hasmarkstrand.com/welcome/the-difference-is-in-the-details"
 imported: true
-section: arrive
-group: arrive
+section: arrival
+group: arrival
 order: 3
 icon: sparkles
 ---

@@ -359,7 +359,7 @@
     },
     "parking": {
       "icon": "car-front",
-      "page": "arrive/directions-parking",
+      "page": "arrival/directions-parking",
       "labelSide": "left",
       "lengthMeters": 410,
       "walkMinutes": 1,
@@ -414,7 +414,7 @@
     },
     "chargers": {
       "icon": "plug-zap",
-      "page": "arrive/directions-parking",
+      "page": "arrival/directions-parking",
       "labelSide": "left",
       "lengthMeters": 510,
       "walkMinutes": 1,

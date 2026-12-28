@@ -2,8 +2,8 @@
 title: "Packing list"
 oldUrl: "https://www.hasmarkstrand.com/helpful-guides/packing-list"
 imported: true
-section: arrive
-group: arrive
+section: arrival
+group: arrival
 order: 2
 icon: luggage
 ---

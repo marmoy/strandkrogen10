@@ -2,8 +2,8 @@
 title: "Feedback"
 oldUrl: "https://www.hasmarkstrand.com/feedback"
 imported: true
-section: leave
-group: leave
+section: departure
+group: departure
 order: 2
 icon: message-square-heart
 ---

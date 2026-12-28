@@ -16,7 +16,7 @@ const pages = defineCollection({
       .array(z.object({ lat: z.number(), lng: z.number(), label: z.string() }))
       .optional(),
     /** Navigation: which part of the guest journey, which group inside it, and sort order. */
-    section: z.enum(['home', 'arrive', 'stay', 'area', 'leave']),
+    section: z.enum(['home', 'arrival', 'stay', 'area', 'departure']),
     group: z.string(),
     order: z.number().default(99),
     /** Lucide icon name (https://lucide.dev/icons). */
