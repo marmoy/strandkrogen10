@@ -1,5 +1,5 @@
 {
-  "_source": "Walking routes from Strandkrogen 10, built from OpenStreetMap data (© OpenStreetMap contributors, ODbL) to match the owners' hand-drawn routes. All routes share the driveway to Strandkrogen (corrected by the owners on 2026-12-26). Beach: Ways: Strandkrogen 1222193213, footway 1584884246, Mågevænget 48757808, Vestre Strandvej 33718347, footway 900761617 and steps 900761616 + 48758310 (the path between no. 3 and 5) down to the beach. The point where the driveway meets the road was corrected by the owners on 2026-12-26. Recycling station, mini golf and First Camp: Strandkrogen 1222193212 + 1222193213 south to Strandvejen 52697581. Recycling: north on Strandvejen, east on 48758044, north on 272236887 to the station (position from the owners' drawing). Mini golf: north on Strandvejen to the corner of Strandvænget (owners' drawing). First Camp: east on 48758044 and 840632819 to the outdoor pool (OSM way 297082949). Driving routes (parking, EV chargers) use car roads only: Strandkrogen 1222193212 + 1222193213 to Strandvejen; chargers continue via Strandvejen 52697581 and the camp's service roads to the entrance/reception (55.562755, 10.455518, the camp's own navigation point; the chargers' exact position is not in OSM). Directions for parking point to the driveway entrance.",
+  "_source": "Walking routes from Strandkrogen 10, built from OpenStreetMap data (© OpenStreetMap contributors, ODbL) to match the owners' hand-drawn routes. All routes share the driveway to Strandkrogen (corrected by the owners on 2026-12-26). Beach: Ways: Strandkrogen 1222193213, footway 1584884246, Mågevænget 48757808, Vestre Strandvej 33718347, footway 900761617 and steps 900761616 + 48758310 (the path between no. 3 and 5) down to the beach. The point where the driveway meets the road was corrected by the owners on 2026-12-26. Recycling station, mini golf and First Camp: Strandkrogen 1222193212 + 1222193213 south to Strandvejen 52697581. Recycling: north on Strandvejen, east on 48758044, north on 272236887 to the station (position from the owners' drawing). Mini golf: north on Strandvejen to the course (OSM way 347980154, Hasmark Minigolf). First Camp: into the car park and along footways 801781862/801781861 to the passage between the buildings south of the fountain square (owners' screenshot, 2026-12-28). Driving routes (parking, EV chargers) use car roads only: Strandkrogen 1222193212 + 1222193213 to Strandvejen; chargers continue via Strandvejen 52697581, service road 48758044 and the car park's west lane 166026078 to the chargers (position from the owners' screenshot, 2026-12-28). Directions for parking point to the driveway entrance.",
   "house": [
     55.56424,
     10.4511
@@ -175,8 +175,8 @@
       "icon": "tabler:golf",
       "page": "area/mini-golf",
       "labelSide": "left",
-      "lengthMeters": 610,
-      "walkMinutes": 8,
+      "lengthMeters": 640,
+      "walkMinutes": 9,
       "route": [
         [
           55.56424,
@@ -255,16 +255,16 @@
           10.454715
         ],
         [
-          55.564513,
-          10.454755
+          55.564639,
+          10.454782
         ],
         [
-          55.564506,
-          10.454796
+          55.56475,
+          10.454707
         ],
         [
-          55.564621,
-          10.454868
+          55.564952,
+          10.454705
         ]
       ]
     },
@@ -272,7 +272,7 @@
       "icon": "tent",
       "page": "area/water-park",
       "labelSide": "left",
-      "lengthMeters": 550,
+      "lengthMeters": 510,
       "walkMinutes": 7,
       "route": [
         [
@@ -316,56 +316,44 @@
           10.453841
         ],
         [
-          55.563083,
-          10.453875
+          55.562881,
+          10.453764
         ],
         [
-          55.56332,
-          10.454014
+          55.562852,
+          10.453852
         ],
         [
-          55.563314,
-          10.454113
+          55.5628,
+          10.454004
         ],
         [
-          55.563309,
-          10.454275
+          55.562711,
+          10.454176
         ],
         [
-          55.56331,
-          10.45438
+          55.562651,
+          10.454292
         ],
         [
-          55.563282,
-          10.454536
+          55.562629,
+          10.454332
         ],
         [
-          55.563269,
-          10.454611
+          55.562609,
+          10.454379
         ],
         [
-          55.563258,
-          10.454666
+          55.562565,
+          10.454478
         ],
         [
-          55.563251,
-          10.454714
+          55.562621,
+          10.4547
         ],
         [
-          55.563241,
-          10.454768
-        ],
-        [
-          55.563224,
-          10.454857
-        ],
-        [
-          55.563187,
-          10.455075
-        ],
-        [
-          55.563284,
-          10.455527
+          55.56263,
+          10.454733
         ]
       ]
     },
@@ -428,8 +416,8 @@
       "icon": "plug-zap",
       "page": "arrive/directions-parking",
       "labelSide": "left",
-      "lengthMeters": 660,
-      "walkMinutes": 2,
+      "lengthMeters": 510,
+      "walkMinutes": 1,
       "mode": "drive",
       "widget": false,
       "route": [
@@ -494,52 +482,8 @@
           10.454272
         ],
         [
-          55.5628,
-          10.454004
-        ],
-        [
-          55.562711,
-          10.454176
-        ],
-        [
-          55.562651,
-          10.454292
-        ],
-        [
-          55.562629,
-          10.454332
-        ],
-        [
-          55.562609,
-          10.454379
-        ],
-        [
-          55.562565,
-          10.454478
-        ],
-        [
-          55.562544,
-          10.45459
-        ],
-        [
-          55.562439,
-          10.455147
-        ],
-        [
-          55.562437,
-          10.455313
-        ],
-        [
-          55.562462,
-          10.455487
-        ],
-        [
-          55.562637,
-          10.455611
-        ],
-        [
-          55.562723,
-          10.455672
+          55.562874,
+          10.454048
         ]
       ]
     }

@@ -114,7 +114,7 @@ const en = {
   'route.chargers.tab': 'EV chargers',
   'route.chargers.title': 'Drive to the public chargers',
   'route.chargers.label': 'First Camp, EV charging',
-  'route.chargers.hint': 'The public chargers are at the First Camp campsite.',
+  'route.chargers.hint': 'The public chargers are in the First Camp car park.',
   'route.chargers.more': 'Directions & parking',
   'route.chargers.mapLabel': 'Map of the driving route from the house to the public EV chargers at First Camp',
 };
@@ -223,7 +223,7 @@ const de: Partial<Record<Keys, string>> = {
   'route.chargers.tab': 'Ladestationen',
   'route.chargers.title': 'Zu den öffentlichen Ladestationen',
   'route.chargers.label': 'First Camp, E-Auto laden',
-  'route.chargers.hint': 'Die öffentlichen Ladestationen befinden sich auf dem Campingplatz First Camp.',
+  'route.chargers.hint': 'Die öffentlichen Ladestationen befinden sich auf dem Parkplatz von First Camp.',
   'route.chargers.more': 'Anfahrt & Parken',
   'route.chargers.mapLabel': 'Karte der Fahrt vom Haus zu den öffentlichen Ladestationen bei First Camp',
 };
@@ -330,7 +330,7 @@ const da: Partial<Record<Keys, string>> = {
   'route.chargers.tab': 'Ladestandere',
   'route.chargers.title': 'Kør til de offentlige ladestandere',
   'route.chargers.label': 'First Camp, elbilopladning',
-  'route.chargers.hint': 'De offentlige ladestandere ligger på campingpladsen First Camp.',
+  'route.chargers.hint': 'De offentlige ladestandere står på First Camps parkeringsplads.',
   'route.chargers.more': 'Vejvisning & parkering',
   'route.chargers.mapLabel': 'Kort over køreruten fra huset til de offentlige ladestandere ved First Camp',
 };
