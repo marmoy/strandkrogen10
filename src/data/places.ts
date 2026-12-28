@@ -26,8 +26,9 @@ export const places: Place[] = [
   { page: 'area/supermarkets', zone: 'walk', lat: 55.56287, lng: 10.45497, name: { en: 'First Camp shop', de: 'First Camp Laden', da: 'First Camp købmand' }, icon: 'store' },
   { page: 'area/picnic-area', zone: 'walk', lat: 55.56458, lng: 10.45668, name: 'Hasmark Strandoase' },
   { page: 'area/hasmark-playground', zone: 'walk', lat: 55.56472, lng: 10.45700, name: 'Hasmark Strandoase' },
+  { page: 'area/hasmark-playground', zone: 'walk', lat: 55.56242, lng: 10.45446, name: { en: 'First Camp playground', de: 'Spielplatz bei First Camp', da: 'Legepladsen ved First Camp' } },
+  { page: 'area/running', zone: 'walk', lat: 55.5675, lng: 10.45266, name: { en: 'The dike path', de: 'Der Deichweg', da: 'Digestien' } },
   // About 10 minutes by car (Otterup)
-  { page: 'area/supermarkets', zone: 'otterup', lat: 55.57432, lng: 10.39412, name: "Dagli'Brugsen Tørresø" },
   { page: 'area/supermarkets', zone: 'otterup', lat: 55.51727, lng: 10.39851, name: 'REMA 1000' },
   { page: 'area/supermarkets', zone: 'otterup', lat: 55.51538, lng: 10.39775, name: 'SuperBrugsen' },
   { page: 'area/supermarkets', zone: 'otterup', lat: 55.51345, lng: 10.39975, name: 'MENY' },
@@ -37,6 +38,7 @@ export const places: Place[] = [
   { page: 'area/otterup-playground', zone: 'otterup', lat: 55.51372, lng: 10.39584 },
   { page: 'area/padel', zone: 'otterup', lat: 55.5065, lng: 10.39568, name: 'Otterup Padel' },
   { page: 'area/bowling', zone: 'otterup', lat: 55.5071, lng: 10.39507, name: 'Bielers' },
+  { page: 'area/second-hand', zone: 'otterup', lat: 55.5048, lng: 10.39496, name: 'Kirkens Korshær Genbrug' },
   // 20–30 minutes by car (Odense area)
   { page: 'area/odense-zoo', zone: 'further', lat: 55.37713, lng: 10.37357 },
   { page: 'area/bison-farm', zone: 'further', lat: 55.45605, lng: 10.19576 },

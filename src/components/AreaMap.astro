@@ -1,5 +1,5 @@
 ---
-// One map with every place in "The area", with toggles for how far away it is:
+// One map with every place in "The area", switching between how far away it is:
 // walking distance (Hasmark), about 10 minutes by car (Otterup) and 20–30 minutes (Odense area).
 // Places and coordinates live in src/data/places.ts; names and icons come from the guide pages.
 import Icon from './Icon.astro';
@@ -73,12 +73,11 @@ const defaultZones: Zone[] = ['walk'];
     const icon = (name: string) => section.querySelector<HTMLTemplateElement>(`template[data-icon="${name}"]`)!.innerHTML;
     let show: (() => void) | undefined;
 
+    // One distance at a time: tapping a button switches the map to that zone.
     buttons.forEach((btn) =>
       btn.addEventListener('click', () => {
-        const on = btn.getAttribute('aria-pressed') !== 'true';
-        // Keep at least one zone switched on.
-        if (!on && buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').length === 1) return;
-        btn.setAttribute('aria-pressed', String(on));
+        if (btn.getAttribute('aria-pressed') === 'true') return;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         show?.();
       }),
     );
@@ -114,14 +113,19 @@ const defaultZones: Zone[] = ['walk'];
       let first = true;
       show = () => {
         const on = buttons.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.zone!);
-        const points: [number, number][] = [house];
+        const points: [number, number][] = [];
         layers.forEach((layer, zone) => {
           if (on.includes(zone)) {
             layer.addTo(map);
             markers.filter((m) => m.zone === zone).forEach((m) => points.push([m.lat, m.lng]));
           } else layer.remove();
         });
-        map.fitBounds(L.latLngBounds(points), { padding: [36, 36], maxZoom: 16, animate: !first });
+        // Show the house too, unless it's far away compared with the places themselves (Otterup):
+        // then zooming in on the places is more useful.
+        const bounds = L.latLngBounds(points);
+        const size = map.distance(bounds.getSouthWest(), bounds.getNorthEast());
+        if (map.distance(bounds.getCenter(), house) < 2 * size) bounds.extend(house);
+        map.fitBounds(bounds, { paddingTopLeft: [36, 64], paddingBottomRight: [36, 36], maxZoom: 16, animate: !first });
         first = false;
       };
       show();

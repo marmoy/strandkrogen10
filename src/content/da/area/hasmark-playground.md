@@ -1,12 +1,18 @@
 ---
 title: "Legeplads"
-description: "Naturlegepladsen ved Hasmark Strandoase, 5 minutters gang fra huset."
+description: "To legepladser i gåafstand: Hasmark Strandoase ved stranden og First Camp."
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/playground"
 section: area
 group: hasmark
 order: 3
 icon: tabler:monkeybar
 ---
-**Naturlegepladsen ved Hasmark Strandoase** (Østre Strandvej 4) ligger ca. 5 minutters gang fra huset, lige ved stranden. Den har et stort klatrestativ i sand og ligger ved siden af [picnicområdet](/da/area/picnic-area/) med borde, toiletter og udendørs brusere.
+Der er to legepladser inden for kort gåafstand fra huset.
 
-Den er offentlig, gratis og åben hele året.
+### Hasmark Strandoase
+
+**Naturlegepladsen ved Hasmark Strandoase** (Østre Strandvej 4) ligger ca. 5 minutters gang fra huset, lige ved stranden. Der er et stort klatrestativ i sand, og lige ved siden af ligger [picnicområdet](/da/area/picnic-area/) med borde, toiletter og udendørs brusere. Legepladsen er offentlig, gratis og åben hele året.
+
+### First Camp
+
+Der er også en offentlig legeplads ved **First Camp**, lige syd for campingpladsens parkeringsplads ved Strandvejen, ca. 7 minutters gang fra huset. Du kan kende den på vippen.

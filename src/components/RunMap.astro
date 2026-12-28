@@ -1,0 +1,114 @@
+---
+// Running routes from the house along the dike path (src/data/runs.json), with a picker,
+// the distance and a GPX download for running watches and apps.
+// Usage in a guide page: <RunMap />
+import Icon from './Icon.astro';
+import data from '../data/runs.json';
+import { isLang, useTranslations } from '../i18n/ui';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+type RunId = keyof typeof data.runs;
+const ids = Object.keys(data.runs) as RunId[];
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const runs = Object.fromEntries(
+  ids.map((id) => [id, {
+    route: data.runs[id].route,
+    turn: data.runs[id].turn,
+    meta: t('run.meta').replace('{km}', data.runs[id].km.toLocaleString(lang === 'en' ? 'en-GB' : lang, { minimumFractionDigits: 1 })),
+    text: t(`run.${id}.text`),
+    gpx: `${BASE}/runs/${id}.gpx`,
+  }]),
+);
+const first = runs[ids[0]];
+---
+<section class="run-map card" data-runs={JSON.stringify(runs)} data-current={ids[0]} data-pagefind-ignore>
+  <template data-icon="house"><Icon name="house" size={16} /></template>
+  <template data-icon="turn"><Icon name="flag" size={16} /></template>
+  <div class="picker" role="group" aria-label={t('run.choose')}>
+    {ids.map((id, i) => (
+      <button type="button" data-run={id} aria-pressed={String(i === 0)}>{t(`run.${id}.name`)}</button>
+    ))}
+  </div>
+  <div class="info">
+    <p class="meta"><Icon name="tabler:run" size={18} /> <span data-slot="meta">{first.meta}</span></p>
+    <a class="btn" data-slot="gpx" href={first.gpx} download><Icon name="download" size={16} /> {t('run.gpx')}</a>
+  </div>
+  <p class="text" data-slot="text">{first.text}</p>
+  <div class="map" role="img" aria-label={t('run.mapLabel')} data-house={t('route.house')} data-turn={t('run.turn')} data-satellite={t('route.satellite')} data-mapview={t('route.mapView')}></div>
+</section>
+
+<script>
+  import 'leaflet/dist/leaflet.css';
+  import type { LayerGroup } from 'leaflet';
+  import { createBaseMap, whenVisible } from '../lib/leaflet-base';
+
+  type Run = { route: [number, number][]; turn: [number, number]; meta: string; text: string; gpx: string };
+
+  document.querySelectorAll<HTMLElement>('.run-map').forEach((section) => {
+    const runs = JSON.parse(section.dataset.runs!) as Record<string, Run>;
+    const el = section.querySelector<HTMLElement>('.map')!;
+    const slot = (name: string) => section.querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
+    const icon = (name: string) => section.querySelector<HTMLTemplateElement>(`template[data-icon="${name}"]`)!.innerHTML;
+    let draw: ((id: string) => void) | undefined;
+
+    section.querySelectorAll<HTMLButtonElement>('.picker button').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.run!;
+        const r = runs[id];
+        section.dataset.current = id;
+        section.querySelectorAll('.picker button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        slot('meta').textContent = r.meta;
+        slot('text').textContent = r.text;
+        slot('gpx').setAttribute('href', r.gpx);
+        draw?.(id);
+      }),
+    );
+
+    whenVisible(el, async () => {
+      const L = (await import('leaflet')).default;
+      const map = createBaseMap(L, el, section);
+      const pin = (cls: string, html: string, at: [number, number], label: string) =>
+        L.marker(at, {
+          icon: L.divIcon({ className: `pin ${cls}`, html, iconSize: [30, 30], iconAnchor: [15, 15] }),
+          title: label,
+          keyboard: false,
+        }).bindTooltip(label, { direction: 'top', offset: [0, -14], className: 'pin-label' });
+      let layer: LayerGroup | undefined;
+      draw = (id: string) => {
+        const r = runs[id];
+        const animate = !!layer;
+        layer?.remove();
+        const line = L.polyline(r.route, { color: '#1f5f7a', weight: 5, opacity: 0.9 });
+        const turns = id === 'both' ? Object.values(runs).filter((x) => x !== r).map((x) => x.turn) : [r.turn];
+        layer = L.layerGroup([
+          L.polyline(r.route, { color: '#fff', weight: 9, opacity: 0.9 }),
+          line,
+          ...turns.map((at) => pin('pin-turn', icon('turn'), at, el.dataset.turn!)),
+          pin('pin-house', icon('house'), r.route[0], el.dataset.house!),
+        ]).addTo(map);
+        map.fitBounds(line.getBounds(), { padding: [30, 30], animate });
+      };
+      draw(section.dataset.current!);
+    });
+  });
+</script>
+
+<style>
+  .run-map { padding: 1rem 1.2rem 1.2rem; margin: 1.2rem 0; }
+  .picker { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem; }
+  .picker button { padding: .45rem .85rem; border: 0; border-radius: 999px; font: 700 .85rem var(--font); color: var(--sea); background: #fff; box-shadow: var(--shadow-sm); cursor: pointer; }
+  .picker button[aria-pressed='true'] { background: var(--sea); color: #fff; }
+  .info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+  .meta { display: flex; align-items: center; gap: .35rem; margin: 0; font-weight: 800; font-size: 1.05rem; }
+  .text { margin: .4rem 0 .8rem; color: var(--muted); font-size: .95rem; }
+  .btn { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .9rem; border-radius: 999px; font-weight: 700; font-size: .88rem; text-decoration: none; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); }
+  .map { height: clamp(18rem, 55vw, 26rem); border-radius: var(--r-sm); overflow: hidden; background: var(--sea-soft); z-index: 0; }
+  .map :global(img) { margin: 0; border-radius: 0; }
+  .map:not(.is-satellite) :global(.leaflet-tile-pane) { filter: saturate(.75) sepia(.12); }
+  .map :global(.view-toggle) { font: 700 .82rem var(--font); color: var(--sea); background: #fff; border: 0; border-radius: 999px; padding: .45rem .9rem; box-shadow: 0 1px 5px rgba(0, 0, 0, .3); cursor: pointer; }
+  .map :global(.pin) { display: grid; place-items: center; border-radius: 50%; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+  .map :global(.pin-house) { background: #d9534f; }
+  .map :global(.pin-turn) { background: var(--sea); }
+  .map :global(.pin-label) { font: 700 .78rem var(--font); color: var(--ink); border: 0; border-radius: 8px; box-shadow: var(--shadow-sm); padding: .15rem .45rem; }
+</style>
