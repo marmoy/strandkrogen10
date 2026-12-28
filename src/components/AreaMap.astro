@@ -17,7 +17,7 @@ const defaultZone: Zone = 'walk';
 const markers = places.map((p) => {
   const page = pages.find((x) => x.slug === p.page);
   if (!page) throw new Error(`places.ts: no page ${p.page}`);
-  const title = page.entry.data.title;
+  const title = p.sub?.[lang] ?? page.entry.data.title;
   const name = typeof p.name === 'object' ? p.name[lang] : p.name;
   return {
     zone: p.zone,

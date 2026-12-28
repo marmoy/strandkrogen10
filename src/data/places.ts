@@ -27,6 +27,8 @@ export interface Place {
   icon?: string;
   /** Section on the page to link to (heading id, the same in every language). */
   anchor?: string;
+  /** Byline under the name (default: the page title). */
+  sub?: Record<'en' | 'de' | 'da', string>;
 }
 
 export const places: Place[] = [
@@ -54,17 +56,17 @@ export const places: Place[] = [
   { page: 'area/second-hand', zone: 'otterup', cat: 'fun', lat: 55.5048, lng: 10.39496, name: 'Kirkens Korshær Genbrug' },
   // 20–30 minutes by car (Odense area)
   // Odense: one page, each place links to its section (headings are the same in every language).
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.398396, lng: 10.390691, name: 'H.C. Andersens Hus', icon: 'book-open', anchor: 'hc-andersens-hus' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.394531, lng: 10.387268, name: 'H.C. Andersens Barndomshjem', icon: 'feather', anchor: 'hc-andersens-barndomshjem' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.402808, lng: 10.385971, name: 'Danmarks Jernbanemuseum', icon: 'train-front', anchor: 'danmarks-jernbanemuseum' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.396053, lng: 10.380803, name: 'Brandts', icon: 'palette', anchor: 'brandts' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.36535, lng: 10.383479, name: 'Den Fynske Landsby', icon: 'tractor', anchor: 'den-fynske-landsby' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.392097, lng: 10.380681, name: 'Odense Aafart', icon: 'sailboat', anchor: 'odense-aafart' },
-  { page: 'area/odense', zone: 'further', cat: 'nature', lat: 55.390769, lng: 10.383311, name: 'Munke Mose', icon: 'trees', anchor: 'munke-mose' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.406912, lng: 10.382574, name: 'Odense Havnebad', icon: 'person-swimming', anchor: 'odense-havnebad' },
-  { page: 'area/odense', zone: 'further', cat: 'food', lat: 55.404304, lng: 10.382713, name: 'Storms Pakhus', icon: 'utensils', anchor: 'storms-pakhus' },
-  { page: 'area/odense', zone: 'further', cat: 'kids', lat: 55.404165, lng: 10.421342, name: "Leo's Legeland", icon: 'blocks', anchor: 'leos-legeland' },
-  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.405465, lng: 10.390721, name: 'JumpingFun', icon: 'tabler:jump-rope', anchor: 'jumpingfun' },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.398396, lng: 10.390691, name: 'H.C. Andersens Hus', icon: 'book-open', anchor: 'hc-andersens-hus', sub: { en: 'Fairy-tale museum', de: 'Märchenmuseum', da: 'Eventyrmuseum' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.394531, lng: 10.387268, name: 'H.C. Andersens Barndomshjem', icon: 'feather', anchor: 'hc-andersens-barndomshjem', sub: { en: "Andersen's childhood home", de: 'Andersens Elternhaus', da: 'Andersens barndomshjem' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.402808, lng: 10.385971, name: 'Danmarks Jernbanemuseum', icon: 'train-front', anchor: 'danmarks-jernbanemuseum', sub: { en: 'Railway museum', de: 'Eisenbahnmuseum', da: 'Jernbanemuseum' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.396053, lng: 10.380803, name: 'Brandts', icon: 'palette', anchor: 'brandts', sub: { en: 'Art & photo museum', de: 'Kunst- & Fotomuseum', da: 'Kunst- og fotomuseum' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.36535, lng: 10.383479, name: 'Den Fynske Landsby', icon: 'tractor', anchor: 'den-fynske-landsby', sub: { en: 'Open-air village museum', de: 'Freilichtmuseum', da: 'Frilandsmuseum' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.392097, lng: 10.380681, name: 'Odense Aafart', icon: 'sailboat', anchor: 'odense-aafart', sub: { en: 'River boat trips', de: 'Bootsfahrten auf dem Fluss', da: 'Sejlture på åen' } },
+  { page: 'area/odense', zone: 'further', cat: 'nature', lat: 55.390769, lng: 10.383311, name: 'Munke Mose', icon: 'trees', anchor: 'munke-mose', sub: { en: 'Riverside park', de: 'Park am Fluss', da: 'Park ved åen' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.406912, lng: 10.382574, name: 'Odense Havnebad', icon: 'person-swimming', anchor: 'odense-havnebad', sub: { en: 'Harbour bath', de: 'Hafenbad', da: 'Havnebad' } },
+  { page: 'area/odense', zone: 'further', cat: 'food', lat: 55.404304, lng: 10.382713, name: 'Storms Pakhus', icon: 'utensils', anchor: 'storms-pakhus', sub: { en: 'Street food hall', de: 'Streetfood-Halle', da: 'Streetfood-hal' } },
+  { page: 'area/odense', zone: 'further', cat: 'kids', lat: 55.404165, lng: 10.421342, name: "Leo's Legeland", icon: 'blocks', anchor: 'leos-legeland', sub: { en: 'Indoor play centre', de: 'Indoor-Spielplatz', da: 'Indendørs legeland' } },
+  { page: 'area/odense', zone: 'further', cat: 'fun', lat: 55.405465, lng: 10.390721, name: 'JumpingFun', icon: 'tabler:jump-rope', anchor: 'jumpingfun', sub: { en: 'Trampoline park', de: 'Trampolinpark', da: 'Trampolinpark' } },
   { page: 'area/odense-zoo', zone: 'further', cat: 'fun', lat: 55.37713, lng: 10.37357 },
   { page: 'area/bison-farm', zone: 'further', cat: 'fun', lat: 55.45605, lng: 10.19576 },
 ];
