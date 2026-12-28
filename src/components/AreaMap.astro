@@ -27,7 +27,7 @@ const markers = places.map((p) => {
     icon: p.icon ?? page.entry.data.icon,
     title,
     name: name && name !== title ? name : '',
-    href: pageUrl(lang, p.page),
+    href: pageUrl(lang, p.page) + (p.anchor ? `#${p.anchor}` : ''),
     directions: `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=${p.zone === 'walk' ? 'walking' : 'driving'}`,
   };
 });
