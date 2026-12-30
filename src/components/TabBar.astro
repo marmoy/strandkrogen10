@@ -22,7 +22,7 @@ const tabs = [{ key: 'home', icon: 'house' }, ...sections];
   .tabbar { position: fixed; z-index: 20; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: #fff; box-shadow: 0 -2px 14px rgba(0, 0, 0, .08); padding: .35rem 0 calc(.35rem + env(safe-area-inset-bottom)); }
   /* Extend the white below the bar, so nothing shows under it when mobile browsers move
      their toolbar (Firefox) or leave a gap at the bottom edge. */
-  .tabbar::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 6rem; background: #fff; }
+  .tabbar::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 100vh; background: #fff; }
   .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .1rem; font-size: .7rem; font-weight: 700; color: var(--muted); text-decoration: none; padding: .2rem 0; }
   .tabbar a[aria-current='page'] { color: var(--sea); }
   @media (min-width: 64rem) { .tabbar { display: none; } }
