@@ -119,13 +119,23 @@ const words = (it: (typeof index)[number]['it']) => [it.name[lang], ...(it.also?
       update();
     }));
 
+    // Scroll so `el` sits just below the sticky search panel (which sits below the header).
+    const finder = root.querySelector<HTMLElement>('.finder')!;
+    const scrollBelowFinder = (el: HTMLElement) => {
+      const covered = (parseFloat(getComputedStyle(finder).top) || 0) + finder.offsetHeight + 12;
+      scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - covered), behavior: 'smooth' });
+    };
     // Open a cupboard (and point out a drawer) from a search result or an overview tile.
     const open = (cupboard: string, drawer?: string) => {
       const c = root.querySelector<HTMLDetailsElement>(`#cupboard-${cupboard}`)!;
       c.open = true;
       const target = drawer !== undefined ? root.querySelector<HTMLElement>(`#cupboard-${cupboard}-${drawer}`)! : c;
-      target.scrollIntoView({ behavior: 'smooth', block: drawer !== undefined ? 'center' : 'start' });
-      if (drawer !== undefined) { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }
+      // If the on-screen keyboard is open, wait for it to close: it changes the viewport height.
+      const keyboard = !!window.visualViewport && visualViewport!.height < innerHeight - 120;
+      setTimeout(() => {
+        scrollBelowFinder(target);
+        if (drawer !== undefined) setTimeout(() => { target.classList.remove('flash'); void target.offsetWidth; target.classList.add('flash'); }, 450);
+      }, keyboard ? 350 : 0);
     };
     results.addEventListener('click', (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>('button[data-cupboard]');

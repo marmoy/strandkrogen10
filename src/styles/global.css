@@ -27,6 +27,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+/* `hidden` always wins over a component's display rule (e.g. display: grid). */
+[hidden] { display: none !important; }
 body { margin: 0; background: var(--sand); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); padding-bottom: 5rem; }
 @media (min-width: 64rem) { body { padding-bottom: 0; } }
 a { color: var(--sea); text-underline-offset: .15em; }
