@@ -59,7 +59,7 @@ export default defineConfig({
   ],
   markdown: { rehypePlugins: [rehypeBaseLinks] },
   i18n: {
-    locales: ['en', 'de', 'da'],
+    locales: ['en', 'de', 'da', 'es'],
     defaultLocale: 'en',
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },

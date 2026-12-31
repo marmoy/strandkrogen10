@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Flag from './Flag.astro';
-import { languages, langs, useTranslations, type Lang } from '../i18n/ui';
+import { languages, listedLangs, isHidden, useTranslations, type Lang } from '../i18n/ui';
 import { href, pageUrl, sections } from '../lib/guide';
 
 interface Props {
@@ -12,6 +12,8 @@ interface Props {
 }
 const { lang, slug, current } = Astro.props;
 const t = useTranslations(lang);
+// Unlisted languages (Spanish) only show up in the picker on their own pages.
+const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
 ---
 <header class="site-header">
   <a class="brand" href={pageUrl(lang, 'home')}>
@@ -32,7 +34,7 @@ const t = useTranslations(lang);
     <span>{t('book.button')}</span>
   </button>
   <nav class="lang" aria-label={t('lang.label')}>
-    {langs.map((l) => (
+    {pickerLangs.map((l) => (
       <a href={pageUrl(l, slug)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={languages[l].name} aria-label={languages[l].name} data-lang={l}>
         <Flag lang={l} />
       </a>

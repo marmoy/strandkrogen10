@@ -1,6 +1,7 @@
 ---
 // Small inline flag for the language switcher (3:2 box, cropped to fill).
-interface Props { lang: 'en' | 'de' | 'da' }
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
 {lang === 'en' && (
@@ -24,6 +25,12 @@ const { lang } = Astro.props;
   <svg class="flag" viewBox="0 0 37 28" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect width="37" height="28" fill="#C8102E" />
     <path d="M12,0 h4 v28 h-4 z M0,12 h37 v4 h-37 z" fill="#fff" />
+  </svg>
+)}
+{lang === 'es' && (
+  <svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="3" height="2" fill="#AA151B" />
+    <rect y=".5" width="3" height="1" fill="#F1BF00" />
   </svg>
 )}
 
