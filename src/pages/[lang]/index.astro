@@ -3,12 +3,11 @@ import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
-import TopicGrid from '../../components/TopicGrid.astro';
 import RouteMap from '../../components/RouteMap.astro';
-import FloorPlan from '../../components/FloorPlan.astro';
+import InTheHouse from '../../components/InTheHouse.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
-import { featured, getPage, getPages, pageUrl, sections } from '../../lib/guide';
+import { getPage, pageUrl, sections } from '../../lib/guide';
 import hero from '../../assets/import/welcome/03.jpg';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
@@ -17,8 +16,6 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const home = (await getPage(lang, 'home'))!;
 const { Content } = await render(home.entry);
-const pages = await getPages(lang);
-const topics = featured.map((slug) => pages.find((p) => p.slug === slug)!).filter(Boolean);
 
 const facts = [
   { value: '500 m', label: t('fact.beach'), icon: 'waves' },
@@ -58,11 +55,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
 
     <div class="beach-widget"><RouteMap card /></div>
 
-    <h2 class="section-title">{t('home.inTheHouse')}</h2>
-    <TopicGrid lang={lang} pages={topics} />
-
-    <h2 class="section-title">{t('plan.title')}</h2>
-    <FloorPlan lang={lang} />
+    <div class="house-widget"><InTheHouse lang={lang} /></div>
 
     <article class="welcome card prose">
       <h2>{t('home.welcome')}</h2>
@@ -100,8 +93,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
   .journey-card p { grid-area: text; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.4; align-self: start; }
   @media (min-width: 56rem) { .journey-card { padding: 1rem 1.1rem 1.1rem; } .journey-card p { font-size: .9rem; } }
 
-  .beach-widget { margin-top: 1.4rem; }
-  .section-title { margin: 2.4rem 0 .9rem; font-size: 1.35rem; }
+  .beach-widget, .house-widget { margin-top: 1.4rem; }
   .welcome { margin-top: 2.4rem; padding: 1.5rem; }
   /* On wide screens the two videos sit side by side, so the card can use the full width. */
   @media (min-width: 48rem) {

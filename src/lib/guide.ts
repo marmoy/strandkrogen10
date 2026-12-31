@@ -17,16 +17,17 @@ export const sections: { key: SectionKey; icon: string; groups: string[]; inline
   { key: 'departure', icon: 'tabler:door-exit', groups: ['departure'], inline: 'departure/check-out' },
 ];
 
-/** Topics featured on the home page ("In the house"). Ids without language prefix. */
+/** Topics featured on the home page ("In the house"), with where their pin goes on the
+ * floor plan (millimetres, same coordinates as src/data/floorplan.json). */
 export const featured = [
-  'stay/swimming-pool',
-  'stay/hot-tub',
-  'stay/sauna',
-  'stay/kitchen',
-  'stay/trash',
-  'stay/washing-machine',
-  'stay/indoor-toys',
-  'stay/terrace-heaters',
+  { slug: 'stay/swimming-pool', x: 14846, y: 15082 },
+  { slug: 'stay/hot-tub', x: 14716, y: 23386 },
+  { slug: 'stay/sauna', x: 15900, y: 19720 },
+  { slug: 'stay/kitchen', x: 8300, y: 9600 },
+  { slug: 'stay/trash', x: 9350, y: 10950 },
+  { slug: 'stay/washing-machine', x: 13736, y: 7681 },
+  { slug: 'stay/indoor-toys', x: 3000, y: 7700 },
+  { slug: 'stay/terrace-heaters', x: 6000, y: 16900 },
 ];
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
