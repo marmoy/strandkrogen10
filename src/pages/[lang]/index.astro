@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import TopicGrid from '../../components/TopicGrid.astro';
 import RouteMap from '../../components/RouteMap.astro';
+import FloorPlan from '../../components/FloorPlan.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { featured, getPage, getPages, pageUrl, sections } from '../../lib/guide';
@@ -59,6 +60,9 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
 
     <h2 class="section-title">{t('home.inTheHouse')}</h2>
     <TopicGrid lang={lang} pages={topics} />
+
+    <h2 class="section-title">{t('plan.title')}</h2>
+    <FloorPlan lang={lang} />
 
     <article class="welcome card prose">
       <h2>{t('home.welcome')}</h2>
