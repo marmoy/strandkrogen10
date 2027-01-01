@@ -51,7 +51,8 @@ const groups = [
 <script>
   import { seasonOf } from '../data/profiles';
   document.querySelectorAll<HTMLElement>('.profile-guides').forEach((box) => {
-    try { localStorage.setItem('guest-profile', box.dataset.profile!); } catch {}
+    try { localStorage.setItem('guest-profile', box.dataset.profile!); localStorage.setItem('guest-profile-asked', '1'); } catch {}
+    window.dispatchEvent(new CustomEvent('guest-profile', { detail: box.dataset.profile }));
     const season = seasonOf(new Date().getMonth());
     if (!season) return;
     box.querySelectorAll('ul').forEach((ul) => {

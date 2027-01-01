@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import InTheHouse from '../../components/InTheHouse.astro';
-import WhoIsStaying from '../../components/WhoIsStaying.astro';
+import SeasonHighlights from '../../components/SeasonHighlights.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { getPage, pageUrl, sections } from '../../lib/guide';
@@ -54,7 +54,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
       ))}
     </section>
 
-    <div class="who-widget"><WhoIsStaying lang={lang} /></div>
+    <div class="who-widget"><SeasonHighlights lang={lang} /></div>
 
     <div class="beach-widget"><RouteMap card /></div>
 

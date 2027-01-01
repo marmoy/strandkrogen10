@@ -10,7 +10,9 @@ const t = useTranslations(lang);
 <nav class="crumbs" aria-label={t('page.breadcrumb')}>
   <a href={pageUrl(lang, 'home')}>{t('nav.home')}</a>
   <Icon name="chevron-right" size={14} />
-  <a href={section === 'for' ? `${pageUrl(lang, 'home')}#who` : pageUrl(lang, section)}>{t(`section.${section}.title` as any)}</a>
+  {section === 'for'
+    ? <span>{t('section.for.title')}</span>
+    : <a href={pageUrl(lang, section)}>{t(`section.${section}.title` as any)}</a>}
   {group && group !== section && (<><Icon name="chevron-right" size={14} /><span>{t(`group.${group}` as any)}</span></>)}
 </nav>
 

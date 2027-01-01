@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import Flag from './Flag.astro';
+import ProfilePicker from './ProfilePicker.astro';
 import { languages, listedLangs, isHidden, useTranslations, type Lang } from '../i18n/ui';
 import { href, pageUrl, sections } from '../lib/guide';
 
@@ -29,6 +30,7 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
     <Icon name="search" size={18} />
     <span>{t('search.button')}</span>
   </a>
+  <ProfilePicker lang={lang} slug={slug} />
   <button type="button" class="book" popovertarget="book-pop" aria-haspopup="dialog">
     <Icon name="calendar-check" size={18} />
     <span>{t('book.button')}</span>
@@ -64,7 +66,7 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
 </script>
 
 <style>
-  /* Search, Book and the language picker share one height so they line up. */
+  /* Search, Who's staying, Book and the language picker share one height so they line up. */
   .site-header { --ctl: 2.5rem; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: .75rem; padding: .6rem 1rem; background: color-mix(in srgb, var(--sand) 92%, transparent); backdrop-filter: blur(10px); }
   .brand { display: flex; align-items: center; gap: .45rem; font-weight: 800; color: var(--sea); text-decoration: none; white-space: nowrap; }
   .logo { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--sea); color: #fff; }
@@ -85,7 +87,17 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
   .book:hover { filter: brightness(1.05); }
   .book :global(svg) { flex: none; }
   /* Narrow phones: the logo alone links home, to make room for the booking button. */
-  @media (max-width: 29.99rem) { .brand-name { display: none; } .site-header { gap: .5rem; } }
+  /* Phones: the logo alone links home, the search is a round icon button, and everything sits a little
+     tighter to make room for Who's staying, Book and the flags. The smallest phones drop the logo
+     (the tab bar at the bottom has Home). */
+  @media (max-width: 29.99rem) {
+    .brand-name { display: none; }
+    .site-header { gap: .4rem; padding: .6rem .75rem; }
+    .search { flex: none; width: var(--ctl); padding: 0; justify-content: center; }
+    .book { padding: 0 .75rem; }
+    .lang a { padding: 0 .25rem; }
+  }
+  @media (max-width: 23.49rem) { .brand { display: none; } }
 
   .book-pop { position: fixed; inset: 4.2rem .75rem auto auto; margin: 0; width: min(22rem, calc(100vw - 1.5rem)); border: 0; border-radius: var(--r); padding: 1rem 1.1rem 1.1rem; background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgba(20, 40, 55, .25); }
   .book-pop::backdrop { background: rgba(20, 40, 55, .25); }

@@ -1,0 +1,134 @@
+---
+// "Who's staying?" button in the header and its popup. The guest picks a profile (src/data/profiles.ts)
+// or "Just browsing"; the choice is stored in localStorage 'guest-profile' ('none' for just browsing)
+// and announced with a 'guest-profile' window event, so the page can update without reloading.
+// On the home page the popup opens by itself on the first visit (never on deep links such as QR codes).
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { pageUrl } from '../lib/guide';
+import { profileIcon, profiles } from '../data/profiles';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = useTranslations(lang);
+const options = [
+  ...profiles.map((p) => ({ id: p, icon: profileIcon[p], name: t(`profile.${p}`), text: t(`profile.${p}.text` as any), href: pageUrl(lang, `for/${p}`) })),
+  { id: 'none', icon: 'compass', name: t('who.none'), text: t('who.noneText'), href: '' },
+];
+const [laterA, laterB] = t('who.later').split('{icon}');
+---
+<button type="button" class="who-btn" popovertarget="who-pop" aria-haspopup="dialog" aria-label={t('who.button')} title={t('who.button')}>
+  <span class="ico" data-for=""><Icon name="users" size={18} /></span>
+  {profiles.map((p) => <span class="ico" data-for={p} hidden><Icon name={profileIcon[p]} size={18} /></span>)}
+</button>
+
+<div id="who-pop" class="who-pop" popover role="dialog" aria-labelledby="who-title" data-home={slug === 'home' ? '' : undefined}
+  data-done={t('who.done')} data-done-none={t('who.doneNone')} data-see={t('who.see')}>
+  <div class="head">
+    <p id="who-title" class="title">{t('section.for.title')}</p>
+    <button type="button" class="close" popovertarget="who-pop" popovertargetaction="hide" aria-label={t('book.close')}><Icon name="x" size={20} /></button>
+  </div>
+  <div class="step pick">
+    <p class="text">{t('who.pop')}</p>
+    <ul>
+      {options.map((o) => (
+        <li>
+          <button type="button" data-pick={o.id} data-name={o.name} data-href={o.href} aria-pressed="false" class={o.id === 'none' ? 'none' : undefined}>
+            <span class="oico"><Icon name={o.icon} size={20} /></span>
+            <span class="otxt"><b>{o.name}</b><small>{o.text}</small></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="step done" hidden>
+    <p class="msg"></p>
+    <a class="see" href="#"><span></span><Icon name="arrow-right" size={18} /></a>
+    <button type="button" class="ok">{t('who.ok')}</button>
+  </div>
+  <p class="later">{laterA}<span class="chip"><span class="ico" data-for=""><Icon name="users" size={14} /></span>{profiles.map((p) => <span class="ico" data-for={p} hidden><Icon name={profileIcon[p]} size={14} /></span>)}</span>{laterB}</p>
+</div>
+
+<script>
+  const KEY = 'guest-profile', ASKED = 'guest-profile-asked';
+  const store = {
+    get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch {} },
+  };
+  const btn = document.querySelector<HTMLButtonElement>('.who-btn');
+  const pop = document.getElementById('who-pop');
+  if (btn && pop) {
+    const pick = pop.querySelector<HTMLElement>('.step.pick')!, done = pop.querySelector<HTMLElement>('.step.done')!;
+    const render = () => {
+      const p = store.get(KEY);
+      const chosen = p && p !== 'none' ? p : '';
+      [btn, pop.querySelector('.chip')!].forEach((el) => el.querySelectorAll<HTMLElement>('.ico').forEach((s) => (s.hidden = s.dataset.for !== chosen)));
+      pop.querySelector('.chip')!.classList.toggle('set', !!chosen);
+      btn.classList.toggle('set', !!chosen);
+      pop.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pick === p)));
+    };
+    render();
+    window.addEventListener('guest-profile', render);
+
+    pop.addEventListener('toggle', (e) => {
+      if ((e as ToggleEvent).newState === 'open') { pick.hidden = false; done.hidden = true; }
+      else store.set(ASKED, '1');
+    });
+    pop.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const id = b.dataset.pick!;
+        store.set(KEY, id);
+        store.set(ASKED, '1');
+        window.dispatchEvent(new CustomEvent('guest-profile', { detail: id }));
+        const see = done.querySelector<HTMLAnchorElement>('.see')!;
+        done.querySelector('.msg')!.textContent = id === 'none' ? pop.dataset.doneNone! : pop.dataset.done!.replace('{group}', b.dataset.name!);
+        see.hidden = id === 'none';
+        see.href = b.dataset.href || '#';
+        see.querySelector('span')!.textContent = pop.dataset.see!.replace('{group}', b.dataset.name!);
+        pick.hidden = true;
+        done.hidden = false;
+        done.querySelector<HTMLButtonElement>('.ok')!.focus();
+      }),
+    );
+    done.querySelector('.ok')!.addEventListener('click', () => pop.hidePopover());
+
+    // First visit to the home page: ask once.
+    if ('home' in pop.dataset && !store.get(KEY) && !store.get(ASKED)) setTimeout(() => pop.showPopover(), 700);
+  }
+</script>
+
+<style>
+  .who-btn { display: grid; place-items: center; flex: none; width: var(--ctl); height: var(--ctl); border: 0; border-radius: 50%; cursor: pointer; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); padding: 0; }
+  .who-btn:hover { background: var(--sea-soft); }
+  .who-btn.set { background: var(--sea); color: #fff; }
+  .who-btn .ico { display: grid; }
+  .who-btn .ico[hidden] { display: none; }
+
+  .who-pop { position: fixed; inset: 4.2rem .75rem auto auto; margin: 0; width: min(25rem, calc(100vw - 1.5rem)); max-height: calc(100dvh - 5rem); overflow: auto; border: 0; border-radius: var(--r); padding: 1rem 1.1rem 1.1rem; background: var(--card); color: var(--ink); box-shadow: 0 10px 40px rgba(20, 40, 55, .25); }
+  .who-pop::backdrop { background: rgba(20, 40, 55, .3); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .title { margin: 0; font-weight: 800; font-size: 1.15rem; }
+  .close { border: 0; background: none; padding: .3rem; margin: -.3rem; border-radius: 50%; cursor: pointer; color: var(--muted); display: grid; }
+  .close:hover { background: var(--sea-soft); }
+  .text, .msg { margin: .4rem 0 .8rem; color: var(--muted); font-size: .93rem; line-height: 1.45; }
+  .msg { color: var(--ink); font-size: 1rem; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  [data-pick] { width: 100%; display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: center; text-align: left; padding: .6rem .75rem; border: 2px solid transparent; border-radius: var(--r-sm); background: var(--sea-soft); color: var(--ink); font: inherit; cursor: pointer; }
+  [data-pick]:hover { border-color: var(--sea-2); }
+  [data-pick][aria-pressed='true'] { border-color: var(--sea); background: #fff; }
+  [data-pick].none { background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
+  .oico { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: #fff; color: var(--sea); }
+  [data-pick].none .oico { background: var(--sand); }
+  .otxt { display: grid; line-height: 1.3; }
+  .otxt b { font-size: .97rem; }
+  .otxt small { color: var(--muted); font-size: .82rem; }
+  .see { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; border-radius: var(--r-sm); background: var(--sea); color: #fff; text-decoration: none; font-weight: 700; }
+  .see:hover { background: var(--sea-2); color: #fff; }
+  .see[hidden] { display: none; }
+  .ok { margin-top: .5rem; width: 100%; padding: .65rem 1rem; border: 0; border-radius: var(--r-sm); background: var(--sea-soft); color: var(--sea); font: 700 1rem var(--font); cursor: pointer; }
+  .later { margin: .9rem 0 0; padding-top: .75rem; border-top: 1px solid rgb(0 0 0 / .07); color: var(--muted); font-size: .82rem; line-height: 1.5; }
+  .chip .ico { display: grid; }
+  .chip .ico[hidden] { display: none; }
+  .chip.set { background: var(--sea); color: #fff; }
+  .chip { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; margin: 0 .2rem; border-radius: 50%; background: #fff; color: var(--sea); box-shadow: var(--shadow-sm); vertical-align: -.35rem; }
+</style>

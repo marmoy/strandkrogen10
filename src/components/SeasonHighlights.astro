@@ -1,0 +1,50 @@
+---
+// Home page: "Summer at the house" / "Winter at the house" links (src/data/profiles.ts, seasonHighlights).
+// The season comes from today's date in the browser; in April and October the card stays hidden.
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { getPages, pageUrl } from '../lib/guide';
+import { seasonHighlights } from '../data/profiles';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const pages = await getPages(lang);
+const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights)[]).map((key) => ({
+  key,
+  items: seasonHighlights[key].map((slug) => {
+    const page = pages.find((p) => p.slug === slug);
+    if (!page) throw new Error(`seasonHighlights: no page ${slug}`);
+    return { href: pageUrl(lang, slug), title: page.entry.data.title, icon: page.entry.data.icon };
+  }),
+}));
+---
+<section class="season-card card" hidden data-pagefind-ignore>
+  {seasons.map((s) => (
+    <div class="season" data-season={s.key} hidden>
+      <h2><Icon name={s.key === 'summer' ? 'sun' : 'snowflake'} size={20} /> {t(`season.${s.key}`)}</h2>
+      <ul>
+        {s.items.map((it) => <li><a href={it.href}><Icon name={it.icon} size={16} /> {it.title}</a></li>)}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<script>
+  import { seasonOf } from '../data/profiles';
+  const season = seasonOf(new Date().getMonth());
+  document.querySelectorAll<HTMLElement>('.season-card').forEach((card) => {
+    const box = season && card.querySelector<HTMLElement>(`.season[data-season="${season}"]`);
+    if (box) { box.hidden = false; card.hidden = false; }
+  });
+</script>
+
+<style>
+  .season-card { padding: 1rem clamp(1rem, 3vw, 1.5rem) 1.1rem; }
+  .season-card[hidden] { display: none; }
+  h2 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .6rem; font-size: 1.05rem; }
+  h2 :global(svg) { color: #c98a12; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+  a { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--sun-soft); color: #7a4f00; font-weight: 700; font-size: .88rem; text-decoration: none; }
+  a:hover { background: #f2c14e; }
+</style>

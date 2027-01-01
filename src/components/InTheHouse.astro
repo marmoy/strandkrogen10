@@ -145,13 +145,17 @@ const photos = await Promise.all(
         ['mouseenter', 'focus'].forEach((ev) => el.addEventListener(ev, () => set(true)));
         ['mouseleave', 'blur'].forEach((ev) => el.addEventListener(ev, () => set(false)));
       });
-    // The guest's group ("Who's staying?", see WhoIsStaying.astro): put their guides first.
-    let profile: string | null = null;
-    try { profile = localStorage.getItem('guest-profile'); } catch {}
-    if (profile) {
-      const mine = [...lists.guides.children].filter((li) => (li as HTMLElement).dataset.for?.split(' ').includes(profile!));
+    // The guest's group (header "Who's staying?", ProfilePicker.astro): put their guides first.
+    const original = [...lists.guides.children] as HTMLElement[];
+    const applyProfile = () => {
+      let profile: string | null = null;
+      try { profile = localStorage.getItem('guest-profile'); } catch {}
+      original.forEach((li) => { li.classList.remove('mine'); lists.guides.append(li); });
+      const mine = original.filter((li) => !!profile && li.dataset.for?.split(' ').includes(profile));
       mine.reverse().forEach((li) => { li.classList.add('mine'); lists.guides.prepend(li); });
-    }
+    };
+    applyProfile();
+    window.addEventListener('guest-profile', applyProfile);
 
     pair('ul.guides .item', '.pin');
     pair('.pin', 'ul.guides .item');
