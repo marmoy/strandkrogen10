@@ -32,7 +32,7 @@ const groups = [
       <h2><Icon name={g.icon} size={20} /> {g.title}</h2>
       <ul>
         {g.items.map((it) => (
-          <li data-season={it.season} data-summer-only={it.summerOnly ? '' : undefined}>
+          <li data-page={it.slug} data-season={it.season} data-summer-only={it.summerOnly ? '' : undefined}>
             <a href={it.href}>
               <span class="ico"><Icon name={it.icon} size={20} /></span>
               <span class="txt">
@@ -52,6 +52,7 @@ const groups = [
   import { seasonOf } from '../data/profiles';
   document.querySelectorAll<HTMLElement>('.profile-guides').forEach((box) => {
     try { localStorage.setItem('guest-profile', box.dataset.profile!); localStorage.setItem('guest-profile-asked', '1'); } catch {}
+    document.documentElement.dataset.profile = box.dataset.profile;
     window.dispatchEvent(new CustomEvent('guest-profile', { detail: box.dataset.profile }));
     const season = seasonOf(new Date().getMonth());
     if (!season) return;

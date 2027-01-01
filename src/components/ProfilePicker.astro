@@ -75,6 +75,7 @@ const [laterA, laterB] = t('who.later').split('{icon}');
       b.addEventListener('click', () => {
         const id = b.dataset.pick!;
         store.set(KEY, id);
+        document.documentElement.dataset.profile = id;
         store.set(ASKED, '1');
         window.dispatchEvent(new CustomEvent('guest-profile', { detail: id }));
         const see = done.querySelector<HTMLAnchorElement>('.see')!;

@@ -27,7 +27,7 @@ const guides = featured.map(({ slug, at }) => {
   const page = pages.find((p) => p.slug === slug);
   if (!page) throw new Error(`featured: no page ${slug}`);
   const { title, description, icon, group } = page.entry.data;
-  return { href: pageUrl(lang, slug), title, description, icon, color: tint[group] ?? 'var(--sea)', for: profilesFor(slug).join(' '), at: at.map(([x, y]) => pct(x, y)) };
+  return { href: pageUrl(lang, slug), title, description, icon, color: tint[group] ?? 'var(--sea)', for: profilesFor(slug).join(' '), slug, at: at.map(([x, y]) => pct(x, y)) };
 });
 
 // Photos: full-size image for the lightbox plus a small thumbnail for the list.
@@ -69,7 +69,7 @@ const photos = await Promise.all(
     <div class="plan-box">
       <div class="plan" set:html={floorPlanSvg(lang, false, photos.map((p) => p.marker).join(''))} />
       {guides.flatMap((g, i) => g.at.map((pos) => (
-        <a class="pin" href={g.href} data-i={i} style={`${pos}; background: ${g.color}`} title={g.title} aria-label={g.title}>
+        <a class="pin" href={g.href} data-i={i} data-page={g.slug} style={`${pos}; background: ${g.color}`} title={g.title} aria-label={g.title}>
           <Icon name={g.icon} size={17} />
         </a>
       )))}
@@ -77,7 +77,7 @@ const photos = await Promise.all(
     <div class="list">
       <ul class="guides">
         {guides.map((g, i) => (
-          <li data-for={g.for}>
+          <li data-for={g.for} data-page={g.slug}>
             <a class="item" href={g.href} data-i={i}>
               <span class="badge" style={`background: ${g.color}`}><Icon name={g.icon} size={16} /></span>
               <span class="label"><span class="main">{g.title}<span class="mine-tag">{t('who.foryou')}</span></span>{g.description && <span class="sub">{g.description}</span>}</span>

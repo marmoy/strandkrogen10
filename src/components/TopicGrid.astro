@@ -9,7 +9,7 @@ const { lang, pages } = Astro.props;
 ---
 <ul class="topics">
   {pages.map((p) => (
-    <li>
+    <li data-page={p.slug}>
       <a href={pageUrl(lang, p.slug)}>
         <span class="icon"><Icon name={p.entry.data.icon} size={26} /></span>
         <span>{p.entry.data.title}</span>

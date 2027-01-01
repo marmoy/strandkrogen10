@@ -21,6 +21,9 @@ const pages = defineCollection({
     order: z.number().default(99),
     /** Lucide icon name (https://lucide.dev/icons). */
     icon: z.string().default('info'),
+    /** Home page: welcome text over the hero photos (Markdown links allowed) and the photos' alt texts. */
+    intro: z.string().optional(),
+    heroAlts: z.array(z.string()).optional(),
     /** True while the page is still the raw import from Google Sites. */
     imported: z.boolean().default(false),
   }),

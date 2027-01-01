@@ -20,6 +20,7 @@ const markers = places.map((p) => {
   const title = p.sub?.[lang] ?? page.entry.data.title;
   const name = typeof p.name === 'object' ? p.name[lang] : p.name;
   return {
+    page: p.page,
     zone: p.zone,
     cat: p.cat,
     lat: p.lat,
@@ -75,7 +76,7 @@ const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
           <h3><span class="swatch" style={`background: var(--cat-${g.cat})`}></span>{t(`areaMap.cat.${g.cat}`)}</h3>
           <ul>
             {g.items.map((m) => (
-              <li data-zone={m.zone} hidden={m.zone !== defaultZone}>
+              <li data-page={m.page} data-zone={m.zone} hidden={m.zone !== defaultZone}>
                 <button type="button" data-i={m.i}>
                   <span class="badge" style={`background: var(--cat-${m.cat})`}><Icon name={m.icon} size={15} /></span>
                   <span class="label">
@@ -96,8 +97,9 @@ const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
   import 'leaflet/dist/leaflet.css';
   import type { LayerGroup, Marker as LMarker } from 'leaflet';
   import { createBaseMap, whenVisible } from '../lib/leaflet-base';
+  import { hiddenNow } from '../data/profiles';
 
-  type Marker = { zone: string; cat: string; lat: number; lng: number; icon: string; title: string; name: string; href: string; directions: string };
+  type Marker = { page: string; zone: string; cat: string; lat: number; lng: number; icon: string; title: string; name: string; href: string; directions: string };
 
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
@@ -115,7 +117,7 @@ const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
     // The list shows the places of the selected distance; works before the map has loaded.
     const updateList = () => {
       const z = zone();
-      items.forEach((li) => (li.hidden = li.dataset.zone !== z));
+      items.forEach((li) => (li.hidden = li.dataset.zone !== z || hiddenNow(li.dataset.page!)));
       groups.forEach((g) => (g.hidden = !g.querySelector('li:not([hidden])')));
     };
     updateList();
@@ -152,6 +154,7 @@ const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
       const layers = new Map<string, LayerGroup>();
       const pins: LMarker[] = [];
       markers.forEach((m, i) => {
+        if (hiddenNow(m.page)) return; // hidden for the guest's profile
         const group = layers.get(m.zone) ?? layers.set(m.zone, L.layerGroup()).get(m.zone)!;
         const label = m.name ? `${m.name} · ${m.title}` : m.title;
         pins[i] = L.marker([m.lat, m.lng], {
@@ -176,7 +179,7 @@ const colorVars = cats.map((c) => `--cat-${c}: ${categories[c]}`).join('; ');
         layers.forEach((layer, z) => {
           if (z === on) {
             layer.addTo(map);
-            markers.filter((m) => m.zone === z).forEach((m) => points.push([m.lat, m.lng]));
+            markers.filter((m) => m.zone === z && !hiddenNow(m.page)).forEach((m) => points.push([m.lat, m.lng]));
           } else layer.remove();
         });
         // Show the house too, unless it's far away compared with the places themselves (Otterup):

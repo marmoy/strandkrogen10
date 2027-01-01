@@ -10,7 +10,10 @@ import Wifi from '../../components/Wifi.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { getPage, pageUrl, sections } from '../../lib/guide';
-import hero from '../../assets/import/welcome/03.jpg';
+import photo1 from '../../assets/import/welcome/01.jpg';
+import photo2 from '../../assets/import/welcome/02.jpg';
+import photo3 from '../../assets/import/welcome/03.jpg';
+import photo4 from '../../assets/import/welcome/04.jpg';
 
 export const getStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
 
@@ -18,6 +21,15 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 const home = (await getPage(lang, 'home'))!;
 const { Content } = await render(home.entry);
+
+// Hero: the four beach photos fade into each other (script below); the welcome text sits on top.
+// Photo 3 (knee-deep water) is the one in the HTML, so it shows first without JavaScript.
+const heroPhotos = [photo1, photo2, photo3, photo4];
+const FIRST = 2;
+const alts = home.entry.data.heroAlts ?? [];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// The intro is plain text with Markdown links: [text](url).
+const introHtml = esc(home.entry.data.intro ?? '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 const facts = [
   { value: '500 m', label: t('fact.beach'), icon: 'waves' },
@@ -30,10 +42,16 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
 <BaseLayout title={t('home.title')} description={home.entry.data.description} lang={lang} slug="home" current="home" >
   <div class="wrap">
     <section class="hero">
-      <Image src={hero} alt={t('home.heroAlt')} widths={[640, 1024, 1600, 2048]} sizes="(min-width: 66rem) 64rem, 100vw" loading="eager" fetchpriority="high" />
+      <div class="slides">
+        {heroPhotos.map((src, i) => (
+          <Image src={src} alt={alts[i] ?? t('home.heroAlt')} class:list={['slide', { on: i === FIRST }]} widths={[640, 1024, 1600, 2048]} sizes="(min-width: 66rem) 64rem, 100vw"
+            loading={i === FIRST ? 'eager' : 'lazy'} fetchpriority={i === FIRST ? 'high' : undefined} />
+        ))}
+      </div>
       <div class="hero-text">
         <h1>{t('home.title')}</h1>
-        <p>{t('site.tagline')}</p>
+        <p class="tagline">{t('site.tagline')}</p>
+        {introHtml && <p class="intro" set:html={introHtml} />}
       </div>
     </section>
 
@@ -64,18 +82,49 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
     <div class="house-widget"><InTheHouse lang={lang} /></div>
 
     <article class="welcome card prose">
-      <h2>{t('home.welcome')}</h2>
       <Content components={mdxComponents} />
     </article>
   </div>
 </BaseLayout>
 
+<script>
+  // Fade to the next beach photo every 30 seconds, starting with a random one so every visit
+  // (and every guest) sees different photos. Guests who prefer reduced motion get one still photo.
+  document.querySelectorAll<HTMLElement>('.hero .slides').forEach((box) => {
+    const slides = [...box.querySelectorAll<HTMLImageElement>('.slide')];
+    if (slides.length < 2) return;
+    let cur = slides.findIndex((s) => s.classList.contains('on'));
+    const go = (i: number) => {
+      slides[cur].classList.remove('on');
+      slides[i].classList.add('on');
+      cur = i;
+    };
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = Math.floor(Math.random() * slides.length);
+    if (start !== cur) slides[start].decode().then(() => go(start), () => {});
+    if (still) return;
+    setInterval(() => {
+      if (document.hidden) return;
+      const next = (cur + 1) % slides.length;
+      slides[next].decode().then(() => go(next), () => go(next));
+    }, 30_000);
+  });
+</script>
+
 <style>
-  .hero { position: relative; border-radius: var(--r); overflow: hidden; margin-top: .25rem; }
-  .hero img { display: block; width: 100%; height: clamp(15rem, 48vw, 28rem); object-fit: cover; }
-  .hero-text { position: absolute; inset: auto 0 0 0; padding: 3rem 1.4rem 1.3rem; color: #fff; background: linear-gradient(transparent, rgba(16, 45, 60, .7)); }
-  .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 850; }
-  .hero p { margin: .3rem 0 0; opacity: .92; }
+  /* Hero: the photos fill the box, the text decides its height (so the welcome text always fits). */
+  .hero { position: relative; display: grid; align-items: end; min-height: clamp(26rem, 58vw, 36rem); border-radius: var(--r); overflow: hidden; margin-top: .25rem; background: #2a5466; }
+  .slides, .slide { position: absolute; inset: 0; }
+  .slide { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 2.5s ease-in-out; }
+  .slide.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+  .hero-text { position: relative; padding: 9rem clamp(1.1rem, 4vw, 2rem) clamp(1.1rem, 3vw, 1.8rem); color: #fff;
+    background: linear-gradient(rgba(16, 45, 60, 0), rgba(16, 45, 60, .45) 35%, rgba(16, 45, 60, .82)); }
+  .hero h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.8rem); font-weight: 850; text-shadow: 0 1px 12px rgba(0, 0, 0, .25); }
+  .hero .tagline { margin: .3rem 0 0; opacity: .92; font-weight: 600; }
+  .hero .intro { max-width: 46rem; margin: .8rem 0 0; font-size: clamp(.92rem, 1.6vw, 1.02rem); line-height: 1.55; text-shadow: 0 1px 8px rgba(0, 0, 0, .3); }
+  .hero .intro :global(a) { color: #fff; text-decoration-color: rgba(255, 255, 255, .7); }
+  .hero .intro :global(a:hover) { text-decoration-color: #fff; }
 
   .facts { list-style: none; padding: 0; margin: .9rem 0 1.4rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
   .facts li { display: grid; grid-template-columns: auto 1fr; column-gap: .6rem; align-items: center; background: var(--card); border-radius: var(--r-sm); padding: .7rem .9rem; box-shadow: var(--shadow); }

@@ -15,7 +15,7 @@ const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights
   items: seasonHighlights[key].map((slug) => {
     const page = pages.find((p) => p.slug === slug);
     if (!page) throw new Error(`seasonHighlights: no page ${slug}`);
-    return { href: pageUrl(lang, slug), title: page.entry.data.title, icon: page.entry.data.icon };
+    return { slug, href: pageUrl(lang, slug), title: page.entry.data.title, icon: page.entry.data.icon };
   }),
 }));
 ---
@@ -24,7 +24,7 @@ const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights
     <div class="season" data-season={s.key} hidden>
       <h2><Icon name={s.key === 'summer' ? 'sun' : 'snowflake'} size={20} /> {t('season.title')}</h2>
       <ul>
-        {s.items.map((it) => <li><a href={it.href}><Icon name={it.icon} size={16} /> {it.title}</a></li>)}
+        {s.items.map((it) => <li data-page={it.slug}><a href={it.href}><Icon name={it.icon} size={16} /> {it.title}</a></li>)}
       </ul>
     </div>
   ))}

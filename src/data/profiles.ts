@@ -1,6 +1,6 @@
 // Guest profiles ("Who's staying?"). Each profile has a landing page at /[lang]/for/[id]/
 // (src/content/[lang]/for/[id].mdx) listing the guides and places below, in this order.
-// Content is never hidden by profile, only highlighted and put first.
+// Content is highlighted and put first for a profile; a few links are hidden (hiddenFor).
 
 export const profiles = ['families', 'adults', 'business', 'celebrations'] as const;
 export type Profile = (typeof profiles)[number];
@@ -31,6 +31,18 @@ export const profilePages: Record<Profile, { house: string[]; area: string[] }> 
     area: ['area/supermarkets', 'area/pizzeria', 'area/first-camp-restaurant', 'area/hasmark-grill', 'area/beach', 'area/picnic-area'],
   },
 };
+
+/** Links hidden for a profile (the pages themselves stay reachable, e.g. through search).
+ * Applied by CSS on <html data-profile> (BaseLayout) to every element with a matching data-page. */
+export const hiddenFor: Partial<Record<Profile, string[]>> = {
+  business: ['stay/indoor-toys', 'stay/baby-equipment', 'area/hasmark-playground', 'area/otterup-playground'],
+};
+
+/** True if links to this page are hidden for the profile chosen in this browser (client side only). */
+export function hiddenNow(slug: string) {
+  const p = document.documentElement.dataset.profile as Profile | undefined;
+  return !!p && !!hiddenFor[p]?.includes(slug);
+}
 
 /** Which profiles a page is for (reverse of profilePages). */
 export function profilesFor(slug: string): Profile[] {

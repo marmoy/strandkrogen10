@@ -1,5 +1,6 @@
 ---
 import seasonJs from '../scripts/season.js?raw';
+import { hiddenFor } from '../data/profiles';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import TabBar from '../components/TabBar.astro';
@@ -27,6 +28,8 @@ const desc = description ?? t('site.tagline');
 const ogLocale = { en: 'en_GB', de: 'de_DE', da: 'da_DK', es: 'es_ES' }[lang];
 // Privacy-friendly, cookie-free visitor statistics (https://www.goatcounter.com). Empty = off.
 const GOATCOUNTER = 'marmoy'; // https://marmoy.goatcounter.com
+// Hide some links for some guest profiles (src/data/profiles.ts), before the first paint.
+const hideCss = Object.entries(hiddenFor).flatMap(([p, slugs]) => slugs!.map((slug) => `html[data-profile='${p}'] [data-page='${slug}']`)).join(',\n') + ' { display: none !important; }';
 ---
 <!doctype html>
 <html lang={languages[lang].htmlLang}>
@@ -55,7 +58,8 @@ const GOATCOUNTER = 'marmoy'; // https://marmoy.goatcounter.com
     {/* Seasonal/holiday background pattern (public/patterns/*.svg), see src/scripts/season.js. */}
     <script is:inline set:html={seasonJs} />
     {/* ?for=families|adults|business|celebrations on any link remembers the guest's group (see WhoIsStaying.astro). */}
-    <script is:inline>try { const f = new URLSearchParams(location.search).get('for'); if (/^(families|adults|business|celebrations)$/.test(f)) { localStorage.setItem('guest-profile', f); localStorage.setItem('guest-profile-asked', '1'); } } catch (e) {}</script>
+    <script is:inline>try { const f = new URLSearchParams(location.search).get('for'); if (/^(families|adults|business|celebrations)$/.test(f)) { localStorage.setItem('guest-profile', f); localStorage.setItem('guest-profile-asked', '1'); } const p = localStorage.getItem('guest-profile'); if (p) document.documentElement.dataset.profile = p; } catch (e) {}</script>
+    <style is:inline set:html={hideCss} />
     {GOATCOUNTER && !noindex && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>
