@@ -80,3 +80,8 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 
 /* Never break phone numbers across lines. */
 .prose a[href^="tel:"] { white-space: nowrap; }
+
+/* A single photo with a caption (or photo credit) in a guide page. */
+.prose figure { margin: 1rem 0; }
+.prose figure > p { margin: 0; }
+.prose figcaption { margin-top: .35rem; font-size: .8rem; color: var(--muted); }
