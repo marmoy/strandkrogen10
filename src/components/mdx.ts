@@ -11,5 +11,6 @@ import TrashGuide from './TrashGuide.astro';
 import Tip from './Tip.astro';
 import JumpLinks from './JumpLinks.astro';
 import ProfileGuides from './ProfileGuides.astro';
+import Wifi from './Wifi.astro';
 
-export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder, TrashGuide, Tip, JumpLinks, ProfileGuides };
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder, TrashGuide, Tip, JumpLinks, ProfileGuides, Wifi };

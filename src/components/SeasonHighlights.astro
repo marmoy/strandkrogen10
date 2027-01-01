@@ -1,5 +1,5 @@
 ---
-// Home page: "Summer at the house" / "Winter at the house" links (src/data/profiles.ts, seasonHighlights).
+// Home page: "Season highlights", links for summer or winter (src/data/profiles.ts, seasonHighlights).
 // The season comes from today's date in the browser; in April and October the card stays hidden.
 import Icon from './Icon.astro';
 import { useTranslations, type Lang } from '../i18n/ui';
@@ -22,7 +22,7 @@ const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights
 <section class="season-card card" hidden data-pagefind-ignore>
   {seasons.map((s) => (
     <div class="season" data-season={s.key} hidden>
-      <h2><Icon name={s.key === 'summer' ? 'sun' : 'snowflake'} size={20} /> {t(`season.${s.key}`)}</h2>
+      <h2><Icon name={s.key === 'summer' ? 'sun' : 'snowflake'} size={20} /> {t('season.title')}</h2>
       <ul>
         {s.items.map((it) => <li><a href={it.href}><Icon name={it.icon} size={16} /> {it.title}</a></li>)}
       </ul>

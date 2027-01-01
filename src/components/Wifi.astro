@@ -1,0 +1,67 @@
+---
+// The house Wi-Fi (src/data/wifi.ts): network name, password with a copy button, and a QR code that
+// phones can scan with the camera to join. Usable on the home page and in MDX (<Wifi />).
+// The anchor #wifi is the same in every language.
+import QRCode from 'qrcode';
+import Icon from './Icon.astro';
+import { isLang, useTranslations } from '../i18n/ui';
+import { wifi } from '../data/wifi';
+
+interface Props { card?: boolean }
+const { card = false } = Astro.props;
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+// Wi-Fi QR format: WIFI:T:<auth>;S:<ssid>;P:<password>;; with \ ; , : " escaped.
+const esc = (s: string) => s.replace(/([\\;,:"])/g, '\\$1');
+const qr = await QRCode.toString(`WIFI:T:${wifi.security};S:${esc(wifi.ssid)};P:${esc(wifi.password)};;`, {
+  type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#17384a', light: '#ffffff' },
+});
+---
+<section id="wifi" class:list={['wifi', { card }]} data-pagefind-ignore={card ? '' : undefined}>
+  <div class="text">
+    <h2><Icon name="wifi" size={22} /> {t('wifi.title')}</h2>
+    <dl>
+      <dt>{t('wifi.network')}</dt>
+      <dd><code>{wifi.ssid}</code></dd>
+      <dt>{t('wifi.password')}</dt>
+      <dd><code>{wifi.password}</code> <button type="button" class="copy" data-copy={wifi.password} data-done={t('wifi.copied')}><Icon name="copy" size={15} /> <span>{t('wifi.copy')}</span></button></dd>
+    </dl>
+    <p class="scan">{t('wifi.scan')}</p>
+  </div>
+  <div class="qr" role="img" aria-label={`${t('wifi.title')}: ${wifi.ssid}`} set:html={qr} />
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.wifi .copy').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy!);
+        const label = b.querySelector('span')!, before = label.textContent;
+        label.textContent = b.dataset.done!;
+        setTimeout(() => (label.textContent = before), 1800);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .wifi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.4rem; align-items: center; margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); scroll-margin-top: 5rem; }
+  .wifi.card { margin: 0; padding: 1.1rem clamp(1rem, 3vw, 1.5rem); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
+  h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem !important; font-size: 1.15rem !important; }
+  h2 :global(svg) { color: var(--sea-2); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; align-items: center; margin: 0; }
+  dt { color: var(--muted); font-size: .88rem; }
+  dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  code { font: 700 1.08rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--sea-soft); padding: .15rem .5rem; border-radius: 6px; letter-spacing: .02em; }
+  .copy { display: inline-flex; align-items: center; gap: .3rem; border: 0; cursor: pointer; padding: .3rem .65rem; border-radius: 999px; background: var(--sea); color: #fff; font: 700 .8rem var(--font); }
+  .copy:hover { background: var(--sea-2); }
+  .scan { margin: .7rem 0 0 !important; color: var(--muted); font-size: .85rem; }
+  .qr { width: 8.5rem; line-height: 0; }
+  .qr :global(svg) { width: 100%; height: auto; border-radius: 8px; }
+  /* Phones: QR code under the text (someone else can scan it from your screen). */
+  @media (max-width: 36rem) {
+    .wifi { grid-template-columns: 1fr; }
+    .qr { width: 7.5rem; }
+    code { font-size: .98rem; }
+  }
+</style>

@@ -6,6 +6,7 @@ import Icon from '../../components/Icon.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import InTheHouse from '../../components/InTheHouse.astro';
 import SeasonHighlights from '../../components/SeasonHighlights.astro';
+import Wifi from '../../components/Wifi.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { getPage, pageUrl, sections } from '../../lib/guide';
@@ -53,6 +54,8 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
         </a>
       ))}
     </section>
+
+    <div class="who-widget"><Wifi card /></div>
 
     <div class="who-widget"><SeasonHighlights lang={lang} /></div>
 
