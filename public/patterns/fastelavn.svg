@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+<defs><clipPath id="jhc"><path d="M0 12L-10 1A6 6 0 0 1 0 -8A6 6 0 0 1 10 1Z"/></clipPath></defs>
+<g fill="none" stroke="#dcd0df" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(40 50) rotate(-20)"><path d="M-8 -12H8C11 -6 11 6 8 12H-8C-11 6 -11 -6 -8 -12Z"/><path d="M-9.6 -6H9.6M-9.6 6H9.6"/><path d="M-3 -12L-5 -17M3 -12L5 -17"/></g>
+<g transform="translate(150 25) rotate(17)"><path d="M-13 -4C-9 -7 -4 -6 0 -3C4 -6 9 -7 13 -4C13 3 8 6 4 5C2 4 1 2 0 2C-1 2 -2 4 -4 5C-8 6 -13 3 -13 -4Z"/><path d="M-9 -1C-7 -3 -5 -3 -4 -1C-6 1 -8 1 -9 -1ZM9 -1C7 -3 5 -3 4 -1C6 1 8 1 9 -1Z"/><path d="M13 -4L15 -9"/></g>
+<g transform="translate(265 70) rotate(14)"><path d="M-2 14L2 -14M0 0L7 -6M1 -7L-5 -12"/><path d="M7 -6C10 -10 12 -8 11 -4C10 -2 8 -3 7 -6ZM-5 -12C-9 -14 -10 -11 -8 -9C-6 -8 -5 -10 -5 -12ZM2 -14C1 -18 4 -19 5 -16C5 -14 3 -13 2 -14Z"/><path d="M-1 6C-5 5 -7 8 -5 10M-1 6C3 7 5 10 2 11"/></g>
+<g transform="translate(95 140) rotate(11)"><path d="M-10 -6C-7 -9 -4 -3 -1 -6M3 4C6 1 9 7 12 4M-6 8L-3 11M6 -10L9 -8"/><circle cx="-8" cy="4" r=".8"/><circle cx="4" cy="-4" r=".8"/></g>
+<g transform="translate(210 165) rotate(8)"><path d="M-8 -12H8C11 -6 11 6 8 12H-8C-11 6 -11 -6 -8 -12Z"/><path d="M-9.6 -6H9.6M-9.6 6H9.6"/><path d="M-3 -12L-5 -17M3 -12L5 -17"/></g>
+<g transform="translate(30 230) rotate(5)"><path d="M-13 -4C-9 -7 -4 -6 0 -3C4 -6 9 -7 13 -4C13 3 8 6 4 5C2 4 1 2 0 2C-1 2 -2 4 -4 5C-8 6 -13 3 -13 -4Z"/><path d="M-9 -1C-7 -3 -5 -3 -4 -1C-6 1 -8 1 -9 -1ZM9 -1C7 -3 5 -3 4 -1C6 1 8 1 9 -1Z"/><path d="M13 -4L15 -9"/></g>
+<g transform="translate(140 260) rotate(2)"><path d="M-2 14L2 -14M0 0L7 -6M1 -7L-5 -12"/><path d="M7 -6C10 -10 12 -8 11 -4C10 -2 8 -3 7 -6ZM-5 -12C-9 -14 -10 -11 -8 -9C-6 -8 -5 -10 -5 -12ZM2 -14C1 -18 4 -19 5 -16C5 -14 3 -13 2 -14Z"/><path d="M-1 6C-5 5 -7 8 -5 10M-1 6C3 7 5 10 2 11"/></g>
+<g transform="translate(270 245) rotate(-1)"><path d="M-10 -6C-7 -9 -4 -3 -1 -6M3 4C6 1 9 7 12 4M-6 8L-3 11M6 -10L9 -8"/><circle cx="-8" cy="4" r=".8"/><circle cx="4" cy="-4" r=".8"/></g>
+<g transform="translate(300 160) rotate(-4)"><path d="M-8 -12H8C11 -6 11 6 8 12H-8C-11 6 -11 -6 -8 -12Z"/><path d="M-9.6 -6H9.6M-9.6 6H9.6"/><path d="M-3 -12L-5 -17M3 -12L5 -17"/></g>
+</g></svg>

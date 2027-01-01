@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+<defs><clipPath id="jhc"><path d="M0 12L-10 1A6 6 0 0 1 0 -8A6 6 0 0 1 10 1Z"/></clipPath></defs>
+<g fill="none" stroke="#e6cdb3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(40 50) rotate(-20)"><path d="M-11 12L11 6M-11 6L11 12"/><path d="M0 7C-7 5 -8 -2 -4 -7C-4 -3 -2 -2 -1 -3C-3 -8 0 -12 3 -14C2 -9 7 -6 7 -1C7 4 4 7 0 7Z"/><path d="M0 7C-3 6 -3 2 0 -1C1 2 3 3 3 5"/></g>
+<g transform="translate(150 25) rotate(17)"><circle r="5.5"/><path d="M0.0 -8.0L0.0 -12.5M5.7 -5.7L8.8 -8.8M8.0 0.0L12.5 0.0M5.7 5.7L8.8 8.8M0.0 8.0L0.0 12.5M-5.7 5.7L-8.8 8.8M-8.0 0.0L-12.5 0.0M-5.7 -5.7L-8.8 -8.8"/></g>
+<g transform="translate(265 70) rotate(14)"><circle cx="-6" cy="-6" r=".8"/><circle cx="3" cy="-10" r=".7"/><circle cx="8" cy="-2" r=".8"/><circle cx="-2" cy="4" r=".6"/><path d="M-9 6L-7 3M5 7L7 5"/></g>
+<g transform="translate(95 140) rotate(11)"><path d="M-11 12L11 6M-11 6L11 12"/><path d="M0 7C-7 5 -8 -2 -4 -7C-4 -3 -2 -2 -1 -3C-3 -8 0 -12 3 -14C2 -9 7 -6 7 -1C7 4 4 7 0 7Z"/><path d="M0 7C-3 6 -3 2 0 -1C1 2 3 3 3 5"/></g>
+<g transform="translate(210 165) rotate(8)"><circle r="5.5"/><path d="M0.0 -8.0L0.0 -12.5M5.7 -5.7L8.8 -8.8M8.0 0.0L12.5 0.0M5.7 5.7L8.8 8.8M0.0 8.0L0.0 12.5M-5.7 5.7L-8.8 8.8M-8.0 0.0L-12.5 0.0M-5.7 -5.7L-8.8 -8.8"/></g>
+<g transform="translate(30 230) rotate(5)"><circle cx="-6" cy="-6" r=".8"/><circle cx="3" cy="-10" r=".7"/><circle cx="8" cy="-2" r=".8"/><circle cx="-2" cy="4" r=".6"/><path d="M-9 6L-7 3M5 7L7 5"/></g>
+<g transform="translate(140 260) rotate(2)"><path d="M-11 12L11 6M-11 6L11 12"/><path d="M0 7C-7 5 -8 -2 -4 -7C-4 -3 -2 -2 -1 -3C-3 -8 0 -12 3 -14C2 -9 7 -6 7 -1C7 4 4 7 0 7Z"/><path d="M0 7C-3 6 -3 2 0 -1C1 2 3 3 3 5"/></g>
+<g transform="translate(270 245) rotate(-1)"><circle r="5.5"/><path d="M0.0 -8.0L0.0 -12.5M5.7 -5.7L8.8 -8.8M8.0 0.0L12.5 0.0M5.7 5.7L8.8 8.8M0.0 8.0L0.0 12.5M-5.7 5.7L-8.8 8.8M-8.0 0.0L-12.5 0.0M-5.7 -5.7L-8.8 -8.8"/></g>
+<g transform="translate(300 160) rotate(-4)"><circle cx="-6" cy="-6" r=".8"/><circle cx="3" cy="-10" r=".7"/><circle cx="8" cy="-2" r=".8"/><circle cx="-2" cy="4" r=".6"/><path d="M-9 6L-7 3M5 7L7 5"/></g>
+</g></svg>

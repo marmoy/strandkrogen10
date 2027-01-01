@@ -86,10 +86,16 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .prose figure > p { margin: 0; }
 .prose figcaption { margin-top: .35rem; font-size: .8rem; color: var(--muted); }
 
-/* Seasonal background pattern behind the cards (set on <html data-season> in BaseLayout). */
+/* Seasonal/holiday background pattern behind the cards (<html data-season>, set by src/scripts/season.js). */
 html[data-season] body { background-size: 320px 320px; background-attachment: fixed; }
 html[data-season='winter'] body { background-image: url('/patterns/winter.svg'); }
 html[data-season='spring'] body { background-image: url('/patterns/spring.svg'); }
 html[data-season='summer'] body { background-image: url('/patterns/summer.svg'); }
 html[data-season='fall'] body { background-image: url('/patterns/fall.svg'); }
+html[data-season='christmas'] body { background-image: url('/patterns/christmas.svg'); }
+html[data-season='newyear'] body { background-image: url('/patterns/newyear.svg'); }
+html[data-season='easter'] body { background-image: url('/patterns/easter.svg'); }
+html[data-season='fastelavn'] body { background-image: url('/patterns/fastelavn.svg'); }
+html[data-season='sankthans'] body { background-image: url('/patterns/sankthans.svg'); }
+html[data-season='halloween'] body { background-image: url('/patterns/halloween.svg'); }
 @media print { html[data-season] body { background-image: none; } }
