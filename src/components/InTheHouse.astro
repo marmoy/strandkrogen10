@@ -22,11 +22,11 @@ const pct = (x: number, y: number) => `left: ${(((x - vx) / vw) * 100).toFixed(2
 // Guides: pin colour by the page's group.
 const tint: Record<string, string> = { wellness: 'var(--sea-2)', house: 'var(--dune)', appliances: '#c98a12', entertainment: '#d0644a' };
 const pages = await getPages(lang);
-const guides = featured.map(({ slug, x, y }) => {
+const guides = featured.map(({ slug, at }) => {
   const page = pages.find((p) => p.slug === slug);
   if (!page) throw new Error(`featured: no page ${slug}`);
   const { title, description, icon, group } = page.entry.data;
-  return { href: pageUrl(lang, slug), title, description, icon, color: tint[group] ?? 'var(--sea)', at: pct(x, y) };
+  return { href: pageUrl(lang, slug), title, description, icon, color: tint[group] ?? 'var(--sea)', at: at.map(([x, y]) => pct(x, y)) };
 });
 
 // Photos: full-size image for the lightbox plus a small thumbnail for the list.
@@ -67,11 +67,11 @@ const photos = await Promise.all(
   <div class="body">
     <div class="plan-box">
       <div class="plan" set:html={floorPlanSvg(lang, false, photos.map((p) => p.marker).join(''))} />
-      {guides.map((g, i) => (
-        <a class="pin" href={g.href} data-i={i} style={`${g.at}; background: ${g.color}`} title={g.title} aria-label={g.title}>
+      {guides.flatMap((g, i) => g.at.map((pos) => (
+        <a class="pin" href={g.href} data-i={i} style={`${pos}; background: ${g.color}`} title={g.title} aria-label={g.title}>
           <Icon name={g.icon} size={17} />
         </a>
-      ))}
+      )))}
     </div>
     <div class="list">
       <ul class="guides">
@@ -170,6 +170,7 @@ const photos = await Promise.all(
 
   /* Guide pins, positioned in % of the plan. */
   .pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .15s; }
+  @media (max-width: 30rem) { .pin { width: 1.75rem; height: 1.75rem; } .pin :global(svg) { width: 14px; height: 14px; } }
   .pin:hover, .pin.hl, .pin:focus-visible { transform: translate(-50%, -50%) scale(1.25); color: #fff; z-index: 1; }
   .house[data-mode='photos'] .pin { display: none; }
   .house[data-mode='guides'] .plan :global(.vp) { display: none; }

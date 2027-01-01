@@ -18,16 +18,19 @@ export const sections: { key: SectionKey; icon: string; groups: string[]; inline
 ];
 
 /** Topics featured on the home page ("In the house"), with where their pin goes on the
- * floor plan (millimetres, same coordinates as src/data/floorplan.json). */
-export const featured = [
-  { slug: 'stay/swimming-pool', x: 14846, y: 15082 },
-  { slug: 'stay/hot-tub', x: 14716, y: 23386 },
-  { slug: 'stay/sauna', x: 15900, y: 19720 },
-  { slug: 'stay/kitchen', x: 8300, y: 9600 },
-  { slug: 'stay/trash', x: 9350, y: 10950 },
-  { slug: 'stay/washing-machine', x: 13736, y: 7681 },
-  { slug: 'stay/indoor-toys', x: 3000, y: 7700 },
-  { slug: 'stay/terrace-heaters', x: 6000, y: 16900 },
+ * floor plan (millimetres, same coordinates as src/data/floorplan.json). `at` lists one or
+ * more pin positions (e.g. one per speaker). */
+export const featured: { slug: string; at: [number, number][] }[] = [
+  { slug: 'stay/swimming-pool', at: [[14846, 15082]] },
+  { slug: 'stay/hot-tub', at: [[14716, 23386]] },
+  { slug: 'stay/sauna', at: [[15900, 19720]] },
+  { slug: 'stay/kitchen', at: [[8300, 8650]] },
+  { slug: 'stay/boiling-water', at: [[7950, 10550]] },
+  { slug: 'stay/trash', at: [[9800, 10300]] },
+  { slug: 'stay/washing-machine', at: [[13736, 7681]] },
+  { slug: 'stay/smart-speakers', at: [[6230, 7860], [10230, 11600]] },
+  { slug: 'stay/indoor-toys', at: [[3000, 7700]] },
+  { slug: 'stay/terrace-heaters', at: [[6000, 16900]] },
 ];
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');

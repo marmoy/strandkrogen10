@@ -25,7 +25,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const desc = description ?? t('site.tagline');
 const ogLocale = { en: 'en_GB', de: 'de_DE', da: 'da_DK', es: 'es_ES' }[lang];
 // Privacy-friendly, cookie-free visitor statistics (https://www.goatcounter.com). Empty = off.
-const GOATCOUNTER = ''; // e.g. 'hasmarkstrand' for https://hasmarkstrand.goatcounter.com
+const GOATCOUNTER = 'marmoy'; // https://marmoy.goatcounter.com
 ---
 <!doctype html>
 <html lang={languages[lang].htmlLang}>
