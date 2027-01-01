@@ -1,0 +1,34 @@
+---
+// One tip as a card with an icon. The body is Markdown (leave blank lines around it).
+// <Tip icon="luggage" title="Unpack completely">
+//
+// Text…
+//
+// </Tip>
+import Icon from './Icon.astro';
+
+interface Props { icon: string; title: string }
+const { icon, title } = Astro.props;
+---
+<section class="tip">
+  <span class="badge"><Icon name={icon} size={22} /></span>
+  <h3>{title}</h3>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .tip { display: grid; grid-template-columns: 2.6rem 1fr; grid-template-areas: "badge title" "badge body"; column-gap: .9rem; align-items: start; padding: .95rem 1rem; margin: .6rem 0; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+  .badge { grid-area: badge; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--sea-soft); color: var(--sea); }
+  h3 { grid-area: title; margin: .15rem 0 .25rem !important; font-size: 1.05rem !important; line-height: 1.3; }
+  .body { grid-area: body; }
+  .body :global(> :first-child) { margin-top: 0; }
+  .body :global(> :last-child) { margin-bottom: 0; }
+  .body :global(ul) { margin: .3rem 0; padding-left: 1.1rem; }
+  .body :global(li) { margin: .15rem 0; }
+  @media (max-width: 30rem) {
+    .tip { grid-template-columns: 2.2rem 1fr; grid-template-areas: "badge title" "body body"; column-gap: .7rem; padding: .85rem; }
+    .badge { width: 2.2rem; height: 2.2rem; }
+    h3 { align-self: center; margin: 0 !important; }
+    .body { margin-top: .45rem; }
+  }
+</style>

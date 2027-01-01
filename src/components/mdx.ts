@@ -8,5 +8,7 @@ import RouteMap from './RouteMap.astro';
 import RunMap from './RunMap.astro';
 import KitchenFinder from './KitchenFinder.astro';
 import TrashGuide from './TrashGuide.astro';
+import Tip from './Tip.astro';
+import JumpLinks from './JumpLinks.astro';
 
-export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder, TrashGuide };
+export const mdxComponents = { Callout, Steps, Video, PhotoGrid, Checklist, RouteMap, RunMap, KitchenFinder, TrashGuide, Tip, JumpLinks };

@@ -1,0 +1,17 @@
+---
+// Links to the sections of a long page, shown as chips. Write a Markdown list of links inside:
+// <JumpLinks>
+//
+// - [When you arrive](#when-you-arrive)
+//
+// </JumpLinks>
+---
+<nav class="jump"><slot /></nav>
+
+<style>
+  .jump :global(ul) { list-style: none; padding: 0; margin: 1rem 0 1.4rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+  .jump :global(li) { margin: 0; padding: 0; }
+  .jump :global(li::before) { display: none; }
+  .jump :global(a) { display: inline-block; padding: .4rem .85rem; border-radius: 999px; background: var(--sea-soft); color: var(--sea); font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .jump :global(a:hover) { background: var(--sea); color: #fff; }
+</style>
