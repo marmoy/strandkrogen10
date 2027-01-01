@@ -28,6 +28,7 @@ export const featured: { slug: string; at: [number, number][] }[] = [
   { slug: 'stay/boiling-water', at: [[7950, 10550]] },
   { slug: 'stay/trash', at: [[9800, 10300]] },
   { slug: 'stay/washing-machine', at: [[13736, 7681]] },
+  { slug: 'stay/baby-equipment', at: [[12350, 7681]] },
   { slug: 'stay/smart-speakers', at: [[6230, 7860], [10230, 11600]] },
   { slug: 'stay/pool-table', at: [[2030, 8800]] },
   { slug: 'stay/table-football', at: [[1100, 6525]] },

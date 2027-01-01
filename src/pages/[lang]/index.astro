@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import InTheHouse from '../../components/InTheHouse.astro';
+import WhoIsStaying from '../../components/WhoIsStaying.astro';
 import { mdxComponents } from '../../components/mdx';
 import { langs, useTranslations, type Lang } from '../../i18n/ui';
 import { getPage, pageUrl, sections } from '../../lib/guide';
@@ -53,6 +54,8 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
       ))}
     </section>
 
+    <div class="who-widget"><WhoIsStaying lang={lang} /></div>
+
     <div class="beach-widget"><RouteMap card /></div>
 
     <div class="house-widget"><InTheHouse lang={lang} /></div>
@@ -93,7 +96,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
   .journey-card p { grid-area: text; margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.4; align-self: start; }
   @media (min-width: 56rem) { .journey-card { padding: 1rem 1.1rem 1.1rem; } .journey-card p { font-size: .9rem; } }
 
-  .beach-widget, .house-widget { margin-top: 1.4rem; }
+  .who-widget, .beach-widget, .house-widget { margin-top: 1.4rem; }
   .welcome { margin-top: 2.4rem; padding: 1.5rem; }
   /* On wide screens the two videos sit side by side, so the card can use the full width. */
   @media (min-width: 48rem) {

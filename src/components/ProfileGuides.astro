@@ -1,0 +1,81 @@
+---
+// The guides and places for one guest profile (src/data/profiles.ts), used on its landing page:
+// <ProfileGuides profile="families" />
+// Also remembers the profile in the browser, so the home page can put its guides first.
+// In the browser, items that are at their best this season move first ("Perfect right now"),
+// and summer-only places get a "Summer season only" note in winter.
+import Icon from './Icon.astro';
+import { isLang, useTranslations } from '../i18n/ui';
+import { getPages, pageUrl } from '../lib/guide';
+import { bestIn, profilePages, summerOnly, type Profile } from '../data/profiles';
+
+interface Props { profile: Profile }
+const { profile } = Astro.props;
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+const pages = await getPages(lang);
+const items = (slugs: string[]) =>
+  slugs.map((slug) => {
+    const page = pages.find((p) => p.slug === slug);
+    if (!page) throw new Error(`profiles: no page ${slug}`);
+    const { title, description, icon } = page.entry.data;
+    return { slug, href: pageUrl(lang, slug), title, description, icon, season: bestIn[slug], summerOnly: summerOnly.includes(slug) };
+  });
+const groups = [
+  { title: t('profile.inHouse'), icon: 'house', items: items(profilePages[profile].house) },
+  { title: t('profile.inArea'), icon: 'map', items: items(profilePages[profile].area) },
+];
+---
+<div class="profile-guides" data-profile={profile} data-pagefind-ignore>
+  {groups.map((g) => (
+    <>
+      <h2><Icon name={g.icon} size={20} /> {g.title}</h2>
+      <ul>
+        {g.items.map((it) => (
+          <li data-season={it.season} data-summer-only={it.summerOnly ? '' : undefined}>
+            <a href={it.href}>
+              <span class="ico"><Icon name={it.icon} size={20} /></span>
+              <span class="txt">
+                <b>{it.title}</b>
+                <span class="tag now">{t('season.now')}</span><span class="tag closed">{t('season.closed')}</span>
+                {it.description && <small>{it.description}</small>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</div>
+
+<script>
+  import { seasonOf } from '../data/profiles';
+  document.querySelectorAll<HTMLElement>('.profile-guides').forEach((box) => {
+    try { localStorage.setItem('guest-profile', box.dataset.profile!); } catch {}
+    const season = seasonOf(new Date().getMonth());
+    if (!season) return;
+    box.querySelectorAll('ul').forEach((ul) => {
+      const lis = [...ul.children] as HTMLElement[];
+      lis.filter((li) => li.dataset.season === season).reverse().forEach((li) => { li.classList.add('now'); ul.prepend(li); });
+      if (season === 'winter') lis.filter((li) => 'summerOnly' in li.dataset).forEach((li) => { li.classList.add('closed'); ul.append(li); });
+    });
+  });
+</script>
+
+<style>
+  h2 { display: flex; align-items: center; gap: .45rem; }
+  h2 :global(svg) { color: var(--sea-2); }
+  ul { list-style: none; padding: 0 !important; margin: .6rem 0 1.4rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .55rem; }
+  li { margin: 0 !important; padding: 0 !important; }
+  li::before { display: none !important; }
+  a { height: 100%; display: grid; grid-template-columns: 2.4rem 1fr; gap: .7rem; align-items: start; padding: .75rem .85rem; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); color: var(--ink); text-decoration: none; transition: transform .15s; }
+  a:hover { transform: translateY(-2px); color: var(--ink); }
+  .ico { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; background: var(--sea-soft); color: var(--sea); }
+  .txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; line-height: 1.3; }
+  b { font-size: .98rem; }
+  small { flex-basis: 100%; color: var(--muted); font-size: .84rem; margin-top: .15rem; }
+  .tag { display: none; padding: .05rem .45rem; border-radius: 999px; font-size: .7rem; font-weight: 800; }
+  .now .tag.now { display: inline-block; background: var(--sun-soft); color: #8a5a00; }
+  .closed .tag.closed { display: inline-block; background: #eee; color: var(--muted); }
+  .closed a { opacity: .75; }
+</style>

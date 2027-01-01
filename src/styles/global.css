@@ -85,3 +85,11 @@ h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
 .prose figure { margin: 1rem 0; }
 .prose figure > p { margin: 0; }
 .prose figcaption { margin-top: .35rem; font-size: .8rem; color: var(--muted); }
+
+/* Seasonal background pattern behind the cards (set on <html data-season> in BaseLayout). */
+html[data-season] body { background-size: 320px 320px; background-attachment: fixed; }
+html[data-season='winter'] body { background-image: url('/patterns/winter.svg'); }
+html[data-season='spring'] body { background-image: url('/patterns/spring.svg'); }
+html[data-season='summer'] body { background-image: url('/patterns/summer.svg'); }
+html[data-season='fall'] body { background-image: url('/patterns/fall.svg'); }
+@media print { html[data-season] body { background-image: none; } }

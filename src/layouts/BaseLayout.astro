@@ -51,6 +51,10 @@ const GOATCOUNTER = 'marmoy'; // https://marmoy.goatcounter.com
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t('home.heroAlt')} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* Seasonal background pattern (public/patterns/*.svg), from today's date. ?season=winter|spring|summer|fall previews one. */}
+    <script is:inline>try { const s = new URLSearchParams(location.search).get('season'); document.documentElement.dataset.season = /^(winter|spring|summer|fall)$/.test(s) ? s : ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'fall', 'fall', 'fall', 'winter'][new Date().getMonth()]; } catch (e) {}</script>
+    {/* ?for=families|adults|business|celebrations on any link remembers the guest's group (see WhoIsStaying.astro). */}
+    <script is:inline>try { const f = new URLSearchParams(location.search).get('for'); if (/^(families|adults|business|celebrations)$/.test(f)) localStorage.setItem('guest-profile', f); } catch (e) {}</script>
     {GOATCOUNTER && !noindex && <script is:inline async data-goatcounter={`https://${GOATCOUNTER}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>

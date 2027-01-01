@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="320" viewBox="0 0 320 320">
+<defs><g id="w"><ellipse transform="rotate(0)" cx="0" cy="-6" rx="3.6" ry="6"/><ellipse transform="rotate(72)" cx="0" cy="-6" rx="3.6" ry="6"/><ellipse transform="rotate(144)" cx="0" cy="-6" rx="3.6" ry="6"/><ellipse transform="rotate(216)" cx="0" cy="-6" rx="3.6" ry="6"/><ellipse transform="rotate(288)" cx="0" cy="-6" rx="3.6" ry="6"/><circle r="2.4"/></g><g id="u"><path d="M-6 -10L-3 -6L0 -11L3 -6L6 -10C7 -2 4 2 0 2C-4 2 -7 -2 -6 -10Z"/><path d="M0 2V16M0 11C-3 8 -7 8 -8 9M0 13C3 10 7 10 8 11"/></g><g id="r"><path d="M0 12V0M0 2C-2 -5 -8 -6 -10 -5C-9 0 -4 2 0 2M0 -2C2 -8 7 -10 10 -9C9 -4 5 -2 0 -2"/></g></defs>
+<g fill="none" stroke="#d9dcc2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<use href="#w" xlink:href="#w" transform="translate(40 50) rotate(0) scale(1)"/>
+<use href="#u" xlink:href="#u" transform="translate(150 25) rotate(8) scale(1)"/>
+<use href="#r" xlink:href="#r" transform="translate(265 70) rotate(1) scale(1)"/>
+<use href="#w" xlink:href="#w" transform="translate(95 140) rotate(33) scale(1)"/>
+<use href="#w" xlink:href="#w" transform="translate(210 165) rotate(44) scale(1)"/>
+<use href="#r" xlink:href="#r" transform="translate(30 230) rotate(10) scale(1)"/>
+<use href="#u" xlink:href="#u" transform="translate(140 260) rotate(3) scale(1)"/>
+<use href="#w" xlink:href="#w" transform="translate(270 245) rotate(77) scale(1)"/>
+<use href="#r" xlink:href="#r" transform="translate(300 160) rotate(-11) scale(1)"/>
+</g></svg>
