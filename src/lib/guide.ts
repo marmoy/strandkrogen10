@@ -29,7 +29,11 @@ export const featured: { slug: string; at: [number, number][] }[] = [
   { slug: 'stay/trash', at: [[9800, 10300]] },
   { slug: 'stay/washing-machine', at: [[13736, 7681]] },
   { slug: 'stay/smart-speakers', at: [[6230, 7860], [10230, 11600]] },
-  { slug: 'stay/indoor-toys', at: [[3000, 7700]] },
+  { slug: 'stay/pool-table', at: [[2030, 8800]] },
+  { slug: 'stay/table-football', at: [[1100, 6525]] },
+  { slug: 'stay/indoor-toys', at: [[6100, 5950]] },
+  { slug: 'stay/apple-tv', at: [[4650, 5480]] },
+  { slug: 'stay/google-tv', at: [[2050, 11900]] },
   { slug: 'stay/terrace-heaters', at: [[6000, 16900]] },
 ];
 
