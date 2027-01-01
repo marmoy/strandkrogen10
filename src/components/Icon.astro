@@ -3,6 +3,7 @@
 // - Lucide (default):        <Icon name="waves" />          https://lucide.dev/icons
 // - Lucide Lab, "lab:":      <Icon name="lab:bull-head" />   https://lucide.dev/lab (not in the Lucide search)
 // - Tabler, "tabler:":       <Icon name="tabler:pool" />     https://tabler.io/icons
+// - Our own, "local:":        <Icon name="local:minifig" />   src/icons/*.svg
 import * as lucide from '@lucide/astro';
 
 interface Props {
@@ -18,11 +19,12 @@ const a11y = label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"';
 const raw = {
   lab: import.meta.glob<string>('/node_modules/@lucide/lab/icons/*.svg', { query: '?raw', import: 'default' }),
   tabler: import.meta.glob<string>('/node_modules/@tabler/icons/icons/outline/*.svg', { query: '?raw', import: 'default' }),
+  local: import.meta.glob<string>('/src/icons/*.svg', { query: '?raw', import: 'default' }),
 };
 const [set, file] = name.includes(':') ? name.split(':') : [null, name];
 let svg: string | undefined;
-if (set === 'lab' || set === 'tabler') {
-  const dir = set === 'lab' ? '/node_modules/@lucide/lab/icons/' : '/node_modules/@tabler/icons/icons/outline/';
+if (set === 'lab' || set === 'tabler' || set === 'local') {
+  const dir = { lab: '/node_modules/@lucide/lab/icons/', tabler: '/node_modules/@tabler/icons/icons/outline/', local: '/src/icons/' }[set];
   const load = raw[set][`${dir}${file}.svg`];
   if (load) {
     svg = (await load())
