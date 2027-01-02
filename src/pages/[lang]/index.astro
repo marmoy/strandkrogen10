@@ -37,9 +37,11 @@ const facts = [
   { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
   { value: '6 + 1', label: t('fact.bedrooms'), icon: 'bed-double' },
   { value: '3', label: t('fact.baths'), icon: 'bath' },
+  { value: '225 m²', label: t('fact.area'), icon: 'house' },
   { value: t('fact.beachValue'), label: t('fact.beach'), icon: 'waves' },
   { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'lab:mask-snorkel' },
   { value: t('fact.wellnessValue'), label: t('fact.wellness'), icon: 'bubbles' },
+  { value: t('fact.odenseValue'), label: t('fact.odense'), icon: 'map-pin' },
 ];
 const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
 ---
@@ -137,7 +139,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
   .facts li :global(svg) { grid-row: span 2; color: var(--sea-2); }
   .facts b { color: var(--sea); line-height: 1.2; }
   .facts span { font-size: .8rem; color: var(--muted); line-height: 1.2; }
-  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(4, 1fr); } }
 
   /* Phones: 2 × 2 cards with icon and title on one line; wide screens: one row of four. */
   .journey { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
