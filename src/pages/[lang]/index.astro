@@ -35,9 +35,9 @@ const introHtml = esc(home.entry.data.intro ?? '').replace(/\[([^\]]+)\]\(([^)\s
 
 const facts = [
   { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
-  { value: '6', label: t('fact.bedrooms'), icon: 'bed-double' },
+  { value: '6 + 1', label: t('fact.bedrooms'), icon: 'bed-double' },
   { value: '3', label: t('fact.baths'), icon: 'bath' },
-  { value: '500 m', label: t('fact.beach'), icon: 'waves' },
+  { value: t('fact.beachValue'), label: t('fact.beach'), icon: 'waves' },
   { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'lab:mask-snorkel' },
   { value: t('fact.wellnessValue'), label: t('fact.wellness'), icon: 'bubbles' },
 ];
