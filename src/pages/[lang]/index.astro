@@ -34,12 +34,12 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const introHtml = esc(home.entry.data.intro ?? '').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
 const facts = [
-  { value: '500 m', label: t('fact.beach'), icon: 'waves' },
   { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
-  { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'lab:mask-snorkel' },
+  { value: '6', label: t('fact.bedrooms'), icon: 'bed-double' },
   { value: '3', label: t('fact.baths'), icon: 'bath' },
+  { value: '500 m', label: t('fact.beach'), icon: 'waves' },
+  { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'lab:mask-snorkel' },
   { value: t('fact.wellnessValue'), label: t('fact.wellness'), icon: 'bubbles' },
-  { value: '20 km', label: t('fact.odense'), icon: 'map-pin' },
 ];
 const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
 ---
