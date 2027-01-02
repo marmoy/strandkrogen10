@@ -1,6 +1,7 @@
 ---
 title: "Zoo de Odense"
 description: "Uno de los mejores zoos de Dinamarca, a unos 30 minutos en coche de la casa."
+blurb: "A 30 minutos en coche"
 oldUrl: "https://www.hasmarkstrand.com/places/odense-20km/odense-zoo"
 section: area
 group: further

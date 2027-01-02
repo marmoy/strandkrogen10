@@ -1,6 +1,7 @@
 ---
 import seasonJs from '../scripts/season.js?raw';
 import { hiddenFor } from '../data/profiles';
+import { google } from '../data/google';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import TabBar from '../components/TabBar.astro';
@@ -30,6 +31,20 @@ const ogLocale = { en: 'en_GB', de: 'de_DE', da: 'da_DK', es: 'es_ES' }[lang];
 const GOATCOUNTER = 'marmoy'; // https://marmoy.goatcounter.com
 // Hide some links for some guest profiles (src/data/profiles.ts), before the first paint.
 const hideCss = Object.entries(hiddenFor).flatMap(([p, slugs]) => slugs!.map((slug) => `html[data-profile='${p}'] [data-page='${slug}']`)).join(',\n') + ' { display: none !important; }';
+// Home page only: tell search engines this site and the Google Business Profile are the same place.
+const structured = slug === 'home' ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LodgingBusiness',
+  name: 'Strandkrogen 10',
+  description: desc,
+  url: `${site}/${lang}/`,
+  image: `${site}/og.jpg`,
+  address: { '@type': 'PostalAddress', streetAddress: 'Strandkrogen 10', postalCode: '5450', addressLocality: 'Otterup', addressRegion: 'Hasmark Strand', addressCountry: 'DK' },
+  geo: { '@type': 'GeoCoordinates', latitude: google.geo.lat, longitude: google.geo.lng },
+  hasMap: google.mapsUrl,
+  sameAs: [google.mapsUrl, t('book.novasolUrl'), t('book.villavillaUrl').split('?')[0]],
+  amenityFeature: ['Indoor swimming pool', 'Hot tub', 'Sauna'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+}) : '';
 ---
 <!doctype html>
 <html lang={languages[lang].htmlLang}>
@@ -50,10 +65,11 @@ const hideCss = Object.entries(hiddenFor).flatMap(([p, slugs]) => slugs!.map((sl
     <meta property="og:url" content={site + pageUrl(lang, slug)} />
     <meta property="og:site_name" content={t('site.name')} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:image" content={`${site}/og.jpg`} />
+    {structured && <script type="application/ld+json" is:inline set:html={structured} />}
+    <meta property="og:image" content={`${site}/og.jpg?v=2`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t('home.heroAlt')} />
+    <meta property="og:image:alt" content={t('og.alt')} />
     <meta name="twitter:card" content="summary_large_image" />
     {/* Seasonal/holiday background pattern (public/patterns/*.svg), see src/scripts/season.js. */}
     <script is:inline set:html={seasonJs} />
@@ -87,6 +103,15 @@ const hideCss = Object.entries(hiddenFor).flatMap(([p, slugs]) => slugs!.map((sl
         }),
       );
       dialog.addEventListener('click', () => dialog.close());
+    </script>
+    <script is:inline>
+      // Offline support (dist/sw.js, built by scripts/build-sw.mjs): once loaded, cache the guide in this language.
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        addEventListener('load', () => {
+          const lang = (location.pathname.match(/^\/(en|de|da|es)\//) || [])[1] || document.documentElement.lang.slice(0, 2);
+          navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then((r) => r.active && r.active.postMessage({ lang })).catch(() => {});
+        });
+      }
     </script>
   </body>
 </html>

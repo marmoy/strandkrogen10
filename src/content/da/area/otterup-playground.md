@@ -1,6 +1,7 @@
 ---
-title: "Legeplads"
+title: "Legeplads i Otterup"
 description: "Klatre- og balancebanen midt i Otterup, tæt på butikkerne."
+blurb: "Klatrebane midt i byen"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/playground"
 section: area
 group: otterup

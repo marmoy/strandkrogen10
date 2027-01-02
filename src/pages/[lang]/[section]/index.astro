@@ -19,6 +19,8 @@ const t = useTranslations(lang);
 const pages = await getPages(lang);
 const inline = section.inline ? pages.find((p) => p.slug === section.inline) : undefined;
 const Inline = inline ? (await render(inline.entry)).Content : undefined;
+// Area: a banner for the weather-aware "Ideas for today" page (group 'ideas', not a tile group).
+const ideas = key === 'area' ? pages.find((p) => p.slug === 'area/ideas-for-today') : undefined;
 ---
 <BaseLayout title={t(`section.${key}.title`)} lang={lang} slug={key} current={key} searchable={false}>
   <div class="wrap">
@@ -27,6 +29,13 @@ const Inline = inline ? (await render(inline.entry)).Content : undefined;
       <h1><span class="icon"><Icon name={section.icon} size={28} /></span>{t(`section.${key}.title`)}</h1>
       <p>{t(`section.${key}.text`)}</p>
     </header>
+    {ideas && (
+      <a class="ideas-banner card" href={pageUrl(lang, ideas.slug)} data-page={ideas.slug}>
+        <span class="icon"><Icon name={ideas.entry.data.icon} size={26} /></span>
+        <span><strong>{ideas.entry.data.title}</strong><span class="sub">{ideas.entry.data.blurb}</span></span>
+        <Icon name="arrow-right" size={20} />
+      </a>
+    )}
     {section.map && <AreaMap />}
     {inline && Inline && (
       <article class="inline card">
@@ -54,6 +63,11 @@ const Inline = inline ? (await render(inline.entry)).Content : undefined;
   .intro p { margin: 0; color: var(--muted); max-width: 40rem; }
   .inline { max-width: var(--content); padding: 1.2rem clamp(1.1rem, 4vw, 2rem) 1.4rem; }
   .inline h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; font-size: 1.25rem; }
+  .ideas-banner { display: flex; align-items: center; gap: .9rem; margin: 0 0 1rem; padding: .9rem 1.1rem; text-decoration: none; color: var(--ink); }
+  .ideas-banner .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sun-soft); color: #c98a12; flex: none; }
+  .ideas-banner > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; }
+  .ideas-banner .sub { color: var(--muted); font-size: .9rem; }
+  .ideas-banner:hover strong { color: var(--sea); }
   .group { margin: 1.8rem 0; }
   .group h2 { font-size: 1.15rem; margin: 0 0 .7rem; }
 </style>

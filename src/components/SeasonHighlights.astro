@@ -6,9 +6,12 @@ import { useTranslations, type Lang } from '../i18n/ui';
 import { getPages, pageUrl } from '../lib/guide';
 import { seasonHighlights } from '../data/profiles';
 
+
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const skyIcon = { clear: 'sun', partly: 'cloud-sun', cloudy: 'cloud', fog: 'cloud-fog', drizzle: 'cloud-drizzle', rain: 'cloud-rain', snow: 'snowflake', thunder: 'cloud-lightning' };
+const skyText = Object.fromEntries(Object.keys(skyIcon).map((s) => [s, t(`wx.sky.${s}` as any)]));
 const pages = await getPages(lang);
 const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights)[]).map((key) => ({
   key,
@@ -28,14 +31,32 @@ const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights
       </ul>
     </div>
   ))}
+  <a class="wx-line" href={pageUrl(lang, 'area/ideas-for-today')} hidden data-sky-text={JSON.stringify(skyText)}>
+    {Object.entries(skyIcon).map(([k, icon]) => <span class="sky-i" data-sky={k} hidden><Icon name={icon} size={18} /></span>)}
+    <span class="wx-now"></span>
+    <span class="wx-go">{t('wx.ideas')} <Icon name="arrow-right" size={15} /></span>
+  </a>
 </section>
 
 <script>
   import { seasonOf } from '../data/profiles';
+  import { getWeather } from '../scripts/weather';
   const season = seasonOf(new Date().getMonth());
   document.querySelectorAll<HTMLElement>('.season-card').forEach((card) => {
     const box = season && card.querySelector<HTMLElement>(`.season[data-season="${season}"]`);
     if (box) { box.hidden = false; card.hidden = false; }
+  });
+  // Live weather at the house, with a link to "Ideas for today". Shown even in April/October.
+  getWeather().then((w) => {
+    if (!w) return;
+    document.querySelectorAll<HTMLAnchorElement>('.season-card .wx-line').forEach((line) => {
+      const sky = JSON.parse(line.dataset.skyText!);
+      line.querySelector<HTMLElement>(`[data-sky="${w.sky}"]`)!.hidden = false;
+      line.querySelector('.wx-now')!.textContent = `${w.temp} °C, ${sky[w.sky]}`;
+      line.hidden = false;
+      line.classList.toggle('solo', !line.parentElement!.querySelector('.season:not([hidden])'));
+      line.closest<HTMLElement>('.season-card')!.hidden = false;
+    });
   });
 </script>
 
@@ -45,6 +66,13 @@ const seasons = (Object.keys(seasonHighlights) as (keyof typeof seasonHighlights
   h2 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .6rem; font-size: 1.05rem; }
   h2 :global(svg) { color: #c98a12; }
   ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
-  a { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--sun-soft); color: #7a4f00; font-weight: 700; font-size: .88rem; text-decoration: none; }
-  a:hover { background: #f2c14e; }
+  ul a { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--sun-soft); color: #7a4f00; font-weight: 700; font-size: .88rem; text-decoration: none; }
+  ul a:hover { background: #f2c14e; }
+  .wx-line { text-decoration: none; display: flex; align-items: center; gap: .45rem; margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); background: none; border-radius: 0; color: var(--ink); font-size: .92rem; padding-left: 0; padding-right: 0; }
+  .wx-line[hidden] { display: none; }
+  .wx-line.solo { border-top: 0; margin-top: 0; padding-top: 0; }
+  .sky-i { color: var(--sea); line-height: 0; }
+  .sky-i[hidden] { display: none; }
+  .wx-go { margin-left: auto; display: inline-flex; align-items: center; gap: .25rem; color: var(--sea); }
+  .wx-line:hover .wx-go { text-decoration: underline; }
 </style>

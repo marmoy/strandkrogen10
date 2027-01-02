@@ -1,6 +1,7 @@
 ---
-title: "Playground"
+title: "Playgrounds in Hasmark"
 description: "Two playgrounds within walking distance: Hasmark Strandoase by the beach and First Camp."
+blurb: "Two within walking distance"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/playground"
 section: area
 group: hasmark

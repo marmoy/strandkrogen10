@@ -1,6 +1,7 @@
 ---
 title: "Padel"
 description: "2 überdachte Padelplätze in Otterup, buchbar über die Matchi-App."
+blurb: "2 überdachte Plätze in Otterup"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/padel"
 section: area
 group: otterup

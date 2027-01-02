@@ -18,17 +18,18 @@ const qr = await QRCode.toString(`WIFI:T:${wifi.security};S:${esc(wifi.ssid)};P:
 });
 ---
 <section id="wifi" class:list={['wifi', { card }]} data-pagefind-ignore={card ? '' : undefined}>
-  <div class="text">
-    <h2><Icon name="wifi" size={22} /> {t('wifi.title')}</h2>
-    <dl>
-      <dt>{t('wifi.network')}</dt>
-      <dd><code>{wifi.ssid}</code></dd>
-      <dt>{t('wifi.password')}</dt>
-      <dd><code>{wifi.password}</code> <button type="button" class="copy" data-copy={wifi.password} data-done={t('wifi.copied')}><Icon name="copy" size={15} /> <span>{t('wifi.copy')}</span></button></dd>
-    </dl>
-    <p class="scan">{t('wifi.scan')}</p>
-  </div>
-  <div class="qr" role="img" aria-label={`${t('wifi.title')}: ${wifi.ssid}`} set:html={qr} />
+  <h2><Icon name="wifi" size={20} /> {t('wifi.title')}</h2>
+  <dl>
+    <div><dt>{t('wifi.network')}</dt><dd><code>{wifi.ssid}</code></dd></div>
+    <div><dt>{t('wifi.password')}</dt><dd><code>{wifi.password}</code> <button type="button" class="copy" data-copy={wifi.password} data-done={t('wifi.copied')} aria-label={t('wifi.copy')}><Icon name="copy" size={15} /> <span>{t('wifi.copy')}</span></button></dd></div>
+  </dl>
+  <details class="qrbox">
+    <summary><Icon name="qr-code" size={16} /> {t('wifi.showQr')}</summary>
+    <div class="qrwrap">
+      <div class="qr" role="img" aria-label={`${t('wifi.title')}: ${wifi.ssid}`} set:html={qr} />
+      <p class="scan">{t('wifi.scan')}</p>
+    </div>
+  </details>
 </section>
 
 <script>
@@ -45,23 +46,23 @@ const qr = await QRCode.toString(`WIFI:T:${wifi.security};S:${esc(wifi.ssid)};P:
 </script>
 
 <style>
-  .wifi { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem 1.4rem; align-items: center; margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); scroll-margin-top: 5rem; }
-  .wifi.card { margin: 0; padding: 1.1rem clamp(1rem, 3vw, 1.5rem); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
-  h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem !important; font-size: 1.15rem !important; }
+  .wifi { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin: 1rem 0 1.4rem; padding: .75rem 1rem; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); scroll-margin-top: 5rem; }
+  .wifi.card { margin: 0; padding: .8rem clamp(1rem, 3vw, 1.4rem); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); }
+  h2 { display: flex; align-items: center; gap: .45rem; margin: 0 !important; font-size: 1.05rem !important; }
   h2 :global(svg) { color: var(--sea-2); }
-  dl { display: grid; grid-template-columns: auto 1fr; gap: .35rem .9rem; align-items: center; margin: 0; }
-  dt { color: var(--muted); font-size: .88rem; }
-  dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-  code { font: 700 1.08rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--sea-soft); padding: .15rem .5rem; border-radius: 6px; letter-spacing: .02em; }
-  .copy { display: inline-flex; align-items: center; gap: .3rem; border: 0; cursor: pointer; padding: .3rem .65rem; border-radius: 999px; background: var(--sea); color: #fff; font: 700 .8rem var(--font); }
+  dl { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 0; }
+  dl > div { display: flex; align-items: center; gap: .45rem; }
+  dt { color: var(--muted); font-size: .85rem; }
+  dd { margin: 0; display: flex; align-items: center; gap: .4rem; }
+  code { font: 700 1rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: var(--sea-soft); padding: .12rem .45rem; border-radius: 6px; letter-spacing: .02em; }
+  .copy { display: inline-flex; align-items: center; gap: .3rem; border: 0; cursor: pointer; padding: .28rem .6rem; border-radius: 999px; background: var(--sea); color: #fff; font: 700 .78rem var(--font); }
   .copy:hover { background: var(--sea-2); }
-  .scan { margin: .7rem 0 0 !important; color: var(--muted); font-size: .85rem; }
-  .qr { width: 8.5rem; line-height: 0; }
+  .qrbox { flex-basis: 100%; }
+  .qrbox summary { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; color: var(--sea); font-weight: 700; font-size: .85rem; list-style: none; }
+  .qrbox summary::-webkit-details-marker { display: none; }
+  .qrwrap { display: flex; align-items: center; gap: 1rem; margin-top: .6rem; }
+  .scan { margin: 0 !important; color: var(--muted); font-size: .85rem; }
+  .qr { flex: none; width: 8rem; line-height: 0; }
   .qr :global(svg) { width: 100%; height: auto; border-radius: 8px; }
-  /* Phones: QR code under the text (someone else can scan it from your screen). */
-  @media (max-width: 36rem) {
-    .wifi { grid-template-columns: 1fr; }
-    .qr { width: 7.5rem; }
-    code { font-size: .98rem; }
-  }
+  @media (max-width: 30rem) { .copy span { display: none; } }
 </style>

@@ -9,6 +9,8 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
+    /** Short line under the page's tile on section pages (a few words). */
+    blurb: z.string().optional(),
     /** URL of the page on the old Google Sites version (for redirects). */
     oldUrl: z.string().url().optional(),
     /** Map pins recovered from the old Google Maps embeds. */

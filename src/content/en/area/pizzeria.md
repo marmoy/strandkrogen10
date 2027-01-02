@@ -1,6 +1,7 @@
 ---
 title: "Pizzeria"
 description: "Pizza for takeaway or eating in: Otterup Pizzeria and the First Camp bistro in summer."
+blurb: "Takeaway or eat in"
 oldUrl: "https://www.hasmarkstrand.com/food/pizzeria"
 section: area
 group: food

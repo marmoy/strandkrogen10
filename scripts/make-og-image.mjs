@@ -10,9 +10,12 @@ const text = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg"
   <text x="64" y="${H - 118}" font-family="Nunito Sans, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#fff">Strandkrogen 10</text>
   <text x="66" y="${H - 62}" font-family="Nunito Sans, Helvetica, Arial, sans-serif" font-size="36" font-weight="600" fill="#e8f3f6">Guest guide · Hasmark Strand, Funen</text>
 </svg>`;
-await sharp('src/assets/import/welcome/03.jpg')
-  .resize(W, H, { fit: 'cover', position: 'centre' })
-  .composite([{ input: Buffer.from(text) }])
+// Two photos side by side: the indoor pool and the hot tub, with a thin white gap.
+const L = 760, GAP = 6;
+const left = await sharp('src/assets/import/facilities/swimming-pool/01.jpg').resize(L, H, { fit: 'cover', position: 'centre' }).toBuffer();
+const right = await sharp('src/assets/house/outdoor-03.jpg').resize(W - L - GAP, H, { fit: 'cover', position: 'centre' }).toBuffer();
+await sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } })
+  .composite([{ input: left, left: 0, top: 0 }, { input: right, left: L + GAP, top: 0 }, { input: Buffer.from(text) }])
   .jpeg({ quality: 82, mozjpeg: true })
   .toFile('public/og.jpg');
 console.log('wrote public/og.jpg');

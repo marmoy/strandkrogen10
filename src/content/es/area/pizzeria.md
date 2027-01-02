@@ -1,6 +1,7 @@
 ---
 title: "Pizzería"
 description: "Pizza para llevar o para comer allí: Otterup Pizzeria y, en verano, el bistró de First Camp."
+blurb: "Para llevar o para tomar allí"
 oldUrl: "https://www.hasmarkstrand.com/food/pizzeria"
 section: area
 group: food

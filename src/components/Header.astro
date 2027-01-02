@@ -49,6 +49,7 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
     <p id="book-title" class="book-title">{t('book.title')}</p>
     <button type="button" class="book-close" popovertarget="book-pop" popovertargetaction="hide" aria-label={t('book.close')}><Icon name="x" size={20} /></button>
   </div>
+  <p class="book-pitch">{t('book.pitch')}</p>
   <p class="book-text">{t('book.text')}</p>
   <a class="book-link" href={t('book.novasolUrl')} target="_blank" rel="noopener">
     <span><b>Novasol</b><small>{t('book.via')}</small></span><Icon name="external-link" size={18} />
@@ -56,6 +57,10 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
   <a class="book-link" href={t('book.villavillaUrl')} target="_blank" rel="noopener">
     <span><b>VillaVilla</b><small>{t('book.via')}</small></span><Icon name="external-link" size={18} />
   </a>
+  <p class="book-more">
+    <a href={pageUrl(lang, 'arrival/house-photos')}><Icon name="images" size={16} /> {t('book.photos')}</a>
+    <a href={pageUrl(lang, 'arrival/the-house')}><Icon name="sparkles" size={16} /> {t('book.special')}</a>
+  </p>
 </div>
 
 <script>
@@ -109,6 +114,10 @@ const pickerLangs = isHidden(lang) ? [...listedLangs, lang] : listedLangs;
   .book-link { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .75rem 1rem; margin-top: .5rem; border-radius: var(--r-sm); background: var(--sea); color: #fff; text-decoration: none; }
   .book-link:hover { background: var(--sea-2); color: #fff; }
   .book-link span { display: grid; line-height: 1.3; }
+  .book-pitch { margin: .2rem 0 .4rem; font-weight: 600; color: var(--ink); }
+  .book-more { display: flex; flex-direction: column; gap: .35rem; margin: .9rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
+  .book-more a { display: inline-flex; align-items: center; gap: .4rem; color: var(--sea); font-weight: 700; font-size: .9rem; text-decoration: none; }
+  .book-more a:hover { text-decoration: underline; }
   .book-link small { opacity: .85; font-size: .8rem; }
   @media (min-width: 30rem) { .search span { display: inline; } .search { flex: 0 1 18rem; } }
   @media (min-width: 64rem) { .desktop-nav { display: flex; } .site-header { padding: .7rem 2rem; } }

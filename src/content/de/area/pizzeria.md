@@ -1,6 +1,7 @@
 ---
 title: "Pizzeria"
 description: "Pizza zum Mitnehmen oder vor Ort: die Otterup Pizzeria und im Sommer das Bistro im First Camp."
+blurb: "Zum Mitnehmen oder vor Ort"
 oldUrl: "https://www.hasmarkstrand.com/food/pizzeria"
 section: area
 group: food

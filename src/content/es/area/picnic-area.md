@@ -1,6 +1,7 @@
 ---
 title: "Zona de pícnic"
 description: "Hasmark Strandoase: mesas de pícnic, placas para barbacoa, zona de hoguera y aseos junto a la playa."
+blurb: "Mesas, barbacoas y hoguera junto a la playa"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/picnic-area"
 section: area
 group: hasmark

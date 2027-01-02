@@ -12,7 +12,8 @@ const { lang, pages } = Astro.props;
     <li data-page={p.slug}>
       <a href={pageUrl(lang, p.slug)}>
         <span class="icon"><Icon name={p.entry.data.icon} size={26} /></span>
-        <span>{p.entry.data.title}</span>
+        <span class="name">{p.entry.data.title}</span>
+        {(p.entry.data.blurb ?? p.entry.data.description) && <span class="blurb">{p.entry.data.blurb ?? p.entry.data.description}</span>}
       </a>
     </li>
   ))}
@@ -22,5 +23,7 @@ const { lang, pages } = Astro.props;
   .topics { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
   .topics a { height: 100%; display: flex; flex-direction: column; align-items: center; gap: .45rem; background: var(--card); border-radius: 16px; padding: 1rem .6rem; text-decoration: none; color: var(--ink); font-weight: 700; font-size: .92rem; text-align: center; box-shadow: var(--shadow); transition: transform .15s; }
   .topics a:hover { transform: translateY(-2px); color: var(--sea); }
+  .name { line-height: 1.25; }
+  .blurb { font-weight: 500; font-size: .8rem; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--sea-soft); color: var(--sea); }
 </style>

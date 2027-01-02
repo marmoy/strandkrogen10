@@ -1,6 +1,7 @@
 ---
-title: "Parque infantil"
+title: "Parque infantil en Otterup"
 description: "El circuito de escalada y equilibrio en el centro de Otterup, cerca de las tiendas."
+blurb: "Circuito de escalada en el centro"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/playground"
 section: area
 group: otterup

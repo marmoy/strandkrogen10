@@ -1,6 +1,7 @@
 ---
 title: "Bisonfarm Ditlevsdal"
 description: "Erleben Sie 300 Bisons aus nächster Nähe auf einer Planwagen-Safari, etwa 30 Minuten mit dem Auto."
+blurb: "Planwagen-Safari, 30 Min. mit dem Auto"
 oldUrl: "https://www.hasmarkstrand.com/places/ditlevsdal-bison-farm-25km"
 section: area
 group: further

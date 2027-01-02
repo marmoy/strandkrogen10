@@ -1,6 +1,7 @@
 ---
 title: "Ditlevsdal Bison Farm"
 description: "See 300 bison up close on a wagon safari, about 30 minutes by car."
+blurb: "Wagon safari, 30 min by car"
 oldUrl: "https://www.hasmarkstrand.com/places/ditlevsdal-bison-farm-25km"
 section: area
 group: further

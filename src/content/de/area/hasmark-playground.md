@@ -1,6 +1,7 @@
 ---
-title: "Spielplatz"
+title: "Spielplätze in Hasmark"
 description: "Zwei Spielplätze zu Fuß erreichbar: Hasmark Strandoase am Strand und First Camp."
+blurb: "Zwei, zu Fuß erreichbar"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/playground"
 section: area
 group: hasmark

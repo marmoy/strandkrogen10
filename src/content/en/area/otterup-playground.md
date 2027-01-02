@@ -1,6 +1,7 @@
 ---
-title: "Playground"
+title: "Playground in Otterup"
 description: "The climbing and balance course in the centre of Otterup, close to the shops."
+blurb: "Climbing course in the town centre"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/playground"
 section: area
 group: otterup

@@ -1,6 +1,7 @@
 ---
 title: "Tienda de segunda mano"
 description: "Kirkens Korshær Genbrug en Otterup: ropa, libros, juguetes y cosas de casa de segunda mano."
+blurb: "Kirkens Korshær en Otterup"
 section: area
 group: otterup
 order: 4

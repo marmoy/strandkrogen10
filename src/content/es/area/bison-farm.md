@@ -1,6 +1,7 @@
 ---
 title: "Granja de bisontes Ditlevsdal"
 description: "Ve 300 bisontes de cerca en un safari en carreta, a unos 30 minutos en coche."
+blurb: "Safari en carreta, a 30 min en coche"
 oldUrl: "https://www.hasmarkstrand.com/places/ditlevsdal-bison-farm-25km"
 section: area
 group: further

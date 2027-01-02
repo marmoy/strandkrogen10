@@ -1,0 +1,75 @@
+---
+// "Ideas for today": live weather at the house (src/scripts/weather.ts) and the <IdeaGroup>s inside,
+// reordered for the weather: indoor first when it rains, outdoor first when it's nice.
+// Ideas outside their season (months) are hidden, and ideas for kids are hidden for adult profiles.
+import Icon from './Icon.astro';
+import { isLang, useTranslations } from '../i18n/ui';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const t = useTranslations(lang);
+const skies = ['clear', 'partly', 'cloudy', 'fog', 'drizzle', 'rain', 'snow', 'thunder'] as const;
+const skyIcon = { clear: 'sun', partly: 'cloud-sun', cloudy: 'cloud', fog: 'cloud-fog', drizzle: 'cloud-drizzle', rain: 'cloud-rain', snow: 'snowflake', thunder: 'cloud-lightning' };
+const moods = ['rain', 'rainSoon', 'cold', 'mild', 'nice'] as const;
+const text = {
+  sky: Object.fromEntries(skies.map((s) => [s, t(`wx.sky.${s}` as any)])),
+  mood: Object.fromEntries(moods.map((m) => [m, t(`wx.mood.${m}` as any)])),
+  wind: t('wx.wind'),
+};
+---
+<div class="ideas" data-text={JSON.stringify(text)}>
+  <div class="wx" hidden data-pagefind-ignore>
+    <span class="sky-icon">{skies.map((s) => <span data-sky={s} hidden><Icon name={skyIcon[s]} size={34} /></span>)}</span>
+    <div>
+      <p class="now"><span class="label">{t('wx.now')}</span> <strong class="temp"></strong> <span class="sky"></span> <span class="wind"></span></p>
+      <p class="mood"></p>
+    </div>
+    <a class="src" href="https://open-meteo.com/" rel="noopener">{t('wx.source')}</a>
+  </div>
+  <slot />
+</div>
+
+<script>
+  import { getWeather, order } from '../scripts/weather';
+
+  const month = new Date().getMonth() + 1;
+  const open = (range: string) => {
+    const [a, b] = range.split('-').map(Number);
+    return a <= b ? month >= a && month <= b : month >= a || month <= b;
+  };
+  document.querySelectorAll<HTMLElement>('.idea[data-months]').forEach((el) => { el.hidden = !open(el.dataset.months!); });
+
+  document.querySelectorAll<HTMLElement>('.ideas').forEach(async (root) => {
+    const w = await getWeather();
+    if (!w) return;
+    const text = JSON.parse(root.dataset.text!);
+    const bar = root.querySelector<HTMLElement>('.wx')!;
+    bar.querySelector<HTMLElement>(`[data-sky="${w.sky}"]`)!.hidden = false;
+    bar.querySelector('.temp')!.textContent = `${w.temp} °C`;
+    bar.querySelector('.sky')!.textContent = text.sky[w.sky];
+    bar.querySelector('.wind')!.textContent = `· ${text.wind.replace('{n}', w.wind)}`;
+    bar.querySelector('.mood')!.textContent = text.mood[w.mood];
+    bar.dataset.mood = w.mood;
+    bar.hidden = false;
+    for (const kind of order[w.mood]) {
+      const g = root.querySelector(`.idea-group[data-kind="${kind}"]`);
+      if (g) root.append(g);
+    }
+  });
+</script>
+
+<style>
+  .wx { display: grid; grid-template-columns: auto 1fr; gap: .2rem .85rem; align-items: center; margin: 1rem 0 .4rem; padding: .9rem 1.1rem; border-radius: var(--r-sm); background: var(--sea-soft); color: var(--ink); }
+  .wx[hidden] { display: none; }
+  .wx[data-mood='nice'], .wx[data-mood='mild'] { background: var(--sun-soft); }
+  .sky-icon { color: var(--sea); line-height: 0; }
+  .wx[data-mood='nice'] .sky-icon { color: #c98a12; }
+  .wx p { margin: 0 !important; }
+  .now { font-size: .9rem; line-height: 1.4; }
+  .label { color: var(--muted); }
+  .temp { font-size: 1.15rem; }
+  .wind { color: var(--muted); }
+  .mood { font-weight: 700; margin-top: .15rem !important; }
+  .src { grid-column: 1 / -1; justify-self: end; font-size: .72rem; color: var(--muted); }
+  :global(html[data-profile='business']) .ideas :global(.idea[data-kids]),
+  :global(html[data-profile='adults']) .ideas :global(.idea[data-kids]) { display: none; }
+</style>

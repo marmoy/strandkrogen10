@@ -1,6 +1,7 @@
 ---
-title: "Legeplads"
+title: "Legepladser i Hasmark"
 description: "To legepladser i gåafstand: Hasmark Strandoase ved stranden og First Camp."
+blurb: "To inden for gåafstand"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/playground"
 section: area
 group: hasmark
@@ -15,4 +16,4 @@ Der er to legepladser inden for kort gåafstand fra huset.
 
 ### First Camp
 
-Der er også en offentlig legeplads ved **First Camp**, lige syd for campingpladsens parkeringsplads ved Strandvejen, ca. 7 minutters gang fra huset. Du kan kende den på vippen.
+Der er også en offentlig legeplads ved **First Camp**, lige syd for campingpladsens parkeringsplads ved Strandvejen, ca. 7 minutters gang fra huset. I kan kende den på vippen.

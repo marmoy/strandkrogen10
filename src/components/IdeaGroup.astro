@@ -1,0 +1,14 @@
+---
+// A group of ideas on the "Ideas for today" page. kind: house | indoor | outdoor.
+// Ideas.astro puts the groups in the best order for the weather.
+interface Props { kind: 'house' | 'indoor' | 'outdoor'; title: string }
+const { kind, title } = Astro.props;
+---
+<section class="idea-group" data-kind={kind}>
+  <h2>{title}</h2>
+  <div class="idea-list"><slot /></div>
+</section>
+
+<style>
+  .idea-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .6rem; }
+</style>

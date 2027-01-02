@@ -1,6 +1,7 @@
 ---
 title: "Bolera"
 description: "Bolos y HyperBowling en Bielers, en Otterup, a unos 10 minutos en coche."
+blurb: "Bielers en Otterup, a 10 min en coche"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/bowling"
 section: area
 group: otterup

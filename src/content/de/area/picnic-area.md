@@ -1,6 +1,7 @@
 ---
 title: "Picknickplatz"
 description: "Hasmark Strandoase: Picknicktische, Grillplatten, Feuerstelle und Toiletten am Strand."
+blurb: "Tische, Grills und Feuerstelle am Strand"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/picnic-area"
 section: area
 group: hasmark

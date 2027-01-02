@@ -1,0 +1,34 @@
+---
+// Home page: short guest reviews from src/data/reviews.ts. Renders nothing while there are none.
+import Icon from './Icon.astro';
+import { useTranslations, type Lang } from '../i18n/ui';
+import { reviews } from '../data/reviews';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const month = (w: string) => new Date(`${w}-01`).toLocaleDateString(lang, { month: 'long', year: 'numeric' });
+---
+{reviews.length > 0 && (
+  <section class="reviews card">
+    <h2><Icon name="message-square-heart" size={20} /> {t('reviews.title')}</h2>
+    <div class="list">
+      {reviews.slice(0, 3).map((r) => (
+        <figure>
+          <blockquote lang={r.lang}>“{r.quote}”</blockquote>
+          <figcaption>{[r.name, r.from, r.when && month(r.when), r.source].filter(Boolean).join(' · ')}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .reviews { padding: 1rem clamp(1rem, 3vw, 1.5rem) 1.1rem; }
+  h2 { display: flex; align-items: center; gap: .45rem; margin: 0 0 .7rem; font-size: 1.05rem; }
+  h2 :global(svg) { color: var(--coral, #d9534f); }
+  .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+  figure { margin: 0; padding: .8rem .9rem; border-radius: var(--r-sm); background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+  blockquote { margin: 0 0 .4rem; font-style: italic; }
+  figcaption { font-size: .8rem; color: var(--muted); }
+</style>

@@ -1,6 +1,7 @@
 ---
-title: "Spielplatz"
+title: "Spielplatz in Otterup"
 description: "Der Kletter- und Balancierparcours im Zentrum von Otterup, nah bei den Geschäften."
+blurb: "Kletterparcours im Ortszentrum"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/playground"
 section: area
 group: otterup

@@ -1,6 +1,7 @@
 ---
 title: "Odense Zoo"
 description: "En af Danmarks bedste zoologiske haver, ca. 30 minutter i bil fra huset."
+blurb: "30 minutter i bil"
 oldUrl: "https://www.hasmarkstrand.com/places/odense-20km/odense-zoo"
 section: area
 group: further

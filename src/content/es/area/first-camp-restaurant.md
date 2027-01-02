@@ -1,6 +1,7 @@
 ---
 title: "Restaurante de First Camp"
 description: "El bistró de First Camp, a un paseo de la casa: horarios de temporada y qué sirven."
+blurb: "Bistró a un corto paseo"
 oldUrl: "https://www.hasmarkstrand.com/food/first-camp-restaurant"
 section: area
 group: food

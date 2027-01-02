@@ -1,6 +1,7 @@
 ---
-title: "Parque infantil"
+title: "Parques infantiles en Hasmark"
 description: "Dos parques infantiles a los que puedes ir a pie: Hasmark Strandoase, junto a la playa, y First Camp."
+blurb: "Dos, a poca distancia a pie"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/playground"
 section: area
 group: hasmark

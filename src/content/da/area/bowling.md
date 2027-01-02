@@ -1,6 +1,7 @@
 ---
 title: "Bowling"
 description: "Bowling og HyperBowling hos Bielers i Otterup, ca. 10 minutter i bil."
+blurb: "Bielers i Otterup, 10 min. i bil"
 oldUrl: "https://www.hasmarkstrand.com/places/otterup-7km/bowling"
 section: area
 group: otterup

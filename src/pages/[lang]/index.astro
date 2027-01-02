@@ -5,6 +5,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import RouteMap from '../../components/RouteMap.astro';
 import InTheHouse from '../../components/InTheHouse.astro';
+import Reviews from '../../components/Reviews.astro';
+import { reviews } from '../../data/reviews';
 import SeasonHighlights from '../../components/SeasonHighlights.astro';
 import Wifi from '../../components/Wifi.astro';
 import { mdxComponents } from '../../components/mdx';
@@ -35,6 +37,8 @@ const facts = [
   { value: '500 m', label: t('fact.beach'), icon: 'waves' },
   { value: t('fact.guestsValue'), label: t('fact.guests'), icon: 'users' },
   { value: t('fact.poolValue'), label: t('fact.pool'), icon: 'lab:mask-snorkel' },
+  { value: '3', label: t('fact.baths'), icon: 'bath' },
+  { value: t('fact.wellnessValue'), label: t('fact.wellness'), icon: 'bubbles' },
   { value: '20 km', label: t('fact.odense'), icon: 'map-pin' },
 ];
 const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
@@ -80,6 +84,8 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
     <div class="beach-widget"><RouteMap card /></div>
 
     <div class="house-widget"><InTheHouse lang={lang} /></div>
+
+    {reviews.length > 0 && <div class="who-widget"><Reviews lang={lang} /></div>}
 
     <article class="welcome card prose">
       <Content components={mdxComponents} />
@@ -131,7 +137,7 @@ const tint = { arrival: 'sea', stay: 'dune', area: 'sun', departure: 'coral' };
   .facts li :global(svg) { grid-row: span 2; color: var(--sea-2); }
   .facts b { color: var(--sea); line-height: 1.2; }
   .facts span { font-size: .8rem; color: var(--muted); line-height: 1.2; }
-  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
 
   /* Phones: 2 × 2 cards with icon and title on one line; wide screens: one row of four. */
   .journey { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }

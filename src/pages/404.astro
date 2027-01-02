@@ -1,0 +1,51 @@
+---
+// "Page not found" (GitHub Pages serves /404.html for any unknown address). One page for all languages:
+// the script shows the text for the language in the address (/de/…) or the browser, English otherwise.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { langs, useTranslations } from '../i18n/ui';
+import { href, pageUrl } from '../lib/guide';
+
+const text = {
+  en: { title: "This page doesn't exist", body: 'The link may be old, or the address mistyped. Try the search, or start from the front page.', home: 'Go to the guide', search: 'Search' },
+  de: { title: 'Diese Seite gibt es nicht', body: 'Vielleicht ist der Link veraltet oder die Adresse vertippt. Nutzen Sie die Suche oder beginnen Sie auf der Startseite.', home: 'Zum Gästeführer', search: 'Suchen' },
+  da: { title: 'Siden findes ikke', body: 'Linket er måske gammelt, eller adressen er skrevet forkert. Prøv søgningen, eller start fra forsiden.', home: 'Gå til guiden', search: 'Søg' },
+  es: { title: 'Esta página no existe', body: 'Puede que el enlace sea antiguo o que la dirección esté mal escrita. Prueba el buscador o empieza desde la portada.', home: 'Ir a la guía', search: 'Buscar' },
+} as const;
+---
+<BaseLayout title={text.en.title} lang="en" slug="" noindex searchable={false}>
+  <div class="wrap">
+    <article class="card notfound">
+      <span class="icon"><Icon name="map-pin-off" size={30} /></span>
+      {langs.map((l) => (
+        <div class="msg" data-lang={l} hidden={l !== 'en'} lang={l}>
+          <h1>{text[l].title}</h1>
+          <p>{text[l].body}</p>
+          <p class="actions">
+            <a class="primary" href={pageUrl(l, 'home')}><Icon name="house" size={18} /> {text[l].home}</a>
+            <a href={href(`${l}/search/`)}><Icon name="search" size={18} /> {text[l].search}</a>
+          </p>
+        </div>
+      ))}
+    </article>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var m = location.pathname.match(/^\/(en|de|da|es)(\/|$)/);
+    var nav = (navigator.language || '').slice(0, 2);
+    var l = m ? m[1] : ['de', 'da'].indexOf(nav) >= 0 ? nav : 'en';
+    document.querySelectorAll('.notfound .msg').forEach(function (el) { el.hidden = el.dataset.lang !== l; });
+  })();
+</script>
+
+<style>
+  .notfound { max-width: var(--content); margin: 2rem auto 0; padding: 2rem clamp(1.1rem, 4vw, 2rem); text-align: center; }
+  .icon { display: inline-grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--sea-soft); color: var(--sea); }
+  h1 { margin: 1rem 0 .4rem; font-size: clamp(1.5rem, 5vw, 2rem); }
+  p { color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.3rem; }
+  .actions a { display: inline-flex; align-items: center; gap: .45rem; padding: .7rem 1.2rem; border-radius: 999px; background: var(--sea-soft); color: var(--sea); font-weight: 700; text-decoration: none; }
+  .actions a.primary { background: var(--sea); color: #fff; }
+</style>

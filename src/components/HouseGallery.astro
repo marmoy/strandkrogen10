@@ -1,0 +1,52 @@
+---
+// "The house in pictures": all house photos grouped by room, with the captions from
+// src/data/viewpoints.ts. Tapping a photo opens it in the site's lightbox (BaseLayout).
+import { Image } from 'astro:assets';
+import { isLang, type Lang } from '../i18n/ui';
+import { viewpoints } from '../data/viewpoints';
+import pool from '../assets/import/facilities/swimming-pool/01.jpg';
+
+const lang = isLang(Astro.currentLocale) ? Astro.currentLocale : 'en';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/house/*.jpg', { eager: true });
+const photo = (id: string) => {
+  const f = files[`../assets/house/${id}.jpg`];
+  const v = viewpoints.find((p) => p.photo === id);
+  if (!f || !v) throw new Error(`HouseGallery: no photo ${id}`);
+  return { src: f.default, cap: v.cap[lang] };
+};
+const poolCap: Record<Lang, string> = { en: 'Indoor pool with water slide', de: 'Innenpool mit Wasserrutsche', da: 'Indendørspool med vandrutsjebane', es: 'Piscina cubierta con tobogán' };
+
+const groups: { title: Record<Lang, string>; photos: { src: ImageMetadata; cap: string }[] }[] = [
+  { title: { en: 'Pool, hot tub and terrace', de: 'Pool, Whirlpool und Terrasse', da: 'Pool, spabad og terrasse', es: 'Piscina, jacuzzi y terraza' },
+    photos: [{ src: pool, cap: poolCap[lang] }, ...['outdoor-03', 'outdoor-02', 'activity-06'].map(photo)] },
+  { title: { en: 'Living room and kitchen', de: 'Wohnzimmer und Küche', da: 'Stue og køkken', es: 'Salón y cocina' },
+    photos: ['living-01', 'living-02', 'living-03', 'living-04', 'kitchen-01', 'kitchen-02', 'kitchen-03'].map(photo) },
+  { title: { en: 'Activity room and mezzanine', de: 'Aktivitätsraum und Hochebene', da: 'Aktivitetsrum og hems', es: 'Sala de juegos y altillo' },
+    photos: ['activity-01', 'activity-02', 'activity-03', 'activity-04'].map(photo) },
+  { title: { en: 'Bedrooms, bathrooms and entrance', de: 'Schlafzimmer, Bäder und Eingang', da: 'Soveværelser, badeværelser og entré', es: 'Dormitorios, baños y entrada' },
+    photos: ['bed-03', 'bed-04', 'bath-02', 'bath-03', 'indoor-01', 'indoor-02'].map(photo) },
+];
+---
+{groups.map((g) => (
+  <section class="gallery-group">
+    <h2>{g.title[lang]}</h2>
+    <div class="gallery">
+      {g.photos.map((p, i) => (
+        <figure class:list={{ wide: i === 0 }}>
+          <Image src={p.src} alt={p.cap} widths={[480, 800, 1024]} sizes="(min-width: 48rem) 24rem, 100vw" loading="lazy" />
+          <figcaption>{p.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+))}
+
+<style>
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  figure { margin: 0 !important; }
+  figure.wide { grid-column: 1 / -1; }
+  figure :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-sm); cursor: zoom-in; margin: 0 !important; display: block; }
+  figure.wide :global(img) { aspect-ratio: 16 / 9; }
+  figcaption { font-size: .82rem; color: var(--muted); margin-top: .25rem; line-height: 1.3; }
+  @media (max-width: 30rem) { .gallery { grid-template-columns: 1fr; } }
+</style>

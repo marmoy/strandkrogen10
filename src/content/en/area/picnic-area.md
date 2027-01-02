@@ -1,6 +1,7 @@
 ---
 title: "Picnic area"
 description: "Hasmark Strandoase: picnic tables, grill plates, fire pit and toilets by the beach."
+blurb: "Tables, grills and a fire pit by the beach"
 oldUrl: "https://www.hasmarkstrand.com/places/hasmark-500m/picnic-area"
 section: area
 group: hasmark
